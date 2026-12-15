@@ -13,7 +13,7 @@
 <script>
 window.LERA={PIXEL_ID:"1448791074109307",EMAIL:"info@lera-realestate.com",BOOKING_URL:"https://calendar.google.com/calendar/appointments/schedules/AcZssZ1EUKmAkKU3gCOdi9LlVCpBkySQxklN_d_5arh9GlpfKpF6nnzHSb_otALH9JLdG3jWJgsWdToZ?gv=true",WHATSAPP:"__WHATSAPP__",MIN_BUDGET:50000};
 function set(v){return v&&v.indexOf("__")!==0}
-if(set(LERA.PIXEL_ID)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',LERA.PIXEL_ID);fbq('track','PageView')}
+if(set(LERA.PIXEL_ID)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('consent',(function(){try{return localStorage.getItem('lera-cookies')==='yes'?'grant':'revoke'}catch(e){return 'revoke'}})());fbq('init',LERA.PIXEL_ID);fbq('track','PageView')}
 function track(e,p){try{window.fbq&&fbq('track',e,p||{})}catch(x){}}
 function trackC(e,p){try{window.fbq&&fbq('trackCustom',e,p||{})}catch(x){}}
 (function(){try{var q=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){if(q.get(k))sessionStorage.setItem(k,q.get(k))})}catch(x){}})();
@@ -628,7 +628,7 @@ section{padding:110px 0}
 <footer class="legal">
   <div class="wrap">
     <p>Nothing on this page is financial, investment, tax or legal advice. Lera Real Estate is not regulated by the Financial Conduct Authority. Figures are from past projects and are illustrative only; they do not indicate what any future property will achieve. Property investment carries risk: values and rental income can fall as well as rise, and past returns are not a guide to future performance. Please seek independent advice before investing.</p>
-    <p>AS London 4 Ltd trading as Lera Real Estate, company no. 16419301 (England &amp; Wales), 137–139 Brent Street, London NW4 4DJ. <a href="tel:+442038647021">020 3864 7021</a> · <a href="mailto:info@lera-realestate.com">info@lera-realestate.com</a> · <a href="/privacy/">Privacy</a></p>
+    <p>Lera Real Estate is the trading name of Lera Real Estate Ltd, registered in England &amp; Wales, company no. 17625962. Registered office: 137–139 Brent Street, London NW4 4DJ. Member of The Property Redress Scheme (PRS062461) · Registered with the Information Commissioner’s Office · ID and anti-money laundering checks on every client. <a href="tel:+442038647021">020 3864 7021</a> · <a href="mailto:info@lera-realestate.com">info@lera-realestate.com</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/complaints/">Complaints</a> · <a href="#" data-cookie-settings>Cookie settings</a></p>
   </div>
 </footer>
 
@@ -819,5 +819,12 @@ section{padding:110px 0}
 })();
 </script>
 <script>try{if(/[?&]book=1/.test(location.search))setTimeout(function(){var b=document.querySelector('[data-open="call"]');b&&b.click()},400)}catch(e){}</script>
+<div id="ck" role="dialog" aria-label="Cookie choice" hidden style="position:fixed;z-index:9999;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;background:#15120E;color:#F5EFE4;border:1px solid rgba(207,168,100,.4);border-radius:16px;padding:16px 18px;font:400 14px/1.5 Figtree,system-ui,sans-serif;box-shadow:0 18px 40px -16px rgba(0,0,0,.5)">
+<p style="margin:0 0 12px;color:#E9E0D0">We’d like to use cookies to measure how well our adverts work (Meta pixel). They’re off unless you accept. <a href="/privacy/#cookies" style="color:#CFA864">Privacy policy</a></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="ck-yes" style="cursor:pointer;border:0;border-radius:999px;padding:10px 18px;background:#CFA864;color:#15120E;font:600 13px Figtree,sans-serif">Accept</button><button type="button" id="ck-no" style="cursor:pointer;border:1px solid rgba(245,239,228,.4);border-radius:999px;padding:10px 18px;background:transparent;color:#F5EFE4;font:600 13px Figtree,sans-serif">Reject</button></div>
+</div>
+<script>(function(){var b=document.getElementById('ck');function g(){try{return localStorage.getItem('lera-cookies')}catch(e){return null}}function s(v){try{localStorage.setItem('lera-cookies',v)}catch(e){}b.hidden=true;if(window.fbq)fbq('consent',v==='yes'?'grant':'revoke')}
+if(!g())b.hidden=false;document.getElementById('ck-yes').onclick=function(){s('yes')};document.getElementById('ck-no').onclick=function(){s('no')};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cookie-settings]');if(a){e.preventDefault();b.hidden=false}})})();</script>
 </body>
 </html>

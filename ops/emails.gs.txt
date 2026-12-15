@@ -31,7 +31,7 @@ function shell_(pre, inner) {
     '<tr><td style="padding:36px 36px 34px;font:16px/1.65 Helvetica,Arial,sans-serif;color:#2A241D">' + inner + '</td></tr>' +
     '<tr><td style="padding:22px 36px;background:#F6F1E9;font:12.5px/1.6 Helvetica,Arial,sans-serif;color:#7A6F62">' +
     '<span style="color:#C49A55;letter-spacing:2px">★★★★★</span> &nbsp;Rated 5.0 on Google<br>' +
-    'Lera Real Estate (AS London 4 Ltd) · 137–139 Brent Street, London NW4 4DJ<br>' +
+    'Lera Real Estate Ltd (company no. 17625962) · 137–139 Brent Street, London NW4 4DJ<br>' +
     '<a href="' + SITE + '" style="color:#9B7330">lera-realestate.com</a> · <a href="mailto:info@lera-realestate.com" style="color:#9B7330">info@lera-realestate.com</a></td></tr>' +
     '</table></td></tr></table></body></html>';
 }
