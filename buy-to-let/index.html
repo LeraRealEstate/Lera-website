@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Buy to Let, done for you | Lera Real Estate</title>
-<meta name="description" content="How a buy-to-let works, step by step: buy below value, refurbish, refinance to get most of your money back out, then rent it out. Watch the film and see the numbers.">
+<title>Buy-to-let investment, fully managed | Lera Real Estate</title>
+<meta name="description" content="We find buy-to-let houses below value, refurbish, let and refinance them for you. Designed to return most of your money so you can build a portfolio. You own 100%. Book a free call.">
 <meta name="theme-color" content="#15120E">
 <link rel="canonical" href="https://lera-realestate.com/buy-to-let/">
 <meta property="og:title" content="Buy to Lets: how it works, in one simple example">
@@ -92,29 +92,162 @@ details p{margin-top:10px;color:#4a4238}
 }
 @media (max-width:520px){.steps,.sum{grid-template-columns:1fr}.top a.small{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* v2: full site page */
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#2c251d}
+.nb{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(21,18,14,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-d)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+.nb-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px}
+.nb-logo img{height:30px;width:auto}
+.nb-links{display:flex;gap:4px}
+.nb-links a{color:rgba(245,239,228,.72);text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:999px}
+.nb-links a:hover{color:var(--paper)}
+.nb-links a[aria-current]{color:var(--ink);background:var(--gold)}
+.nb-end{display:flex;align-items:center;gap:10px}
+.nb-cta{padding:12px 20px;font-size:14px}
+.nb-menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-d);background:transparent;cursor:pointer;place-items:center}
+.nb-menu span,.nb-menu span::before,.nb-menu span::after{display:block;width:18px;height:1.5px;background:var(--paper);position:relative;content:""}
+.nb-menu span::before{position:absolute;top:-6px}.nb-menu span::after{position:absolute;top:6px}
+@media (max-width:980px){.nb-menu{display:grid}.nb-links{position:absolute;left:12px;right:12px;top:76px;flex-direction:column;background:var(--ink);border:1px solid var(--line-d);border-radius:18px;padding:10px}.nb-links:not(.open){display:none}.nb-links a{padding:14px 16px;font-size:16px}}
+@media (max-width:520px){.nb-cta{display:none}}
+.bh{background:radial-gradient(60% 70% at 85% 30%,rgba(207,168,100,.2),transparent 70%),var(--ink);color:var(--paper);padding:56px 0 80px}
+.bh-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.bh-copy{min-width:0}
+.bh h1{font-size:clamp(36px,5vw,62px);font-weight:300;line-height:1.06}
+.bh h1 b{font-weight:500;color:#E8CB93}
+.bh-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.bh-cta{box-shadow:0 14px 34px -12px rgba(207,168,100,.8)}
+.bh-micro{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:rgba(245,239,228,.7)}
+.bh-micro span::before{content:"✓";color:var(--gold);margin-right:7px;font-weight:700}
+.bh-trust{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-d);font-size:13.5px;color:rgba(245,239,228,.65)}
+.st{color:var(--gold);letter-spacing:2px}
+.bh-deal{display:block;border-radius:22px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(207,168,100,.3);text-decoration:none;color:var(--paper);box-shadow:0 40px 90px -40px rgba(207,168,100,.5);min-width:0}
+.bh-ph{position:relative;aspect-ratio:4/3;max-width:100%;overflow:hidden}
+.bh-ph img{width:100%;height:100%;object-fit:cover}
+.bh-ph span{position:absolute;left:12px;top:12px;background:rgba(21,18,14,.8);color:var(--gold);font:600 11px var(--body);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.bh-db{padding:18px 20px 20px}
+.bh-db b{font:500 19px var(--display)}
+.bh-db dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.bh-db dt{font-size:12px;color:rgba(245,239,228,.6)}
+.bh-db dd{margin:0;font:500 18px var(--display)}
+.g{color:var(--gold)!important}
+@media (max-width:900px){.bh-grid{grid-template-columns:1fr}.bh-deal{max-width:520px}}
+@media (max-width:520px){.bh-actions .btn{width:100%}}
+.kick.dk{color:var(--gold-deep);margin-top:0}
+.s h2 b{font-weight:400;color:var(--gold-deep)}
+.s.dark{background:var(--ink);color:var(--paper)}
+.s.dark h2 b{color:#E8CB93}
+.s.dark .kick{margin-top:0}
+.s.sand{background:var(--paper-2)}
+.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;position:relative}
+.tl::before{content:"";position:absolute;left:3%;right:3%;top:21px;height:2px;background:var(--gold)}
+.tl li{display:grid;gap:12px;align-content:start;min-width:0;position:relative}
+.tl-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--gold-deep);font:600 15px var(--display);color:var(--gold-deep);position:relative;z-index:1}
+.tl li.you .tl-n{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.tl h3{font-size:18px}
+.tl p{font-size:14px;color:#4a4238;margin-top:6px;line-height:1.5}
+.tl em{display:inline-block;margin-top:8px;font:600 12px var(--body);font-style:normal;background:var(--gold);color:var(--ink);padding:4px 10px;border-radius:999px}
+@media (max-width:1000px){.tl{grid-template-columns:1fr;gap:0}.tl::before{left:21px;right:auto;top:8px;bottom:8px;width:2px;height:auto}.tl li{grid-template-columns:44px 1fr;gap:16px;padding-bottom:20px}}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.ba figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba figcaption{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--gold);font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.cs{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cs div{background:#fff;padding:16px 18px;display:grid;gap:4px}
+.cs span{font-size:13px;color:var(--stone)}
+.cs b{font:500 22px var(--display)}
+.cs b.g{color:var(--gold-deep)!important}
+@media (max-width:760px){.ba{grid-template-columns:1fr 1fr}.ba figure:first-child{grid-column:1/-1;aspect-ratio:16/10}.cs{grid-template-columns:1fr 1fr}}
+.two{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.crit li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 50px;position:relative;display:grid;gap:2px}
+.crit li::before{content:"✓";position:absolute;left:18px;top:15px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.crit b{font:500 18px var(--display)}
+.crit span{font-size:15px;color:#4a4238}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.fees3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 18px}
+.fees3 div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:6px;align-content:start}
+.fees3 span{font:600 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
+.fees3 b{font:300 48px/1.05 var(--display)}
+.fees3 small{font-size:14.5px;color:#4a4238;line-height:1.5}
+.fees3 + .intro a,.intro a{color:var(--gold-deep);font-weight:600}
+@media (max-width:760px){.fees3{grid-template-columns:1fr}}
+.cta .kick{margin-top:0}
+.cta-micro{font-size:13.5px;margin-top:18px!important}
+.sticky{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(21,18,14,.96);border-top:1px solid rgba(207,168,100,.3);color:var(--paper)}
+.sticky[hidden]{display:none}
+.sticky span{display:grid;line-height:1.25}.sticky b{font:500 15px var(--display)}.sticky small{font-size:12px;color:rgba(245,239,228,.65)}
+.sticky .btn{padding:12px 18px;font-size:14px}
+@media (min-width:861px){.sticky{display:none!important}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 </style>
 </head>
 <body>
+<header class="nb" id="nb">
+  <div class="wrap nb-in">
+    <a href="/" class="nb-logo"><img src="/email/lera-logo.png" alt="Lera Real Estate" width="640" height="244"></a>
+    <nav class="nb-links" id="nb-links" aria-label="Main">
+      <a href="/">Home</a><a href="/buy-to-let/" aria-current="page">Buy to Let</a><a href="/#hmos">HMOs</a><a href="/#projects">Projects</a><a href="/#about">About</a><a href="/#faqs">FAQs</a><a href="/btl-guide/">Free guide</a>
+    </nav>
+    <div class="nb-end"><a class="btn btn-gold nb-cta" href="/?book=1" data-book="btl">Book a free call</a>
+    <button type="button" class="nb-menu" id="nb-menu" aria-expanded="false" aria-controls="nb-links" aria-label="Open menu"><span></span></button></div>
+  </div>
+</header>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="top">
-      <a href="/"><img src="/email/lera-logo.png" alt="Lera Real Estate" width="640" height="244"></a>
-      <a class="small" href="/btl-guide/?book=1">Book a free call</a>
+<section class="bh">
+  <div class="wrap bh-grid">
+    <div class="bh-copy">
+      <p class="kick">Buy-to-let, fully managed</p>
+      <h1>Buy-to-let houses, <b>found, refurbished, let and refinanced for you.</b></h1>
+      <p class="lede">We buy freehold houses below their value, often at or after auction, and run every step until a tenant is paying rent and the mortgage is in place. The refinance is designed to return most of your money, so you can do it again.</p>
+      <div class="bh-actions">
+        <a class="btn btn-gold bh-cta" href="/?book=1" data-book="btl">Book your free strategy call →</a>
+        <a class="btn btn-ghost" href="#film">Watch how it works (3 min)</a>
+      </div>
+      <p class="bh-micro"><span>From about £50k</span><span>You own 100%</span><span>No obligation</span></p>
+      <p class="bh-trust"><span class="st">★★★★★</span> 5.0 on Google · Property Redress Scheme member · ICO registered</p>
     </div>
-    <p class="kick">Buy to Let</p>
-    <h1>Build a property portfolio, <b>four steps at a time</b></h1>
-    <p class="lede">Buy, refurbish, refinance, rent. One example deal, every number explained, and how most of your money comes back out at the end. Press play: it takes under 3 minutes.</p>
+    <a class="bh-deal" href="/#chorley">
+      <div class="bh-ph"><img src="/img/chorley-or-01.jpg" alt="Our Chorley buy-to-let after the refurb"><span>Completed · Chorley</span></div>
+      <div class="bh-db">
+        <b>3-bed terrace, Chorley</b>
+        <dl><div><dt>Bought</dt><dd>£90,000</dd></div><div><dt>Works</dt><dd>£9,000</dd></div><div><dt>Valued at</dt><dd class="g">£125,000</dd></div><div><dt>Rent</dt><dd>£850/mo</dd></div></dl>
+      </div>
+    </a>
+  </div>
+</section>
 
+<section class="s" id="what">
+  <div class="wrap">
+    <p class="kick dk">What we do for you</p>
+    <h2>Most sourcers sell you a deal. <b>We run the whole thing.</b></h2>
+    <p class="intro">You approve the deal, sign with your solicitor and approve the mortgage. We handle everything in between.</p>
+    <ol class="tl">
+      <li><span class="tl-n">1</span><div><h3>Strategy call</h3><p>Your budget, goals and where you'd like to invest. We agree a clear brief.</p></div></li>
+      <li class="you"><span class="tl-n">2</span><div><h3>Find and check the house</h3><p>We search auctions, agents and off-market. We read the legal pack, check nearby sold prices and cost the works before any offer.</p><em>You approve the deal</em></div></li>
+      <li><span class="tl-n">3</span><div><h3>Agree the price</h3><p>We negotiate and secure it. Your ID checks are done online in minutes.</p></div></li>
+      <li class="you"><span class="tl-n">4</span><div><h3>Buy with bridging finance</h3><p>Bridging loan, solicitor and survey arranged and chased by us until completion.</p><em>You sign with your solicitor</em></div></li>
+      <li><span class="tl-n">5</span><div><h3>Refurbish</h3><p>Our builders do the work. Paint, carpets, kitchen and bathroom fixes, and the repairs it needs. We send you photos.</p></div></li>
+      <li><span class="tl-n">6</span><div><h3>Let it</h3><p>A letting agent finds and checks the tenant and manages the property for you.</p></div></li>
+      <li class="you"><span class="tl-n">7</span><div><h3>Refinance</h3><p>A buy-to-let mortgage on the new value repays the bridging loan and returns your cash.</p><em>You approve the mortgage</em></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s dark" id="film">
+  <div class="wrap">
+    <p class="kick">Watch: how a buy-to-let works</p>
+    <h2>Buy, refurbish, refinance, rent. <b>In under 3 minutes.</b></h2>
     <figure class="film">
       <video id="btl-vid" controls playsinline preload="metadata" poster="/video/buy-to-let-poster.jpg" src="/video/buy-to-let.mp4" aria-label="How a buy-to-let works: buy, refurbish, refinance, rent"></video>
     </figure>
   </div>
-</header>
+</section>
 
 <section class="s">
   <div class="wrap">
-    <h2>The four steps, written out</h2>
+    <p class="kick dk">The money, step by step</p>
+    <h2>How most of your money <b>comes back out.</b></h2>
     <p class="intro">An example deal with round numbers: a house in Leeds, the kind of property we buy for our investors.</p>
     <div class="steps">
       <div class="card"><div class="n">STEP 1</div><h3>Buy</h3><p>We find a house below its value. A bridging loan pays £60,000 of the price and you put in the other £20,000. Then come the purchase costs, about £8,000, plus our fee.</p><div class="num">£80,000<small>purchase price. Purchase costs about £8,000, plus our fee.</small></div></div>
@@ -132,40 +265,87 @@ details p{margin-top:10px;color:#4a4238}
   </div>
 </section>
 
-<section class="s" style="padding-top:0">
+<section class="s sand" id="chorley">
   <div class="wrap">
-    <h2>A real one: our Chorley house</h2>
-    <p class="intro">A tired three-bed terrace in Chorley, Lancashire. Bought for £90,000, £9,000 of works, valued at £125,000 and let at £850 a month. See the before and after photos and every number.</p>
-    <div class="btns" style="margin-top:18px">
-      <a class="btn btn-gold" href="/btl-guide/#projects">See the Chorley project</a>
-      <a class="btn" style="border:1px solid #15120E;color:#15120E" href="/btl-guide/#guide">Get the free buy-to-let guide</a>
+    <p class="kick dk">A real one</p>
+    <h2>Our Chorley house, <b>before and after.</b></h2>
+    <p class="intro">A tired three-bed terrace, full of rubbish, with damp walls and a damaged chimney. We cleared it, fixed it, refurbished it and let it.</p>
+    <div class="ba">
+      <figure><img src="/img/chorley-zoopla-04.jpg" alt="The Chorley house as bought" loading="lazy"><figcaption>Before</figcaption></figure>
+      <figure><img src="/img/chorley-or-04.jpg" alt="The finished front room" loading="lazy"><figcaption>After</figcaption></figure>
+      <figure><img src="/img/chorley-or-05.jpg" alt="The new kitchen" loading="lazy"><figcaption>After</figcaption></figure>
     </div>
+    <div class="cs">
+      <div><span>Bought for</span><b>£90,000</b></div>
+      <div><span>Works</span><b>£9,000</b></div>
+      <div><span>Stamp duty, legal, bridging and fees</span><b>£14,500</b></div>
+      <div><span>Valued after works</span><b class="g">£125,000</b></div>
+      <div><span>Rent</span><b>£850 a month</b></div>
+      <div><span>Investor's cash left in</span><b>£19,750</b></div>
+    </div>
+    <div class="btns" style="margin-top:22px"><a class="btn btn-ink" href="/#chorley">See all the photos and figures</a></div>
   </div>
 </section>
 
-<section class="s" style="padding-top:0">
+<section class="s" id="criteria">
+  <div class="wrap two">
+    <div>
+      <p class="kick dk">What we buy</p>
+      <h2>Houses that work <b>on the numbers.</b></h2>
+      <p class="intro">We only put a house in front of you if it works on paper first. If it doesn't, we walk away.</p>
+    </div>
+    <ul class="crit">
+      <li><b>Freehold houses</b><span>Usually up to about £200,000, anywhere in the UK where the numbers work.</span></li>
+      <li><b>Bought below value</b><span>Often at or after auction, or houses that have been on the market a long time.</span></li>
+      <li><b>Light refurbishment</b><span>Cosmetic work and repairs, no planning and no extensions.</span></li>
+      <li><b>Strong rental demand</b><span>Areas where good tenants are easy to find and the rent covers the mortgage comfortably.</span></li>
+      <li><b>Checked properly</b><span>Legal pack read and nearby sold prices compared before we make any offer.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s sand" id="fees">
+  <div class="wrap">
+    <p class="kick dk">Fees</p>
+    <h2>Clear fees, <b>agreed upfront.</b></h2>
+    <div class="fees3">
+      <div><span>Sourcing fee</span><b>2%</b><small>of the purchase price, minimum £5,995. £5,000 when you reserve the house, the balance on purchase.</small></div>
+      <div><span>Compliance checks</span><b>£52</b><small>per person, for the ID and anti-money laundering checks the law requires.</small></div>
+      <div><span>Your share</span><b>100%</b><small>The house, the rent and the growth are all yours. We never take equity.</small></div>
+    </div>
+    <p class="intro" style="font-size:15px">We confirm every fee in writing before you commit. See our <a href="/terms/">terms of business</a>.</p>
+  </div>
+</section>
+
+<section class="s">
   <div class="wrap">
     <h2>Common questions</h2>
     <div class="faq">
-      <details><summary>What is a bridging loan?</summary><p>A short-term loan used to buy a property quickly, before a normal mortgage is in place. It usually lasts a few months and is paid off in full when you refinance in step 3.</p></details>
-      <details><summary>Why does refinancing give me money back?</summary><p>The bank lends against what the house is worth now, not what you paid. Because it was bought below its value and refurbished, 75% of the new value pays off the bridging loan and returns most of your own money.</p></details>
+      <details><summary>How much do I need?</summary><p>From about £50,000, including your deposit, the purchase costs, the works and our fee. A bridging loan covers the rest of the purchase until the refinance.</p></details>
+      <details><summary>What is a bridging loan?</summary><p>A short-term loan used to buy a property quickly, before a normal mortgage is in place. It usually lasts a few months and is paid off in full when you refinance.</p></details>
+      <details><summary>Why does refinancing give me money back?</summary><p>The bank lends against what the house is worth now, not what you paid. Because it was bought below its value and refurbished, the new mortgage pays off the bridging loan and returns most of your own money.</p></details>
       <details><summary>What if the valuation comes in lower?</summary><p>Then a little more of your money stays in the deal. You still own the house and still collect the rent. We only pick houses bought well below what similar ones have sold for, to give room for this.</p></details>
-      <details><summary>Do I have to manage the tenant?</summary><p>No. A letting agent finds the tenant and handles repairs, and that cost is already included before the £295 a month you keep.</p></details>
-      <details><summary>What does Lera do?</summary><p>It is hands-off for you. We have transacted on millions of pounds of property. We find the deal, check every number and the legal pack, run the refurb, find the tenant and arrange the mortgage. You make the decisions; we do the work.</p></details>
+      <details><summary>Do I have to manage the tenant?</summary><p>No. A letting agent finds the tenant and handles repairs, and that cost is already included in the figures we show you.</p></details>
+      <details><summary>Can I buy in a limited company?</summary><p>Yes. You can buy in your own name or through your own limited company. Speak to your accountant about what's right for you, and we'll work with whichever you choose.</p></details>
+      <details><summary>Can I build a portfolio?</summary><p>That's what the model is designed for. When most of your money comes back at the refinance, you can put it towards the next house.</p></details>
     </div>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
-    <h2>Want to see one that fits your budget?</h2>
-    <p>Book a free 15-minute call with Akiva, our founder. We'll go through a live deal with you, line by line.</p>
+    <p class="kick">Your next step</p>
+    <h2>Want to see a house that fits your budget?</h2>
+    <p>Book a free 15-minute call with Akiva, our founder. We'll talk through your goals and go through a live deal with you, line by line.</p>
     <div class="btns">
-      <a class="btn btn-gold" href="/btl-guide/?book=1">Book a free call</a>
-      <a class="btn btn-ghost" href="/btl-guide/#guide">Get the free buy-to-let guide</a>
+      <a class="btn btn-gold bh-cta" href="/?book=1" data-book="btl">Book your free call →</a>
+      <a class="btn btn-ghost" href="/btl-guide/">Get the free buy-to-let guide</a>
     </div>
+    <p class="cta-micro">Video or phone · No obligation · Capital at risk</p>
   </div>
 </section>
+<div class="sticky" id="sticky" hidden><span><b>Free 15-min call</b><small>Buy-to-let, fully managed</small></span><a class="btn btn-gold" href="/?book=1" data-book="btl">Book a call</a></div>
+
 <footer class="legal">
   <div class="wrap">
     <p>Nothing on this page is financial, investment, tax or legal advice. Figures are an example deal, rounded, and are not a forecast or a guarantee. Property values and rents can fall, mortgage rates and lending terms change, and refinancing depends on the lender's valuation.</p>
@@ -181,5 +361,7 @@ details p{margin-top:10px;color:#4a4238}
 <script>(function(){var b=document.getElementById('ck');function g(){try{return localStorage.getItem('lera-cookies')}catch(e){return null}}function s(v){try{localStorage.setItem('lera-cookies',v)}catch(e){}b.hidden=true;if(window.fbq)fbq('consent',v==='yes'?'grant':'revoke')}
 if(!g())b.hidden=false;document.getElementById('ck-yes').onclick=function(){s('yes')};document.getElementById('ck-no').onclick=function(){s('no')};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cookie-settings]');if(a){e.preventDefault();b.hidden=false}})})();</script>
+<script>(function(){var m=document.getElementById('nb-menu'),l=document.getElementById('nb-links');m.onclick=function(){var o=l.classList.toggle('open');m.setAttribute('aria-expanded',String(o))};var st=document.getElementById('sticky'),h=document.querySelector('.bh');if(st&&h&&'IntersectionObserver' in window)new IntersectionObserver(function(e){st.hidden=e[0].isIntersecting},{threshold:0}).observe(h)})();</script>
+<script src="/book.js" defer></script>
 </body>
 </html>
