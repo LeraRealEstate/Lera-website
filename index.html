@@ -3540,6 +3540,70 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @media (max-width:980px){.ab-head{grid-template-columns:1fr}.ab-steps{grid-template-columns:1fr 1fr}.ab-lots{grid-template-columns:1fr}}
 @media (max-width:560px){.ab-head{margin-bottom:28px}.ab-steps{grid-template-columns:1fr 1fr;margin-bottom:36px}.ab-steps li{padding:16px;gap:4px}.ab-steps h3{font-size:17px}.ab-steps p{font-size:13px}.lot{padding:20px}.lot-n{grid-template-columns:1fr 1fr 1fr}.lot-n dd{font-size:14px}.lot-track{grid-template-columns:repeat(4,1fr);row-gap:12px}.ab-foot .btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.ab-dot{animation:none}}
+/* hero v4: landing page with lead form */
+.hx{padding-block:calc(var(--hdr-h,80px) + clamp(28px,5vw,56px)) clamp(48px,6vw,72px)}
+.hx-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+.hx h1{font-size:clamp(40px,5.2vw,72px)}
+.hx-ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hx-ticks li{position:relative;padding-left:30px;font-size:16.5px;color:var(--ink-fg)}
+.hx-ticks li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border-radius:50%;background:var(--grad)}
+.hx-ticks li::after{content:"";position:absolute;left:6px;top:calc(.2em + 6px);width:8px;height:4px;border-left:2px solid var(--gold-ink);border-bottom:2px solid var(--gold-ink);transform:rotate(-45deg)}
+.hx-ticks b{color:var(--gold)}
+.hx-trust{align-items:center}
+.hx-prs{background:#fff;border-radius:8px;padding:6px 10px!important}
+.hx-prs img{height:22px;width:auto;display:block}
+.lf{min-width:0}
+.lf-card{background:var(--bg);color:var(--fg);border-radius:26px;padding:clamp(22px,2.6vw,32px);display:grid;gap:14px;box-shadow:0 40px 90px -40px rgba(207,168,100,.7),0 0 0 1px rgba(207,168,100,.35)}
+.lf-head{display:grid;gap:6px}
+.lf-live{display:inline-flex;align-items:center;gap:8px;justify-self:start;font:600 12px var(--body);color:#2E7A52;background:#E3F3EA;padding:6px 11px;border-radius:999px}
+.lf-live span{width:8px;height:8px;border-radius:50%;background:#2E9B62;animation:abPing 2s ease-out infinite}
+.lf-card h2{font-size:clamp(24px,2.4vw,30px);line-height:1.12}
+.lf-head p{font-size:15px;color:var(--muted);line-height:1.5}
+.lf-seg{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lf-seg legend{font:600 13.5px var(--body);margin-bottom:6px;padding:0}
+.lf-seg label{position:relative;cursor:pointer}
+.lf-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.lf-seg span{display:block;text-align:center;padding:12px 6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:600 14.5px var(--body);transition:border-color .15s,background .15s}
+.lf-seg input:checked + span{border-color:var(--gold-deep);background:#FFF6E6;box-shadow:inset 0 0 0 1px var(--gold-deep)}
+.lf-seg input:focus-visible + span{outline:3px solid var(--gold);outline-offset:2px}
+.lf-f{display:grid;gap:5px;min-width:0}
+.lf-f label{font:600 13.5px var(--body)}
+.lf-f input,.lf-f select{font:400 16px var(--body);padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--fg);width:100%;box-sizing:border-box;min-width:0}
+.lf-f input:focus,.lf-f select:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 3px rgba(207,168,100,.3)}
+.lf-f input[aria-invalid=true]{border-color:#B3261E}
+.lf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lf-err{color:#B3261E;font-size:14px;min-height:0;margin:0}
+.lf-err:empty{display:none}
+.lf-btn{width:100%;justify-content:center;padding:18px 20px;font-size:13.5px}
+.lf-small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.lf-small a{color:var(--gold-deep)}
+.lf-done{text-align:center;justify-items:center}
+.hx-proof{margin-top:clamp(40px,5vw,64px)}
+.hx-proof-h{font:500 12px var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:14px}
+.hx-proof .hx-deals{display:grid;grid-template-columns:1fr 1fr .8fr;gap:16px;max-width:none}
+.hx-proof .hx-deal{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto;margin-top:0;aspect-ratio:auto}
+.hx-proof .hx-ph{aspect-ratio:auto;height:100%;min-height:190px}
+.hx-proof .hx-deal.d3{display:flex;background:linear-gradient(160deg,#2A2116,#17130E)}
+.hx-live{padding:22px;display:grid;gap:8px;align-content:center}
+.hx-live b{font:500 22px/1.2 var(--display);color:var(--ink-fg)}
+.hx-live small{font-size:13.5px;color:var(--ink-muted);line-height:1.45}
+.hx-live-a{color:var(--gold);font-weight:600;font-size:14px;margin-top:4px}
+@media (max-width:1100px){.hx-proof .hx-deals{grid-template-columns:1fr 1fr}.hx-proof .hx-deal.d3{grid-column:1/-1}}
+@media (max-width:980px){.hx-grid{grid-template-columns:1fr}.lf{max-width:620px}}
+@media (max-width:560px){
+  .hx-ticks li{font-size:15px}
+  .hx-trust{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .lf-card{border-radius:20px;padding:20px}
+  .lf-row{grid-template-columns:1fr}
+  .hx-grid{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .hx-copy{display:contents}
+  .hx-copy > .eyebrow{order:1;justify-self:start;align-self:flex-start}.hx-copy > h1{order:2}.hx-copy > .hx-lede{order:3}.lf{order:4;margin-top:6px}.hx-ticks{order:5;margin-top:10px}.hx-trust{order:6}
+  .hx-proof .hx-deals{display:flex;grid-template-columns:none}
+  .hx-proof .hx-deal{display:block;grid-template-columns:none}
+  .hx-proof .hx-ph{position:absolute;inset:0;height:auto;min-height:0}
+  .hx-proof .hx-deal.d3{flex:0 0 70%;aspect-ratio:4/5;align-items:flex-end}
+}
 .hp-strip{background:var(--surface);border-bottom:1px solid var(--line)}
 .hp-strip-in{display:grid;grid-template-columns:repeat(4,1fr);padding-block:22px}
 .hp-strip-in div{display:grid;gap:2px;padding:4px 18px;border-left:1px solid var(--line)}
@@ -3699,35 +3763,67 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="hx-copy">
         <span class="eyebrow"><span class="hx-long">Buy-to-lets &amp; HMOs, fully managed</span><span class="hx-mb">Buy-to-lets &amp; HMOs</span></span>
         <h1>Own property that pays. <em>We run the whole deal.</em></h1>
-        <p class="hx-lede hx-dk">We find buy-to-let houses and HMO projects for investors, then handle everything: the numbers, the purchase, the finance, the refurb, the tenants and the refinance. You make the decisions and own 100% of the property.</p>
+        <p class="hx-lede hx-dk">We find buy-to-let houses and HMO projects below market value, then handle everything: the purchase, the finance, the refurb, the tenants and the refinance. You make the decisions and own 100% of the property.</p>
         <p class="hx-lede hx-mb">We find it, buy it, refurbish it, let it and refinance it. <b>You own 100%.</b></p>
-        <div class="hx-actions">
-          <button type="button" class="btn btn-gold hx-cta" data-book>Book your free <span class="hx-long">strategy </span>call <span class="arr" aria-hidden="true">→</span></button>
-          <a class="btn btn-ghost" href="#deals" data-scroll="deals">See deals we've done</a>
-        </div>
-        <p class="hx-mrate hx-mb">Free 15 minutes · Video or phone · No obligation</p>
-        <p class="hx-micro"><span>Free 15-minute call</span><span>Video or phone</span><span>No obligation</span></p>
+        <ul class="hx-ticks">
+          <li>Start from about <b>£50k</b>, anywhere in the UK</li>
+          <li>Houses bought <b>at or after auction</b>, checked line by line</li>
+          <li>One team from the search to the refinance</li>
+        </ul>
         <ul class="hx-trust" aria-label="Why investors trust us">
           <li><span class="hx-stars" aria-hidden="true">★★★★★</span><b>5.0</b>&nbsp;on Google</li>
-          <li>Property Redress Scheme member</li>
+          <li class="hx-prs"><img src="img/prs-logo.png" alt="Property Redress Scheme member" width="640" height="181"></li>
           <li>ICO registered</li>
-          <li>ID and AML checked</li>
         </ul>
       </div>
+
+      <div class="lf" id="get-deals">
+        <form class="lf-card" id="lf-form" novalidate>
+          <div class="lf-head">
+            <span class="lf-live"><span aria-hidden="true"></span>Deals being agreed this week</span>
+            <h2>Get matched to your first deal</h2>
+            <p>Tell us what you're looking for. We'll send you deals that fit and book your free 15-minute call.</p>
+          </div>
+          <fieldset class="lf-seg">
+            <legend>I'm interested in</legend>
+            <label><input type="radio" name="interest" value="btl" checked><span>Buy-to-let</span></label>
+            <label><input type="radio" name="interest" value="hmo"><span>HMO</span></label>
+            <label><input type="radio" name="interest" value="unsure"><span>Not sure</span></label>
+          </fieldset>
+          <div class="lf-f"><label for="lf-budget">Roughly how much could you invest?</label>
+            <select id="lf-budget" name="budget"><option value="£50k–£100k">£50k–£100k</option><option value="£100k–£200k">£100k–£200k</option><option value="£200k–£400k">£200k–£400k</option><option value="£400k+">£400k+</option></select></div>
+          <div class="lf-f"><label for="lf-name">Full name</label><input id="lf-name" name="name" autocomplete="name" autocapitalize="words"></div>
+          <div class="lf-row">
+            <div class="lf-f"><label for="lf-phone">Mobile</label><input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07…"></div>
+            <div class="lf-f"><label for="lf-email">Email</label><input id="lf-email" name="email" type="email" inputmode="email" autocomplete="email"></div>
+          </div>
+          <input class="lf-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="lf-err" id="lf-err" role="alert"></p>
+          <button class="btn btn-gold lf-btn" type="submit">Get my deals<span class="hx-long"> and free call</span> <span class="arr" aria-hidden="true">→</span></button>
+          <p class="lf-small">Free and no obligation. We'll contact you by phone, WhatsApp or email about property deals. <a href="/privacy/">Privacy</a></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="wrap hx-proof">
+      <p class="hx-proof-h">Recently delivered for our investors</p>
       <div class="hx-deals" aria-label="Two completed deals">
         <a class="hx-deal d1" href="#chorley" data-link>
-          <div class="hx-ph"><img src="img/chorley-lounge-styled.jpg" alt="The finished front room in our Chorley buy-to-let, virtually staged" loading="eager"><span class="hx-tag">Buy-to-let<span class="hx-long"> · Completed</span></span><span class="hx-vs">Virtually staged</span></div>
+          <div class="hx-ph"><img src="img/chorley-lounge-styled.jpg" alt="The finished front room in our Chorley buy-to-let, virtually staged" loading="eager"><span class="hx-tag">Buy-to-let</span><span class="hx-vs">Virtually staged</span></div>
           <div class="hx-db">
-            <b>Chorley<span class="hx-long">, Lancashire</span></b><small>3-bed terrace, refurbished and let</small>
+            <b>Chorley, Lancashire</b><small>3-bed terrace, refurbished and let</small>
             <dl><div><dt>Bought</dt><dd>£90,000</dd></div><div><dt>Works</dt><dd>£9,000</dd></div><div><dt>Valued at</dt><dd>£125,000</dd></div><div><dt>Rent</dt><dd>£850/mo</dd></div></dl>
           </div>
         </a>
         <a class="hx-deal d2" href="#enfield" data-link>
-          <div class="hx-ph"><img src="img/bad7efc6c855a3ca.jpg" alt="Shared kitchen in the finished Enfield HMO" loading="eager"><span class="hx-tag">HMO<span class="hx-long"> · Completed</span></span></div>
+          <div class="hx-ph"><img src="img/bad7efc6c855a3ca.jpg" alt="Shared kitchen in the finished Enfield HMO" loading="eager"><span class="hx-tag">HMO</span></div>
           <div class="hx-db">
             <b>Enfield, N9</b><small>Victorian terrace to en-suite HMO</small>
             <dl><div><dt>Bought</dt><dd>£480,000</dd></div><div><dt>Works</dt><dd>£165,000</dd></div><div><dt>Valued at</dt><dd>£830,000</dd></div><div><dt>Net income</dt><dd>£25k/yr</dd></div></dl>
           </div>
+        </a>
+        <a class="hx-deal d3" href="#how-we-buy" data-scroll="how-we-buy">
+          <div class="hx-live"><span class="lf-live"><span aria-hidden="true"></span>Live now</span><b>2 houses agreed at auction</b><small>Newport, Isle of Wight and Ipswich, Suffolk, completing January 2027</small><span class="hx-live-a">See how we buy →</span></div>
         </a>
       </div>
     </div>
@@ -3882,7 +3978,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="wy-c"><span class="wy-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><h3>No surprises</h3><p>A full costed appraisal before you commit, every fee in writing, and regular photo updates while the work is done.</p></div>
       </div>
       <ul class="wy-badges" aria-label="Our registrations">
-        <li><b>Property Redress Scheme</b><span>Member PRS062461</span></li>
+        <li><img src="img/prs-logo.png" alt="Property Redress Scheme" width="640" height="181" style="height:30px;width:auto;margin-bottom:6px"><span>Member PRS062461</span></li>
         <li><b>ICO registered</b><span>Your data handled properly</span></li>
         <li><b>ID and AML checks</b><span>On every client, as the law requires</span></li>
         <li><b>Lera Real Estate Ltd</b><span>Company no. 17625962</span></li>
@@ -5316,7 +5412,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <div class="legal" id="pb-legal">
       <p><b>Important:</b> nothing on this website constitutes financial, investment, tax or legal advice. Lera Real Estate is not regulated by the Financial Conduct Authority. All figures, examples and calculators are illustrative only and do not indicate the figures your property will achieve. Property investment carries risk: values and rental income can fall as well as rise, and past or projected returns are not a guide to future performance. Please seek independent advice before investing.</p>
-      <p>Lera Real Estate is the trading name of Lera Real Estate Ltd, registered in England &amp; Wales, company no. 17625962. Registered office: 137–139 Brent Street, London NW4 4DJ.<br>Member of The Property Redress Scheme (PRS062461) · Registered with the Information Commissioner’s Office · ID and anti-money laundering checks on every client.<br><a href="tel:+442038647021">020 3864 7021</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/complaints/">Complaints</a></p>
+      <p>Lera Real Estate is the trading name of Lera Real Estate Ltd, registered in England &amp; Wales, company no. 17625962. Registered office: 137–139 Brent Street, London NW4 4DJ.<br><a href="https://www.theprs.co.uk/" target="_blank" rel="noopener" class="prs-chip" style="display:inline-block;background:#fff;border-radius:6px;padding:4px 8px;vertical-align:middle;line-height:0;margin:2px 0"><img src="/img/prs-logo.png" alt="Property Redress Scheme member PRS062461" width="112" height="32" style="height:22px;width:auto;display:block"></a> Member of The Property Redress Scheme (PRS062461) · Registered with the Information Commissioner’s Office · ID and anti-money laundering checks on every client.<br><a href="tel:+442038647021">020 3864 7021</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/complaints/">Complaints</a></p>
       <p>© <span id="yr"></span> Lera Real Estate Ltd</p>
     </div>
   </div>
@@ -7783,5 +7879,17 @@ var gdShownAt = Date.now();
 })();
 </script>
 <script>(function(){var st=document.getElementById('hp-sticky'),hx=document.querySelector('.hx');if(!st||!hx||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){st.hidden=e[0].isIntersecting},{threshold:0}).observe(hx)})();</script>
+<script>(function(){var f=document.getElementById('lf-form');if(!f)return;var err=document.getElementById('lf-err');
+f.addEventListener('submit',function(e){e.preventDefault();var n=f.name.value.trim(),em=f.email.value.trim(),ph=f.phone.value.trim();
+[f.name,f.email,f.phone].forEach(function(i){i.removeAttribute('aria-invalid')});err.textContent='';
+if(n.length<2){f.name.setAttribute('aria-invalid','true');err.textContent='Enter your full name.';f.name.focus();return}
+if(ph.replace(/\D/g,'').length<10){f.phone.setAttribute('aria-invalid','true');err.textContent='Enter a mobile number with at least 10 digits.';f.phone.focus();return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.email.setAttribute('aria-invalid','true');err.textContent='Enter a valid email address, like name@example.com.';f.email.focus();return}
+if(f._honey.value)return;
+var d={interest:(f.querySelector('input[name=interest]:checked')||{}).value||'unsure',budget:f.budget.value,name:n,email:em,phone:ph};
+var first=n.split(' ')[0].replace(/[<>&"]/g,'');
+f.innerHTML='<div class="lf-head lf-done"><span class="lf-live"><span aria-hidden="true"></span>Got it</span><h2>Thanks, '+first+'. Let\'s book your call.</h2><p>Pick a time in the window that has just opened. If you close it, we\'ll still be in touch within one working day.</p><button type="button" class="btn btn-gold lf-btn" id="lf-again">Pick a time for my free call →</button></div>';
+document.getElementById('lf-again').onclick=function(){window.leraBookPrefill&&window.leraBookPrefill(d,true)};
+if(window.leraBookPrefill)window.leraBookPrefill(d);});})();</script>
 <script src="/book.js" defer></script>
 </body></html>

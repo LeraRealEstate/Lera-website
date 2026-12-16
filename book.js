@@ -144,5 +144,8 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))close()});
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-book]');if(t){e.preventDefault();e.stopPropagation();open(t.getAttribute('data-book'))}},true);
   window.leraBook=open;
+  // used by the homepage form: details already given, so send the lead and go straight to the calendar
+  window.leraBookPrefill=function(d,again){S.interest=d.interest||'unsure';S.budget=d.budget||'';S.name=d.name||'';S.email=d.email||'';S.phone=d.phone||'';
+    last=document.activeElement;ov.classList.add('open');document.documentElement.style.overflow='hidden';if(!again)sendLead();step4()};
   try{if(/[?&]book=1/.test(location.search)||location.hash==='#book')setTimeout(function(){open()},400)}catch(e){}
 })();
