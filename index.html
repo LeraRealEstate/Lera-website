@@ -3453,6 +3453,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .hx-ph{position:relative;aspect-ratio:4/5;max-width:100%;overflow:hidden;background:#2A2218}
 .hx-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .hx-tag{position:absolute;left:10px;top:10px;font:500 10px var(--display);letter-spacing:.18em;text-transform:uppercase;background:rgba(15,12,9,.78);color:var(--gold);padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.hx-vs{position:absolute;right:10px;bottom:10px;z-index:2;font:500 10px var(--body);color:rgba(251,246,238,.85);background:rgba(15,12,9,.6);padding:3px 8px;border-radius:999px}
 .hx-db{padding:14px 16px 16px;display:grid;gap:2px}
 .hx-db b{font:500 17px var(--display)}
 .hx-db small{font-size:12.5px;color:var(--ink-muted);line-height:1.35}
@@ -3492,6 +3493,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .hx-ph{position:absolute;inset:0;aspect-ratio:auto}
   .hx-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,9,0) 30%,rgba(15,12,9,.65) 55%,rgba(15,12,9,.96) 100%)}
   .hx-tag{font-size:9.5px;letter-spacing:.16em;padding:6px 10px;left:12px;top:12px;z-index:1}
+  .hx-vs{top:14px;bottom:auto;right:12px}
   .hx-db{position:absolute;left:0;right:0;bottom:0;padding:16px;z-index:1}
   .hx-db b{font-size:20px}
   .hx-db small{font-size:12.5px;color:rgba(251,246,238,.72)}
@@ -3499,6 +3501,45 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .hx-db dt{font-size:11px;color:rgba(251,246,238,.6)}
   .hx-db dd{font-size:15px}
 }
+/* how we buy: auction to agreed */
+.ab-band{background:radial-gradient(50% 60% at 0% 0%, rgba(207,168,100,.16), transparent 70%), var(--ink)}
+.ab-head{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:end;margin-bottom:40px}
+.ab-head > div{display:grid;gap:16px}
+.ab-head h2{font-size:clamp(34px,4.6vw,56px)}
+.ab-steps{list-style:none;margin:0 0 48px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ink-line);border:1px solid var(--ink-line);border-radius:20px;overflow:hidden}
+.ab-steps li{background:#17130E;padding:22px;display:grid;gap:8px;align-content:start}
+.ab-steps b{font:500 13px var(--mono);color:var(--gold)}
+.ab-steps h3{font-size:21px}
+.ab-steps p{font-size:14.5px;color:var(--ink-muted);line-height:1.5}
+.ab-live-h{display:flex;align-items:center;gap:10px;font:500 12px var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-fg);margin-bottom:16px}
+.ab-dot{width:9px;height:9px;border-radius:50%;background:#5FD08A;box-shadow:0 0 0 0 rgba(95,208,138,.6);animation:abPing 2s ease-out infinite}
+@keyframes abPing{0%{box-shadow:0 0 0 0 rgba(95,208,138,.55)}80%,100%{box-shadow:0 0 0 10px rgba(95,208,138,0)}}
+.ab-lots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lot{position:relative;background:linear-gradient(180deg,#1F1A13,#16120D);border:1px solid rgba(207,168,100,.28);border-radius:22px;padding:24px;display:grid;gap:10px;min-width:0;overflow:hidden}
+.lot::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(207,168,100,.18),transparent 70%);pointer-events:none}
+.lot-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lot-k{font:500 11px var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.lot-stamp{font:700 12px var(--display);letter-spacing:.24em;text-transform:uppercase;color:#5FD08A;border:2px solid #5FD08A;border-radius:8px;padding:4px 10px;transform:rotate(-4deg)}
+.lot h3{font-size:clamp(24px,2.6vw,30px)}
+.lot-sub{font-size:14px;color:var(--ink-muted)}
+.lot-n{margin:6px 0 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink-line);border-radius:14px;overflow:hidden}
+.lot-n div{background:#15110C;padding:12px 14px;display:grid;gap:2px;min-width:0}
+.lot-n dt{font-size:11.5px;color:var(--ink-muted)}
+.lot-n dd{margin:0;font:500 17px var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-fg)}
+.lot-n dd.g{color:var(--gold)}
+.lot-track{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;counter-reset:t}
+.lot-track li{position:relative;padding-top:16px;font-size:11px;line-height:1.3;color:rgba(251,246,238,.45);min-width:0}
+.lot-track li::before{content:"";position:absolute;left:0;right:0;top:4px;height:4px;border-radius:4px;background:rgba(255,255,255,.08)}
+.lot-track li.done{color:var(--ink-muted)}
+.lot-track li.done::before{background:var(--grad)}
+.lot-track li.now{color:var(--ink-fg);font-weight:600}
+.lot-track li.now::before{background:linear-gradient(90deg,#E8CB93 50%,rgba(255,255,255,.08) 50%)}
+.ab-foot{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding-top:24px;border-top:1px solid var(--ink-line)}
+.ab-foot p{color:var(--ink-muted);font-size:16px;max-width:56ch}
+.ab-foot p b{font:400 30px var(--display);color:var(--gold);margin-right:6px;vertical-align:-3px}
+@media (max-width:980px){.ab-head{grid-template-columns:1fr}.ab-steps{grid-template-columns:1fr 1fr}.ab-lots{grid-template-columns:1fr}}
+@media (max-width:560px){.ab-head{margin-bottom:28px}.ab-steps{grid-template-columns:1fr 1fr;margin-bottom:36px}.ab-steps li{padding:16px;gap:4px}.ab-steps h3{font-size:17px}.ab-steps p{font-size:13px}.lot{padding:20px}.lot-n{grid-template-columns:1fr 1fr 1fr}.lot-n dd{font-size:14px}.lot-track{grid-template-columns:repeat(4,1fr);row-gap:12px}.ab-foot .btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.ab-dot{animation:none}}
 .hp-strip{background:var(--surface);border-bottom:1px solid var(--line)}
 .hp-strip-in{display:grid;grid-template-columns:repeat(4,1fr);padding-block:22px}
 .hp-strip-in div{display:grid;gap:2px;padding:4px 18px;border-left:1px solid var(--line)}
@@ -3656,7 +3697,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="band-ink hx">
     <div class="wrap hx-grid">
       <div class="hx-copy">
-        <span class="eyebrow">Buy-to-lets &amp; HMOs<span class="hx-long">, fully managed</span></span>
+        <span class="eyebrow"><span class="hx-long">Buy-to-lets &amp; HMOs, fully managed</span><span class="hx-mb">Buy-to-lets &amp; HMOs</span></span>
         <h1>Own property that pays. <em>We run the whole deal.</em></h1>
         <p class="hx-lede hx-dk">We find buy-to-let houses and HMO projects for investors, then handle everything: the numbers, the purchase, the finance, the refurb, the tenants and the refinance. You make the decisions and own 100% of the property.</p>
         <p class="hx-lede hx-mb">We find it, buy it, refurbish it, let it and refinance it. <b>You own 100%.</b></p>
@@ -3675,7 +3716,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </div>
       <div class="hx-deals" aria-label="Two completed deals">
         <a class="hx-deal d1" href="#chorley" data-link>
-          <div class="hx-ph"><img src="img/chorley-or-01.jpg" alt="The Chorley terrace after the refurb" loading="eager"><span class="hx-tag">Buy-to-let<span class="hx-long"> · Completed</span></span></div>
+          <div class="hx-ph"><img src="img/chorley-lounge-styled.jpg" alt="The finished front room in our Chorley buy-to-let, virtually staged" loading="eager"><span class="hx-tag">Buy-to-let<span class="hx-long"> · Completed</span></span><span class="hx-vs">Virtually staged</span></div>
           <div class="hx-db">
             <b>Chorley<span class="hx-long">, Lancashire</span></b><small>3-bed terrace, refurbished and let</small>
             <dl><div><dt>Bought</dt><dd>£90,000</dd></div><div><dt>Works</dt><dd>£9,000</dd></div><div><dt>Valued at</dt><dd>£125,000</dd></div><div><dt>Rent</dt><dd>£850/mo</dd></div></dl>
@@ -3702,6 +3743,50 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
   </div>
 
+  <!-- HOW WE BUY: AUCTION TO AGREED -->
+  <section class="band band-ink ab-band" id="how-we-buy">
+    <div class="wrap">
+      <div class="ab-head">
+        <div>
+          <span class="eyebrow">How we buy</span>
+          <h2>From auction listing <em>to agreed, in days.</em></h2>
+        </div>
+        <p class="lede">Many of our best buy-to-lets come from auctions: houses sellers need gone, often well below what similar homes sell for. We scan auctions and agent listings across the UK every day, read the legal pack and only offer where the numbers work.</p>
+      </div>
+      <ol class="ab-steps">
+        <li><b>01</b><h3>We find it</h3><p>Auctions and agent listings across the UK, checked every day.</p></li>
+        <li><b>02</b><h3>We check it</h3><p>Legal pack read, sold prices compared, works costed, all before we offer.</p></li>
+        <li><b>03</b><h3>We agree it</h3><p>We negotiate before or after the sale and agree the price for our client.</p></li>
+        <li><b>04</b><h3>We deliver it</h3><p>Exchange, completion, builders, then the sale or the tenant and refinance.</p></li>
+      </ol>
+      <div class="ab-live-h"><span class="ab-dot" aria-hidden="true"></span>Live deals we're running for clients right now</div>
+      <div class="ab-lots">
+        <article class="lot">
+          <div class="lot-top"><span class="lot-k">Bought at auction</span><span class="lot-stamp">Agreed</span></div>
+          <h3>Newport, Isle of Wight</h3>
+          <p class="lot-sub">2-bed mid-terrace house · freehold · vacant</p>
+          <dl class="lot-n"><div><dt>Bought for</dt><dd>£85,500</dd></div><div><dt>Works</dt><dd>£20,000</dd></div><div><dt>Plan</dt><dd>Refurbish and sell</dd></div></dl>
+          <ol class="lot-track" aria-label="Progress">
+            <li class="done">Spotted at auction</li><li class="done">Legal pack and numbers</li><li class="done">Price agreed</li><li class="done">Contracts exchanged</li><li class="now">Completing 7 Jan 2027</li><li>Refurb</li><li>Sale</li>
+          </ol>
+        </article>
+        <article class="lot">
+          <div class="lot-top"><span class="lot-k">Bought at auction</span><span class="lot-stamp">Agreed</span></div>
+          <h3>Ipswich, Suffolk</h3>
+          <p class="lot-sub">2-bed end-terrace house · freehold · vacant</p>
+          <dl class="lot-n"><div><dt>Bought for</dt><dd>£92,500</dd></div><div><dt>Works</dt><dd>£19,700</dd></div><div><dt>Target value</dt><dd class="g">£160,000</dd></div></dl>
+          <ol class="lot-track" aria-label="Progress">
+            <li class="done">Spotted at auction</li><li class="done">Legal pack and numbers</li><li class="done">Price agreed</li><li class="done">Finance and valuation</li><li class="now">Completing 8 Jan 2027</li><li>Refurb</li><li>Sale</li>
+          </ol>
+        </article>
+      </div>
+      <div class="ab-foot">
+        <p><b>100+</b> offers made for our clients in the last month alone. We only go ahead when the numbers work.</p>
+        <button type="button" class="btn btn-gold" data-book>Get deals like these <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
   <!-- TWO ROUTES -->
   <section class="band" id="routes">
     <div class="wrap">
@@ -3712,7 +3797,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </div>
       <div class="rt-grid">
         <article class="rt">
-          <div class="rt-img"><img src="img/chorley-or-05.jpg" alt="New kitchen in our Chorley buy-to-let" loading="lazy"><span class="rt-pill">From about £50k</span></div>
+          <div class="rt-img"><img src="img/chorley-or-04.jpg" alt="The finished front room in our Chorley buy-to-let" loading="lazy"><span class="rt-pill">From about £50k</span></div>
           <div class="rt-body">
             <span class="rt-k">Buy-to-let</span>
             <h3>Houses bought below value, refurbished and let</h3>
@@ -3728,7 +3813,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           </div>
         </article>
         <article class="rt">
-          <div class="rt-img"><img src="img/4b190517484b7027.jpg" alt="Finished shared kitchen in our Greenford HMO" loading="lazy"><span class="rt-pill">Typically £190k+ of your cash</span></div>
+          <div class="rt-img"><img src="img/394e7ec9d4d7647b.jpg" alt="A finished shared kitchen in one of our HMOs" loading="lazy"><span class="rt-pill">Typically £190k+ of your cash</span></div>
           <div class="rt-body">
             <span class="rt-k">HMO conversion</span>
             <h3>Family houses turned into en-suite HMOs</h3>
