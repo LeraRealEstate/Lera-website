@@ -3465,35 +3465,39 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @media (max-width:560px){.hx-deal.d2{margin-top:28px}.hx-ph{aspect-ratio:1}.hx-db{padding:12px}.hx-db dd{font-size:13.5px}.hx-cta{width:100%;justify-content:center}.hx-actions .btn-ghost{width:100%;justify-content:center}}
 
 
-/* home hero: phone polish */
-@media (max-width:760px){.topbar .tb-long{display:none}.topbar-in{justify-content:center;padding-left:0}}
+/* home hero: phone layout */
+.hx-mb{display:none}
+@media (max-width:760px){.topbar{display:none}}
 @media (max-width:560px){
-  .hx{padding-block:calc(var(--hdr-h,80px) + 26px) 40px}
-  .hx-long{display:none}
-  .hx-copy{gap:18px}
-  .hx .eyebrow{font-size:11px;letter-spacing:.26em}
-  .hx h1{font-size:clamp(38px,11vw,46px);line-height:1.04}
-  .hx-lede{font-size:16.5px;line-height:1.55}
-  .hx-actions{gap:10px}
-  .hx-cta{padding:18px 22px;font-size:13px;white-space:nowrap}
-  .hx-actions .btn-ghost{padding:14px 22px}
-  .hx-micro{font-size:13px;gap:4px 14px;margin-top:-4px}
-  .hx-trust{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:14px 0 2px;margin-top:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
-  .hx-trust::-webkit-scrollbar{display:none}
-  .hx-trust li{flex:none;white-space:nowrap;font-size:12.5px;padding:7px 12px;border:1px solid var(--ink-line);border-radius:999px;background:rgba(255,255,255,.03)}
-  .hx-grid{gap:26px}
-  .hx-deals{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(20px, env(safe-area-inset-left,0px)));padding:4px max(20px, env(safe-area-inset-left,0px)) 10px;scrollbar-width:none;max-width:none}
+  .hx-dk,.hx-long,.hx-micro,.hx-trust,.hx-actions .btn-ghost{display:none}
+  .hx-mb{display:block}
+  .hx{padding-block:calc(var(--hdr-h,72px) + 30px) 34px;background:radial-gradient(90% 50% at 100% 0%, rgba(207,168,100,.28), transparent 70%), radial-gradient(70% 40% at 0% 100%, rgba(140,90,40,.22), transparent 70%), var(--ink)}
+  .hx-grid{gap:30px}
+  .hx-copy{gap:16px}
+  .hx .eyebrow{font-size:10.5px;letter-spacing:.22em;padding:7px 12px;border:1px solid rgba(207,168,100,.35);border-radius:999px;justify-self:start;background:rgba(207,168,100,.08)}
+  .hx .eyebrow::before{display:none}
+  .hx h1{font-size:clamp(40px,11.6vw,48px);line-height:1.02;letter-spacing:-.025em}
+  .hx h1 em{margin-top:2px}
+  .hx-lede{font-size:17px;line-height:1.5;color:var(--ink-muted)}
+  .hx-lede b{color:var(--ink-fg);font-weight:600}
+  .hx-actions{margin-top:4px}
+  .hx-cta{width:100%;justify-content:center;padding:19px 22px;font-size:13px;white-space:nowrap}
+  .hp-strip-in{padding-block:18px;gap:14px 0}.hp-strip-in b{font-size:19px}.hp-strip-in span{font-size:12.5px}
+  .hx-mrate{font-size:12.5px;white-space:nowrap;color:var(--ink-muted);text-align:center;margin-top:-4px}
+  .hx-mrate b{color:var(--ink-fg)}
+  .hx-deals{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(20px, env(safe-area-inset-left,0px)));padding:2px max(20px, env(safe-area-inset-left,0px)) 6px;scrollbar-width:none;max-width:none}
   .hx-deals::-webkit-scrollbar{display:none}
-  .hx-deal{flex:0 0 84%;scroll-snap-align:center;display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto;border-radius:18px;box-shadow:0 20px 50px -30px rgba(207,168,100,.6)}
+  .hx-deal{flex:0 0 78%;scroll-snap-align:start;scroll-margin-left:20px;position:relative;display:block;aspect-ratio:4/5;border-radius:22px;box-shadow:0 24px 50px -28px rgba(207,168,100,.55)}
   .hx-deal.d2{margin-top:0}
-  .hx-ph{aspect-ratio:auto;height:100%;min-height:170px}
-  .hx-tag{font-size:9px;letter-spacing:.12em;padding:5px 8px;left:8px;top:8px}
-  .hx-db{padding:12px 12px 14px;align-content:start}
-  .hx-db b{font-size:16px}
-  .hx-db small{font-size:12px}
-  .hx-db dl{grid-template-columns:1fr 1fr;gap:6px 8px;margin-top:8px}
-  .hx-db dt{font-size:10.5px}
-  .hx-db dd{font-size:13px}
+  .hx-ph{position:absolute;inset:0;aspect-ratio:auto}
+  .hx-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,9,0) 30%,rgba(15,12,9,.65) 55%,rgba(15,12,9,.96) 100%)}
+  .hx-tag{font-size:9.5px;letter-spacing:.16em;padding:6px 10px;left:12px;top:12px;z-index:1}
+  .hx-db{position:absolute;left:0;right:0;bottom:0;padding:16px;z-index:1}
+  .hx-db b{font-size:20px}
+  .hx-db small{font-size:12.5px;color:rgba(251,246,238,.72)}
+  .hx-db dl{grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(207,168,100,.3)}
+  .hx-db dt{font-size:11px;color:rgba(251,246,238,.6)}
+  .hx-db dd{font-size:15px}
 }
 .hp-strip{background:var(--surface);border-bottom:1px solid var(--line)}
 .hp-strip-in{display:grid;grid-template-columns:repeat(4,1fr);padding-block:22px}
@@ -3654,11 +3658,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="hx-copy">
         <span class="eyebrow">Buy-to-lets &amp; HMOs<span class="hx-long">, fully managed</span></span>
         <h1>Own property that pays. <em>We run the whole deal.</em></h1>
-        <p class="hx-lede">We find buy-to-let houses and HMO projects for investors, then handle everything: the numbers, the purchase, the finance, the refurb, the tenants and the refinance. You make the decisions and own 100% of the property.</p>
+        <p class="hx-lede hx-dk">We find buy-to-let houses and HMO projects for investors, then handle everything: the numbers, the purchase, the finance, the refurb, the tenants and the refinance. You make the decisions and own 100% of the property.</p>
+        <p class="hx-lede hx-mb">We find it, buy it, refurbish it, let it and refinance it. <b>You own 100%.</b></p>
         <div class="hx-actions">
           <button type="button" class="btn btn-gold hx-cta" data-book>Book your free <span class="hx-long">strategy </span>call <span class="arr" aria-hidden="true">→</span></button>
           <a class="btn btn-ghost" href="#deals" data-scroll="deals">See deals we've done</a>
         </div>
+        <p class="hx-mrate hx-mb">Free 15 minutes · Video or phone · No obligation</p>
         <p class="hx-micro"><span>Free 15-minute call</span><span>Video or phone</span><span>No obligation</span></p>
         <ul class="hx-trust" aria-label="Why investors trust us">
           <li><span class="hx-stars" aria-hidden="true">★★★★★</span><b>5.0</b>&nbsp;on Google</li>
