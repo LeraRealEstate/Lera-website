@@ -84,15 +84,8 @@
     h+=row('Pays off the bridging loan','−'+gbp(d.bridge));
     h+=row('Comes back to you',gbp(back),'hl');
     h+=row(left>0?'Left in the deal':'All your cash back, plus',gbp(Math.abs(left)),'tot');
-    if(d.rent){var mi=Math.round(m*rate/100/12),la=Math.round(d.rent*.15),ins=25,net=d.rent-mi-la-ins;
-      h+=row('Each month','','sec');
-      h+=row('Rent (our estimate)',gbp(d.rent));
-      h+=row('Mortgage interest ('+rate+'%, interest-only)','−'+gbp(mi));
-      h+=row('Letting, management and voids (15%)','−'+gbp(la));
-      h+=row('Landlord insurance','−'+gbp(ins));
-      h+=row('Yours each month',(net<0?'<span class="neg">':'')+gbp(net)+(net<0?'</span>':''),'hl');
-      if(left>0&&net>0)h+=row('Yearly return on the cash left in',(net*12/left*100).toFixed(1)+'%');
-    }else{h+=row('Each month','','sec');h+='<tr><td>Rent estimate</td><td class="wrap">Being confirmed with local letting agents</td></tr>'}
+    h+=row('Rental income','','sec');
+    h+=d.rent?row('Rent (our estimate)',gbp(d.rent)+' a month'):'<tr><td>Rent estimate</td><td class="wrap">Being confirmed with local letting agents</td></tr>';
     return h}
   var KEY='lera_inv',SEEN='lera_seen';
   function load(k,def){try{return JSON.parse(localStorage.getItem(k))||def}catch(e){return def}}
@@ -116,19 +109,18 @@
     '<h2>'+esc(d.ty)+' <span>in '+esc(d.t)+', '+esc(d.c)+'</span></h2><p class="ldm-about">'+esc(d.about)+'</p>'+
     '<dl class="ldm-tiles">'+tiles.map(function(x,i){return '<div><dt>'+x[0]+'</dt><dd'+(x[2]?' class="g"':'')+(i>2&&!unlocked?' style="filter:blur(6px)" aria-hidden="true"':'')+'>'+x[1]+'</dd></div>'}).join('')+'</dl>'+
     '<h3>The house</h3><dl class="ldm-facts">'+d.facts.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl>'+
-    '<div class="ldm-lockw'+(unlocked?'':' locked')+'" id="ldm-lockw"><div class="ldm-lockmsg"><div><b>See the full breakdown</b><p>Every cost, the refinance and the monthly income. Enter your details once and every deal unlocks.</p><button type="button" class="ldm-btn" id="ldm-unl">Unlock the numbers →</button></div></div><div class="ldm-lockc"'+(unlocked?'':' aria-hidden="true"')+'>'+
+    '<div class="ldm-lockw'+(unlocked?'':' locked')+'" id="ldm-lockw"><div class="ldm-lockmsg"><div><b>See the full breakdown</b><p>Every cost, the refinance and the rent. Enter your details once and every deal unlocks.</p><button type="button" class="ldm-btn" id="ldm-unl">Unlock the numbers →</button></div></div><div class="ldm-lockc"'+(unlocked?'':' aria-hidden="true"')+'>'+
     '<h3>The works <small>costed from the listing photos</small></h3><table class="ldm-t">'+d.works.map(function(x){return row(esc(x[0]),gbp(x[1]))}).join('')+row('Total works',gbp(d.w),'tot')+'</table>'+
-    '<h3>The money, step by step <small>illustrative only: do your own due diligence</small></h3><div class="ldm-ctl"><span>Refinance at</span><span class="ldm-seg" role="group" aria-label="Mortgage size"><button type="button" data-l="0.75" aria-pressed="'+(ltv===.75)+'">75%</button><button type="button" data-l="0.8" aria-pressed="'+(ltv===.8)+'">80%</button></span><label>Mortgage rate <input id="ldm-rate" type="number" step="0.1" min="1" max="12" value="'+rate+'">%</label></div>'+
+    '<h3>The money, step by step <small>illustrative only: do your own due diligence</small></h3><div class="ldm-ctl"><span>Refinance at</span><span class="ldm-seg" role="group" aria-label="Mortgage size"><button type="button" data-l="0.75" aria-pressed="'+(ltv===.75)+'">75%</button><button type="button" data-l="0.8" aria-pressed="'+(ltv===.8)+'">80%</button></span></div>'+
     '<table class="ldm-t" id="ldm-money">'+money(d)+'</table>'+
     '<h3>Why the value after works stands up</h3><ul class="ldm-comps">'+d.comps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
-    '<p class="ldm-fine"><b>Important:</b> all figures on this page are illustrative only and must not be relied on. They are our estimates at the time of writing, not a valuation, offer or guarantee, and they can change. Investors must carry out their own due diligence and take independent legal, financial, tax and survey advice before committing to any purchase. The seller or auctioneer has accepted our offer, but until contracts exchange the deal can still fall through. Stamp duty is shown at additional-property rates; mortgage terms depend on the lender and on you. This is not financial advice. Property values can go down as well as up, and you could lose money.</p>'+
+    '<p class="ldm-fine"><b>Important:</b> all figures on this page are illustrative only and must not be relied on. They are our estimates at the time of writing, not a valuation, offer or guarantee, and they can change. Investors must carry out their own due diligence and take independent legal, financial, tax and survey advice before committing to any purchase. The seller or auctioneer has accepted our offer, but until contracts exchange the deal can still fall through. Stamp duty is shown at additional-property rates; mortgage terms depend on the lender and on you, and running costs (mortgage, letting, insurance, repairs) come out of the rent. This is not financial advice. Property values can go down as well as up, and you could lose money.</p>'+
     '</div><aside class="ldm-side" id="ldm-side"><div class="ldm-card" id="ldm-card"></div>'+
     '<div class="ldm-mini"><b>We run the whole deal for you:</b> legal, finance, builders, tenant and refinance. You own 100% of the house.</div></aside></div>'+
     '<div class="ldm-bar"><button type="button" class="ldm-btn" id="ldm-jump">'+(unlocked?'Get the address and legal pack →':'See the full breakdown →')+'</button></div></div>';
     ov.querySelector('.ldm-x').onclick=close;
     ov.querySelectorAll('.ldm-thumbs button').forEach(function(b){b.onclick=function(){ov.querySelector('#ldm-big').src='/img/deals/'+ph[+b.dataset.i]+'.jpg';ov.querySelectorAll('.ldm-thumbs button').forEach(function(x){x.classList.toggle('on',x===b)})}});
     ov.querySelectorAll('.ldm-seg button').forEach(function(b){b.onclick=function(){ltv=+b.dataset.l;ov.querySelectorAll('.ldm-seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});ov.querySelector('#ldm-money').innerHTML=money(cur)}});
-    ov.querySelector('#ldm-rate').addEventListener('input',function(e){var r=parseFloat(e.target.value);if(r>0&&r<20){rate=r;ov.querySelector('#ldm-money').innerHTML=money(cur)}});
     function jump(){var s=ov.querySelector('#ldm-side');s.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){try{var i=s.querySelector('input:not([type=hidden]),#ldm-one');i&&i.focus({preventScroll:true})}catch(e){}},500)}
     ov.querySelector('#ldm-jump').onclick=jump;ov.querySelector('#ldm-unl').onclick=jump;
     if(unlocked)cardDone();else cardForm();
@@ -139,7 +131,7 @@
       c.querySelector('#ldm-one').onclick=function(){unlock(me)};
       c.querySelector('#ldm-edit').onclick=function(){cardForm.full=true;cardForm();cardForm.full=false};return}
     c.innerHTML=(me.name?'<p class="ldm-ok">✓ Welcome back, '+esc(String(me.name).split(' ')[0])+'. Your details are filled in.</p>':'')+
-    '<h4>See the full breakdown, <em>free.</em></h4><p>Enter your details once to unlock every cost, the refinance and the monthly income, on this house and every deal we list.</p>'+
+    '<h4>See the full breakdown, <em>free.</em></h4><p>Enter your details once to unlock every cost, the refinance and the rent, on this house and every deal we list.</p>'+
     '<form class="ldm-f" novalidate><label>Full name<input name="name" autocomplete="name" required value="'+esc(me.name||'')+'"></label><label>Mobile<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required value="'+esc(me.phoneRaw||'')+'"></label><label>Email<input name="email" type="email" autocomplete="email" required value="'+esc(me.email||'')+'"></label>'+
     '<label>Budget<select name="budget">'+['£50k–£100k','£100k–£200k','£200k–£400k','£400k+'].map(function(b){return '<option'+((me.budget||'£100k–£200k')===b?' selected':'')+'>'+b+'</option>'}).join('')+'</select></label>'+
     '<input class="ldm-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="ldm-err" role="alert">'+esc(err||'')+'</p><button class="ldm-btn" type="submit">Show me the numbers →</button>'+
