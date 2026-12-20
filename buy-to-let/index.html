@@ -208,7 +208,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <p class="bh-trust"><span class="st">★★★★★</span> 5.0 on Google · <span class="prs-chip" style="display:inline-block;background:#fff;border-radius:6px;padding:4px 8px;vertical-align:middle;line-height:0"><img src="/img/prs-logo.png" alt="Property Redress Scheme member" width="112" height="32" style="height:20px;width:auto;display:block"></span> · ICO registered</p>
     </div>
     <a class="bh-deal" href="/#chorley">
-      <div class="bh-ph"><img src="/img/chorley-or-01.jpg" alt="Our Chorley buy-to-let after the refurb"><span>Completed · Chorley</span></div>
+      <div class="bh-ph"><img src="/img/chorley-lounge-styled.jpg" alt="Our Chorley buy-to-let after the refurb, AI-styled"><span>Completed · Chorley · AI-styled</span></div>
       <div class="bh-db">
         <b>3-bed terrace, Chorley</b>
         <dl><div><dt>Bought</dt><dd>£90,000</dd></div><div><dt>Works</dt><dd>£9,000</dd></div><div><dt>Valued at</dt><dd class="g">£125,000</dd></div><div><dt>Rent</dt><dd>£850/mo</dd></div></dl>
@@ -272,8 +272,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="intro">A tired three-bed terrace, full of rubbish, with damp walls and a damaged chimney. We cleared it, fixed it, refurbished it and let it.</p>
     <div class="ba">
       <figure><img src="/img/chorley-zoopla-04.jpg" alt="The Chorley house as bought" loading="lazy"><figcaption>Before</figcaption></figure>
-      <figure><img src="/img/chorley-or-04.jpg" alt="The finished front room" loading="lazy"><figcaption>After</figcaption></figure>
-      <figure><img src="/img/chorley-or-05.jpg" alt="The new kitchen" loading="lazy"><figcaption>After</figcaption></figure>
+      <figure><img src="/img/chorley-lounge-styled.jpg" alt="The finished front room, AI-styled" loading="lazy"><figcaption>After · AI-styled</figcaption></figure>
+      <figure><img src="/img/chorley-kitchen-styled.jpg" alt="The finished kitchen, AI-styled" loading="lazy"><figcaption>After · AI-styled</figcaption></figure>
     </div>
     <div class="cs">
       <div><span>Bought for</span><b>£90,000</b></div>
@@ -284,6 +284,64 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div><span>Investor's cash left in</span><b>£19,750</b></div>
     </div>
     <div class="btns" style="margin-top:22px"><a class="btn btn-ink" href="/#chorley">See all the photos and figures</a></div>
+  </div>
+</section>
+
+<!-- AGREED DEALS -->
+<section class="agd" id="agreed"><style>
+.agd{background:#F5EFE4;color:#15120E;padding:clamp(64px,8vw,104px) 0}
+.agd .agd-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.agd-head{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:end;margin-bottom:36px}
+.agd-k{font:600 12px/1 "Jost",system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#A9833F;display:inline-flex;align-items:center;gap:10px}
+.agd-k i{width:8px;height:8px;border-radius:50%;background:#3FAE68;box-shadow:0 0 0 4px rgba(63,174,104,.18)}
+.agd h2{font-family:"Jost",system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;font-size:clamp(32px,4.4vw,54px);margin:14px 0 0}
+.agd h2 em{font-style:normal;color:#A9833F}
+.agd-head p{margin:0;font-size:17px;line-height:1.6;color:#5a5046}
+.agd-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.agd-stats span{font:500 13px "Figtree",system-ui,sans-serif;background:#fff;border:1px solid rgba(21,18,14,.12);border-radius:999px;padding:8px 14px}
+.agd-stats b{font-weight:700}
+.agd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.agd-c{background:#fff;border:1px solid rgba(21,18,14,.1);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(21,18,14,.04),0 10px 30px -18px rgba(21,18,14,.35);min-width:0}
+.agd-ph{position:relative;aspect-ratio:4/3;background:#EDE4D4;overflow:hidden}
+.agd-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.agd-c:hover .agd-ph img{transform:scale(1.04)}
+.agd-st{position:absolute;left:12px;top:12px;font:700 11px "Jost",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:#15120E;color:#7FE0A2;border-radius:999px;padding:7px 11px;display:inline-flex;gap:7px;align-items:center}
+.agd-st::before{content:"";width:6px;height:6px;border-radius:50%;background:#7FE0A2}
+.agd-src{position:absolute;right:12px;bottom:12px;font:500 11px "Figtree",system-ui,sans-serif;background:rgba(21,18,14,.72);color:#F5EFE4;border-radius:999px;padding:5px 10px}
+.agd-b{padding:18px 18px 20px;display:grid;gap:4px}
+.agd-b h3{font-family:"Jost",system-ui,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.01em;margin:0}
+.agd-b h3 small{font:400 14px "Figtree",system-ui,sans-serif;color:#857B6D;margin-left:6px}
+.agd-t{margin:0;font-size:14px;color:#5a5046}
+.agd-n{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(21,18,14,.1);border-radius:12px;overflow:hidden;margin:12px 0 0}
+.agd-n div{background:#FAF6EE;padding:10px 12px;min-width:0}
+.agd-n dt{font-size:11.5px;color:#857B6D}
+.agd-n dd{margin:2px 0 0;font:600 16px "Figtree",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.agd-n dd.g{color:#8A6A2E}
+.agd-foot{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;margin-top:32px}
+.agd-note{margin:0;font-size:13px;line-height:1.55;color:#857B6D;max-width:62ch}
+.agd-cta{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:600 16px/1 "Figtree",system-ui,sans-serif;padding:18px 26px;border-radius:999px;background:#15120E;color:#F5EFE4;text-decoration:none}
+.agd-cta:hover{background:#2a241c}
+@media (max-width:980px){.agd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.agd-head{grid-template-columns:1fr}}
+@media (max-width:640px){.agd-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:4px 20px 12px;scrollbar-width:none}.agd-grid::-webkit-scrollbar{display:none}.agd-c{flex:0 0 86%;scroll-snap-align:center}.agd-n div{padding:9px 8px}.agd-n dt{font-size:10.5px}.agd-n dd{font-size:14.5px}.agd-cta{width:100%;justify-content:center}.agd-swipe{display:block!important}}
+.agd-next{background:#15120E;color:#F5EFE4;padding:28px;justify-content:space-between;gap:24px;border-color:#15120E}.agd-next h3{font-family:"Jost",system-ui,sans-serif;font-weight:400;font-size:30px;line-height:1.1;margin:14px 0 10px}.agd-next p{margin:0;color:#BDB2A2;font-size:15.5px;line-height:1.55}
+.agd-swipe{display:none;font-size:13px;color:#857B6D;margin:0 0 12px}
+</style>
+  <div class="agd-wrap">
+    <div class="agd-head">
+      <div><span class="agd-k"><i aria-hidden="true"></i>Agreed this month</span>
+      <h2>Houses we've agreed, <em>ready for our investors.</em></h2></div>
+      <div><p>Every one of these was found, checked and negotiated by our team in the last few weeks, mostly at or just after auction. Some are already with clients; others are waiting for the right investor.</p>
+      <div class="agd-stats"><span><b>11</b> offers accepted</span><span>about <b>300</b> offers a week</span><span>from <b>£46,000</b></span></div></div>
+    </div>
+    <p class="agd-swipe">Swipe to see all 11 →</p>
+    <ul class="agd-grid">
+      <li class="agd-c"><div class="agd-ph"><img src="/img/deals/north-walsham.jpg" alt="3-bed detached period house in North Walsham, Norfolk, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>North Walsham<small>Norfolk</small></h3><p class="agd-t">3-bed detached period house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£180,000</dd></div><div><dt>Works</dt><dd>£18,000</dd></div><div><dt>Est. value after</dt><dd class="g">£265,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/stalybridge.jpg" alt="3-bed end-terrace house in Stalybridge, Greater Manchester, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>Stalybridge<small>Greater Manchester</small></h3><p class="agd-t">3-bed end-terrace house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£129,000</dd></div><div><dt>Works</dt><dd>£25,000</dd></div><div><dt>Est. value after</dt><dd class="g">£210,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/cinderford.jpg" alt="Detached stone house in Cinderford, Gloucestershire, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>Cinderford<small>Gloucestershire</small></h3><p class="agd-t">Detached stone house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£151,000</dd></div><div><dt>Works</dt><dd>£12,000</dd></div><div><dt>Est. value after</dt><dd class="g">£230,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/bungay.jpg" alt="3-bed semi-detached house in Bungay, Suffolk, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>Bungay<small>Suffolk</small></h3><p class="agd-t">3-bed semi-detached house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£140,000</dd></div><div><dt>Works</dt><dd>£15,500</dd></div><div><dt>Est. value after</dt><dd class="g">£210,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/launceston.jpg" alt="2-bed detached bungalow in Launceston, Cornwall, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Agreed before auction</span></div><div class="agd-b"><h3>Launceston<small>Cornwall</small></h3><p class="agd-t">2-bed detached bungalow</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£100,000</dd></div><div><dt>Works</dt><dd>£32,000</dd></div><div><dt>Est. value after</dt><dd class="g">£200,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/crewe.jpg" alt="Semi-detached house in Crewe, Cheshire, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>Crewe<small>Cheshire</small></h3><p class="agd-t">Semi-detached house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£103,700</dd></div><div><dt>Works</dt><dd>£19,000</dd></div><div><dt>Est. value after</dt><dd class="g">£160,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/crewkerne.jpg" alt="Three-storey terraced house in Crewkerne, Somerset, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>Crewkerne<small>Somerset</small></h3><p class="agd-t">Three-storey terraced house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£83,000</dd></div><div><dt>Works</dt><dd>£28,000</dd></div><div><dt>Est. value after</dt><dd class="g">£170,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/great-yarmouth.jpg" alt="End-terrace house in Great Yarmouth, Norfolk, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>Great Yarmouth<small>Norfolk</small></h3><p class="agd-t">End-terrace house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£79,000</dd></div><div><dt>Works</dt><dd>£32,000</dd></div><div><dt>Est. value after</dt><dd class="g">£150,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/st-austell.jpg" alt="Mid-terrace house in St Austell, Cornwall, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>St Austell<small>Cornwall</small></h3><p class="agd-t">Mid-terrace house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£105,000</dd></div><div><dt>Works</dt><dd>£8,000</dd></div><div><dt>Est. value after</dt><dd class="g">£150,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/skelmersdale.jpg" alt="Terraced house in Skelmersdale, Lancashire, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>Skelmersdale<small>Lancashire</small></h3><p class="agd-t">Terraced house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£63,000</dd></div><div><dt>Works</dt><dd>£25,000</dd></div><div><dt>Est. value after</dt><dd class="g">£115,000</dd></div></dl></div></li><li class="agd-c"><div class="agd-ph"><img src="/img/deals/hartlepool.jpg" alt="2-bed terraced house, tenanted in Hartlepool, County Durham, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Agreed with the agent</span></div><div class="agd-b"><h3>Hartlepool<small>County Durham</small></h3><p class="agd-t">2-bed terraced house, tenanted</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£46,000</dd></div><div><dt>Works</dt><dd>£1,500</dd></div><div><dt>Est. value after</dt><dd class="g">£65,000</dd></div></dl></div></li>
+    <li class="agd-c agd-next"><div><span class="agd-k" style="color:#E8CB93">Your turn</span><h3>Want the next one?</h3><p>Tell us your budget and where you'd like to buy. We'll match you to deals like these, and run the whole thing for you.</p></div><button type="button" class="agd-cta" style="background:#CFA864;color:#15120E" data-book="btl">Get matched to a deal <span aria-hidden="true">→</span></button></li>
+    </ul>
+    <div class="agd-foot">
+      <p class="agd-note">Prices are the offers the seller or auctioneer accepted. Until contracts exchange, a deal can still fall through. Values after works are our estimates from local sold prices, not valuations. Photos are from the sale listings, taken before any work.</p>
+      <button type="button" class="agd-cta" data-book="btl">Get deals like these <span aria-hidden="true">→</span></button>
+    </div>
   </div>
 </section>
 
