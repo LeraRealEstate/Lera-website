@@ -139,6 +139,8 @@ function doPost(e) {
   if (p._honey) return out_({ ok: true });
   if (p.key !== LEAD_KEY) return out_({ ok: false });
   if (p.action === 'book') return out_(book_(p));
+  if (p.action === 'otp_send') return out_(otpSend_(p.phone));
+  if (p.action === 'otp_check') return out_(otpCheck_(p.phone, p.code));
 
   // Ad tags: fall back to the full page address if the page couldn't pass them separately
   if (!p.utm_source && p.url) {
@@ -157,6 +159,7 @@ function doPost(e) {
   var guideName = p.guide === 'btl' ? 'Downloaded buy-to-let guide' : 'Downloaded HMO guide';
   var action = p.action === 'call' ? 'Booked / requested a call' : p.action === 'enquiry' ? 'Website enquiry' : guideName;
   var line = when + ' ' + action + (p.message ? ': ' + p.message : '') + (p.page ? ' (' + p.page + ')' : '');
+  if (p.deal) line = when + ' Asked for the deal pack: ' + p.deal + (p.phone_verified === 'yes' ? ' (mobile verified by text)' : '') + (p.page ? ' (' + p.page + ')' : '');
 
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -167,6 +170,7 @@ function doPost(e) {
       if (!getCell_(c, 'budget') && p.budget) setCell_(c, 'budget', p.budget);
       if (!getCell_(c, 'phone') && p.phone) setCell_(c, 'phone', String(p.phone));
       if (!getCell_(c, 'meta click id') && p.fbclid) setCell_(c, 'meta click id', p.fbclid);
+      if (p.deal) { var dp = getCell_(c, 'deal / property'); if (String(dp).indexOf(p.deal) < 0) setCell_(c, 'deal / property', dp ? dp + ' | ' + p.deal : p.deal); }
     } else {
       var sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB_LEADS);
       var values = {
@@ -174,7 +178,8 @@ function doPost(e) {
         'name': name, 'phone': String(p.phone || ''), 'email': String(p.email || ''),
         'source': isAd ? (src.indexOf('insta') > -1 ? 'Instagram ad' : 'Facebook ad') : 'Website' + (p.referrer ? ' (came from ' + p.referrer + ')' : ''),
         'status': 'New', 'budget': p.budget || '',
-        'looking for': (p.action === 'call' ? 'Asked for a call' : p.action === 'enquiry' ? 'Website enquiry' : guideName) + (p.guide === 'btl' ? ' (buy-to-let)' : ''),
+        'looking for': p.deal ? 'Deal pack for an agreed house' : (p.action === 'call' ? 'Asked for a call' : p.action === 'enquiry' ? 'Website enquiry' : guideName) + (p.guide === 'btl' ? ' (buy-to-let)' : ''),
+        'deal / property': p.deal || '',
         'notes': p.message || '', 'communication log': line, 'last contacted': '',
         'campaign': p.utm_campaign || '', 'ad': p.utm_content || '', 'landing page': p.page || '', 'meta click id': p.fbclid || ''
       };
@@ -191,7 +196,7 @@ function doPost(e) {
 
 // New-lead alert to info@ (sent from Google's servers, so it can't be lost the way FormSubmit alerts were)
 function alertLead_(p, existing) {
-  var rows = [['Name', p.name], ['Email', p.email], ['Phone', p.phone], ['Budget', p.budget], ['Timeline', p.timeline],
+  var rows = [['Name', p.name], ['Email', p.email], ['Phone', p.phone + (p.phone_verified === 'yes' ? ' (verified by text code)' : p.phone_verified === 'no' ? ' (not verified)' : '')], ['Deal', p.deal], ['Budget', p.budget], ['Timeline', p.timeline],
     ['Wants', (p.action === 'call' ? 'A call' : p.action === 'enquiry' ? 'Enquiry' : p.guide === 'btl' ? 'The buy-to-let guide' : 'The HMO guide') + (p.guide === 'btl' && p.action === 'call' ? ' (buy-to-let page)' : '')], ['Page', p.page],
     ['Campaign', p.utm_campaign], ['Ad', p.utm_content], ['Message', p.message],
     ['On the Sheet', existing ? 'Already a contact - added to their record (' + existing.sh.getName() + ')' : 'New row on the Leads tab']]
@@ -749,4 +754,40 @@ function metaBackfill() {
     var vals = sh.getRange(2, cs + 1, sh.getLastRow() - 1, 1).getValues();
     vals.forEach(function (x, i) { if (metaEvent_(x[0])) metaStage_(sh, i + 2, String(x[0])); });
   });
+}
+
+
+/* ---------- mobile number check by text code (Twilio Verify) ----------
+   Turns on when these Script properties are set (Project Settings > Script properties):
+   TWILIO_SID, TWILIO_TOKEN, TWILIO_VERIFY_SID. Until then the website skips the code step. */
+function twilio_() {
+  var pr = PropertiesService.getScriptProperties();
+  var t = { sid: pr.getProperty('TWILIO_SID'), tok: pr.getProperty('TWILIO_TOKEN'), svc: pr.getProperty('TWILIO_VERIFY_SID') };
+  return t.sid && t.tok && t.svc ? t : null;
+}
+function twilioPost_(t, path, payload) {
+  var r = UrlFetchApp.fetch('https://verify.twilio.com/v2/Services/' + t.svc + path, {
+    method: 'post', payload: payload, muteHttpExceptions: true,
+    headers: { Authorization: 'Basic ' + Utilities.base64Encode(t.sid + ':' + t.tok) }
+  });
+  var body = {}; try { body = JSON.parse(r.getContentText()); } catch (e) {}
+  return { code: r.getResponseCode(), body: body };
+}
+function otpSend_(phone) {
+  phone = String(phone || '').replace(/[^\d+]/g, '');
+  if (!/^\+\d{8,15}$/.test(phone)) return { ok: false, reason: 'bad_number' };
+  var t = twilio_(); if (!t) return { ok: false, reason: 'not_configured' };
+  var cache = CacheService.getScriptCache(), k = 'otp_' + phone, n = +(cache.get(k) || 0);
+  if (n >= 3) return { ok: false, reason: 'too_many' };
+  cache.put(k, String(n + 1), 600);
+  var r = twilioPost_(t, '/Verifications', { To: phone, Channel: 'sms' });
+  if (r.code < 300) return { ok: true, sent: true };
+  return { ok: false, reason: r.body && r.body.code === 60200 ? 'bad_number' : 'send_failed' };
+}
+function otpCheck_(phone, code) {
+  phone = String(phone || '').replace(/[^\d+]/g, ''); code = String(code || '').replace(/\D/g, '');
+  var t = twilio_(); if (!t) return { ok: false, reason: 'not_configured' };
+  if (!/^\+\d{8,15}$/.test(phone) || code.length < 4) return { ok: false, reason: 'bad_code' };
+  var r = twilioPost_(t, '/VerificationCheck', { To: phone, Code: code });
+  return r.code < 300 && r.body.status === 'approved' ? { ok: true, verified: true } : { ok: false, reason: 'bad_code' };
 }

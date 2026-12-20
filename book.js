@@ -103,7 +103,7 @@
     focusFirst()}
   function common(sc){sc.append('key',KEY);sc.append('name',S.name);sc.append('email',S.email);sc.append('phone',S.phone);sc.append('budget',S.budget);sc.append('interest',LBL[S.interest]||'');
     ['utm_source','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(function(k){var v=utm(k);if(v)sc.append(k,v)});sc.append('page',location.pathname);sc.append('url',location.href);
-    if(S.deal){sc.append('deal',S.deal);sc.append('alert','HOT LEAD: Wants full details of '+S.deal+' – '+S.name+' – '+S.budget);sc.append('timeline','Asked for full details: '+S.deal+' ('+(LBL[S.interest]||'')+')')}else{sc.append('alert','HOT LEAD: Call request – '+(LBL[S.interest]||'')+' – '+S.name+' – '+S.budget);sc.append('timeline','Interested in: '+(LBL[S.interest]||''))}return sc}
+    if(S.verified)sc.append('phone_verified',S.verified);if(S.deal){sc.append('deal',S.deal);sc.append('alert','HOT LEAD: Wants full details of '+S.deal+' – '+S.name+' – '+S.budget);sc.append('timeline','Asked for full details: '+S.deal+' ('+(LBL[S.interest]||'')+')')}else{sc.append('alert','HOT LEAD: Call request – '+(LBL[S.interest]||'')+' – '+S.name+' – '+S.budget);sc.append('timeline','Interested in: '+(LBL[S.interest]||''))}return sc}
   function sendLead(){try{var sc=common(new URLSearchParams());sc.append('action','call');fetch(EXEC,{method:'POST',mode:'no-cors',keepalive:true,body:sc}).catch(function(){})}catch(e){}
     track('Lead',{content_name:'book-call-'+S.interest,value:1,currency:'GBP'})}
   function step4(msg){setProg(4);body.innerHTML='<p class="lb-k">Step 4 of 4</p><h2>Pick a time for your call.</h2><p class="lb-sub">A free 15-minute call with our founder, Akiva. UK time.</p><div id="lb-cal"><div class="lb-spin" aria-hidden="true"></div><p class="lb-msg">Finding free times…</p></div>';
@@ -136,7 +136,7 @@
       '<button type="button" class="lb-btn" id="lb-close2">Done</button></div>';
     body.querySelector('#lb-close2').onclick=close}
 
-  function open(pre){S.deal='';last=document.activeElement;ov.classList.add('open');document.documentElement.style.overflow='hidden';
+  function open(pre){S.deal='';S.verified='';last=document.activeElement;ov.classList.add('open');document.documentElement.style.overflow='hidden';
     if(pre&&LBL[pre]){S.interest=pre;step2()}else step1();track('OpenBooking',{})}
   function close(){ov.classList.remove('open');document.documentElement.style.overflow='';try{last&&last.focus()}catch(e){}}
   ov.querySelector('.lb-x').onclick=close;
@@ -145,8 +145,8 @@
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-book]');if(t){e.preventDefault();e.stopPropagation();open(t.getAttribute('data-book'))}},true);
   window.leraBook=open;
   // used by the homepage form: details already given, so send the lead and go straight to the calendar
-  window.leraBookPrefill=function(d,again){S.deal=d.deal||'';S.interest=d.interest||'unsure';S.budget=d.budget||'';S.name=d.name||'';S.email=d.email||'';S.phone=d.phone||'';
+  window.leraBookPrefill=function(d,again){S.deal=d.deal||'';S.verified=d.verified||'';S.interest=d.interest||'unsure';S.budget=d.budget||'';S.name=d.name||'';S.email=d.email||'';S.phone=d.phone||'';
     last=document.activeElement;ov.classList.add('open');document.documentElement.style.overflow='hidden';if(!again)sendLead();step4()};
-  window.leraSendLead=function(d){S.deal=d.deal||'';S.interest=d.interest||'unsure';S.budget=d.budget||'';S.name=d.name||'';S.email=d.email||'';S.phone=d.phone||'';sendLead()};
+  window.leraSendLead=function(d){S.deal=d.deal||'';S.verified=d.verified||'';S.interest=d.interest||'unsure';S.budget=d.budget||'';S.name=d.name||'';S.email=d.email||'';S.phone=d.phone||'';sendLead()};
   try{if(/[?&]book=1/.test(location.search)||location.hash==='#book')setTimeout(function(){open()},400)}catch(e){}
 })();
