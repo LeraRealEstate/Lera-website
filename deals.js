@@ -74,7 +74,6 @@
     if(d.extras.length){h+=row('Auction and legal-pack costs',gbp(d.ex));d.extras.forEach(function(x){h+=row(esc(x[0]),gbp(x[1]),'sub')})}
     h+=row('Works',gbp(d.w));
     h+=row('Lera fee, full service',gbp(d.fee));
-    h+=row('ID and compliance checks',gbp(d.comp));
     h+=row('Total cost',gbp(d.total),'tot');
     h+=row('Less the bridging loan (75% of the price)','−'+gbp(d.bridge));
     h+=row('Your cash in',gbp(d.total-d.bridge),'hl');
