@@ -291,6 +291,18 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 .gbadge .g{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #E6E6E6;display:flex;align-items:center;justify-content:center;font:700 17px Arial,sans-serif}
 .gbadge .g span:nth-child(1){color:#4285F4}
 .gbadge .st{color:#FBBC05;letter-spacing:2px;font-size:17px}
+
+.card .go,.go{background:#12A05C!important;color:#fff!important;box-shadow:0 10px 24px rgba(18,160,92,.35)!important}
+.card .go:hover,.go:hover{background:#0E8A4E!important;filter:none}
+.card .go svg,.go svg{color:#fff;stroke:#fff}
+.ctab .pcbox button{background:#12A05C!important;color:#fff!important}
+.mob a{background:#12A05C!important;color:#fff!important}
+.tiles.rows{grid-template-columns:1fr;gap:8px}
+.tiles.rows .tile{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;min-height:0;padding:13px 16px;gap:2px}
+.tiles.rows .tile b{font-size:16px;font-weight:700}
+.tiles.rows .tile small{font-size:13.5px;font-weight:500;color:var(--mu);line-height:1.35}
+.tiles.rows .tile[aria-pressed=true] small{color:#E9DFCF}
+.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .law{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0}
 .law div{background:var(--ink2);border:1px solid var(--ld);border-radius:16px;padding:18px}.law b{display:block;font-family:var(--D);font-weight:500;font-size:26px;color:var(--gold);margin-bottom:4px}.law span{font-size:15px;color:var(--mud)}
 </style>
@@ -321,7 +333,6 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="ch">
 <div class="ct"><span class="cdot"></span><span id="hdt">Free instant valuation</span></div>
-<div class="steps4" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 
 <div class="st" id="s0">
@@ -335,7 +346,6 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 
 <div class="st" id="s1" hidden>
 <button type="button" class="back" data-to="0">← Back</button>
-<p class="sk">Step 1 of 6</p>
 <h2>What kind of property is it?</h2>
 <div class="tiles t3" data-name="ptype">
 <button type="button" class="tile" data-v="Flat"><svg viewBox="0 0 40 40"><rect x="10" y="5" width="20" height="31" rx="1.5"/><path d="M15 11h3M22 11h3M15 17h3M22 17h3M15 23h3M22 23h3M18 36v-6h4v6"/></svg>Flat</button>
@@ -349,25 +359,27 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 
 <div class="st" id="s2" hidden>
 <button type="button" class="back" data-to="1">← Back</button>
-<p class="sk">Step 2 of 6</p>
-<h2>Is anyone living there?</h2>
-<span class="lbl">Tenancy</span>
+<h2>Is anyone living there at the moment?</h2>
 <div class="tiles t3 sm" data-name="tenanted">
 <button type="button" class="tile" data-v="Tenanted"><svg viewBox="0 0 40 40"><circle cx="14" cy="20" r="6"/><path d="M20 20h15M30 20v5M34 20v4"/></svg>Tenanted</button>
 <button type="button" class="tile" data-v="Empty"><svg viewBox="0 0 40 40"><path d="M10 35V6h20v29M6 35h28"/><circle cx="25" cy="21" r="1.4"/></svg>Empty</button>
 <button type="button" class="tile" data-v="Part let"><svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="2"/><path d="M20 7v26M7 20h26"/><path d="M8 8h11v11H8z" class="fill"/></svg>Part let</button>
 </div>
-<span class="lbl">Condition</span>
-<div class="tiles t3 sm" data-name="cond">
-<button type="button" class="tile" data-v="Good"><svg viewBox="0 0 40 40"><path d="M20 6l3.8 8.5 9.2.9-6.9 6.2 2 9.1L20 26l-8.1 4.7 2-9.1L7 15.4l9.2-.9z"/></svg>Good</button>
-<button type="button" class="tile" data-v="Needs some work"><svg viewBox="0 0 40 40"><rect x="8" y="6" width="20" height="9" rx="2"/><path d="M28 10.5h4v8H19v6M17 24.5h4V35h-4z"/></svg>Some work</button>
-<button type="button" class="tile" data-v="Needs full refurb"><svg viewBox="0 0 40 40"><path d="M23 8l9 9-4 4-9-9zM21 14 7 28l5 5 14-14"/></svg>Full refurb</button>
+</div>
+
+<div class="st" id="sC" hidden>
+<button type="button" class="back" data-to="2">← Back</button>
+<h2>What condition is it in?</h2>
+<div class="tiles rows" data-name="cond">
+<button type="button" class="tile" data-v="Good"><b>Ready to live in or let</b><small>Decent condition. It could be let out today without any work.</small></button>
+<button type="button" class="tile" data-v="Needs some work"><b>Needs updating</b><small>For example a tired kitchen or bathroom, decorating or new carpets.</small></button>
+<button type="button" class="tile" data-v="Needs full refurb"><b>Needs a full renovation</b><small>Major work, such as damp, rewiring, new heating or structural repairs.</small></button>
+<button type="button" class="tile" data-v="Not sure"><b>Not sure</b><small>That's fine, we'll talk it through with you.</small></button>
 </div>
 </div>
 
 <div class="st" id="s3" hidden>
-<button type="button" class="back" data-to="2">← Back</button>
-<p class="sk">Step 3 of 6</p>
+<button type="button" class="back" data-to="sC">← Back</button>
 <h2 id="h3">How many bedrooms?</h2>
 <div class="tiles t3 txt" data-name="beds">
 <button type="button" class="tile" data-v="Studio">Studio</button>
@@ -385,9 +397,37 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 <button class="go" type="button" id="go3">Next <svg width="20" height="20"><use href="#arr"/></svg></button>
 </div>
 
+<div class="st" id="sP" hidden>
+<button type="button" class="back" data-to="1">← Back</button>
+<h2>Tell us about the portfolio</h2>
+<span class="lbl">How many properties?</span>
+<div class="tiles t4 txt" data-name="pcount">
+<button type="button" class="tile" data-v="2-3">2–3</button>
+<button type="button" class="tile" data-v="4-5">4–5</button>
+<button type="button" class="tile" data-v="6-10">6–10</button>
+<button type="button" class="tile" data-v="11+">11+</button>
+</div>
+<span class="lbl">Are they let?</span>
+<div class="tiles t3 txt" data-name="ptn">
+<button type="button" class="tile" data-v="All tenanted">All tenanted</button>
+<button type="button" class="tile" data-v="A mix">A mix</button>
+<button type="button" class="tile" data-v="Mostly empty">Mostly empty</button>
+</div>
+<label class="lbl" for="pareas">Where are they? <span class="opt">(towns or areas)</span></label>
+<input class="in" id="pareas" placeholder="e.g. Manchester and Bolton" style="margin-bottom:14px">
+<span class="lbl">Rough total value <span class="opt">(optional)</span></span>
+<div class="chips2" data-name="pvalue">
+<button type="button" data-v="Under £500k">Under £500k</button>
+<button type="button" data-v="£500k-£1m">£500k–£1m</button>
+<button type="button" data-v="£1m-£3m">£1m–£3m</button>
+<button type="button" data-v="£3m+">£3m+</button>
+</div>
+<p class="err" id="eP">Please choose how many properties and whether they're let.</p>
+<button class="go" type="button" id="goP">Next <svg width="20" height="20"><use href="#arr"/></svg></button>
+</div>
+
 <div class="st" id="s4" hidden>
-<button type="button" class="back" data-to="3">← Back</button>
-<p class="sk">Step 4 of 6</p>
+<button type="button" class="back" id="back4" data-to="3">← Back</button>
 <h2>When would you like to sell?</h2>
 <div class="tiles t2 txt" data-name="when">
 <button type="button" class="tile" data-v="As soon as possible">As soon as possible</button>
@@ -410,7 +450,6 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 
 <div class="st" id="s5" hidden>
 <button type="button" class="back" data-to="4">← Back</button>
-<p class="sk">Step 5 of 6</p>
 <h2>Which property is it?</h2>
 <p class="pcshow">Postcode: <b id="pcv"></b> · <button type="button" id="pcedit">change</button></p>
 <div id="pcwrap" hidden><label class="lbl" for="pc">Postcode</label><input class="in" id="pc" autocomplete="postal-code" style="margin-bottom:12px"></div>
@@ -422,8 +461,7 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 </div>
 
 <div class="st" id="s6" hidden>
-<button type="button" class="back" data-to="5">← Back</button>
-<p class="sk">Step 6 of 6</p>
+<button type="button" class="back" id="back6" data-to="5">← Back</button>
 <div class="teaser" aria-hidden="true"><small id="tplace">Your valuation is ready</small><div class="blur">£1••,000 – £1••,000</div></div>
 <h2>Where shall we send it?</h2>
 <label class="lbl" for="nm">Full name</label>
@@ -619,11 +657,10 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 (function(){
 var EXEC='https://script.google.com/macros/s/AKfycbwf4waOlLXySLCoR7IFVy3cJHCbqOMoZ5qeJWeJf18i86S0RIgxJm7H0Po8dwNDGIAy/exec';
 var $=function(id){return document.getElementById(id)};
-var val={ptype:'',tenanted:'',cond:'',beds:'',when:'',why:''};
+var val={ptype:'',tenanted:'',cond:'',beds:'',when:'',why:'',pcount:'',ptn:'',pvalue:''};
 var place=null, valP=null, houseNo='', postcode='';
 var LAST=7;
-function show(n){for(var i=0;i<=LAST;i++)$('s'+i).hidden=i!==n;
-  var d=document.querySelectorAll('.steps4 i');d.forEach(function(x,i){x.classList.toggle('on',i<=Math.min(n,6))});
+function show(n){var id=typeof n==='number'?'s'+n:n;document.querySelectorAll('#f .st').forEach(function(x){x.hidden=x.id!==id});
   $('hdt').textContent=n===LAST?'Your valuation':'Free instant valuation';
   if(n>0){try{fbq('trackCustom','SellerStep',{step:n})}catch(x){}}}
 function pcOk(s){return /^[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}$/.test(s)}
@@ -648,22 +685,27 @@ document.querySelectorAll('.tiles').forEach(function(g){
     g.querySelectorAll('.tile').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     var k=g.getAttribute('data-name');val[k]=b.getAttribute('data-v');
     if(k==='ptype'){
-      if(val.ptype==='Portfolio'||val.ptype==='HMO'){$('h3').textContent=val.ptype==='HMO'?'How many bedrooms (lettable rooms)?':'How many bedrooms in this one?'}else $('h3').textContent='How many bedrooms?';
-      setTimeout(function(){show(2)},220)}
-    else if((k==='tenanted'||k==='cond')&&val.tenanted&&val.cond){$('rentwrap').hidden=val.tenanted==='Empty';setTimeout(function(){show(3)},260)}
+      $('h3').textContent=val.ptype==='HMO'?'How many bedrooms (lettable rooms)?':'How many bedrooms?';
+      var pf=val.ptype==='Portfolio';$('back4').setAttribute('data-to',pf?'sP':'3');$('back6').setAttribute('data-to',pf?'4':'5');
+      setTimeout(function(){show(pf?'sP':2)},220)}
+    else if(k==='tenanted'){setTimeout(function(){show('sC')},220)}
+    else if(k==='cond'){$('rentwrap').hidden=val.tenanted==='Empty';setTimeout(function(){show(3)},260)}
   });
 });
 document.querySelectorAll('.chips2 button').forEach(function(b){b.addEventListener('click',function(){
-  var g=b.parentNode;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});val.why=b.getAttribute('data-v')})});
+  var g=b.parentNode;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});val[g.getAttribute('data-name')]=b.getAttribute('data-v')})});
+$('goP').addEventListener('click',function(){if(!val.pcount||!val.ptn){$('eP').style.display='block';return}$('eP').style.display='none';show(4)});
 $('go3').addEventListener('click',function(){if(!val.beds){$('e3').style.display='block';return}$('e3').style.display='none';show(4)});
-$('go4').addEventListener('click',function(){if(!val.when){$('e4').style.display='block';return}$('e4').style.display='none';show(5);$('hn').focus()});
+$('go4').addEventListener('click',function(){if(!val.when){$('e4').style.display='block';return}$('e4').style.display='none';
+  if(val.ptype==='Portfolio'){valP=Promise.resolve(manual('portfolio'));$('tplace').textContent='Your portfolio valuation';show(6);$('nm').focus();return}
+  show(5);$('hn').focus()});
 $('pcedit').addEventListener('click',function(){$('pcwrap').hidden=false;$('pc').focus()});
-document.querySelectorAll('.back').forEach(function(b){b.addEventListener('click',function(){show(+b.getAttribute('data-to'))})});
+document.querySelectorAll('.back').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-to');show(/^\d+$/.test(t)?+t:t)})});
 
 /* ---------- valuation: HM Land Registry sold prices + House Price Index ---------- */
 var LR={Flat:['flat-maisonette'],Terraced:['terraced'],Semi:['semi-detached'],Detached:['detached'],HMO:['terraced','semi-detached']};
 var NAME={Flat:'flat',Terraced:'terraced house',Semi:'semi-detached house',Detached:'detached house',HMO:'house'};
-var COND={'Good':1,'Needs some work':0.93,'Needs full refurb':0.82};
+var COND={'Good':1,'Needs some work':0.93,'Needs full refurb':0.82,'Not sure':0.93};
 var SPQ='https://landregistry.data.gov.uk/landregistry/query?output=json&query=';
 var PFX='PREFIX lrppi: <http://landregistry.data.gov.uk/def/ppi/> PREFIX lrcommon: <http://landregistry.data.gov.uk/def/common/> PREFIX ukhpi: <http://landregistry.data.gov.uk/def/ukhpi/> ';
 function q(a,p){var i=(a.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo)}
@@ -775,13 +817,13 @@ $('f').addEventListener('submit',function(e){
     var pc=place?place.postcode:postcode;
     var rent=$('rent').value.replace(/[^0-9]/g,'');
     var vtxt=v.manual?'manual valuation needed ('+v.why+')':gbp(v.lo)+'-'+gbp(v.hi)+(v.own?' (incl. own sale history)':'');
-    var msg='SELLER LEAD: '+houseNo+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ptype+', '+val.beds+' bed, '+val.tenanted+(rent?' at £'+rent+'/month':'')+', condition: '+val.cond+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')+'. Instant valuation: '+vtxt;
+    var pf=val.ptype==='Portfolio';var msg=pf?('SELLER LEAD (PORTFOLIO): '+val.pcount+' properties, '+val.ptn+', areas: '+($('pareas').value.trim()||'not given')+(val.pvalue?', total value '+val.pvalue:'')+'. Postcode given: '+pc+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')):('SELLER LEAD: '+houseNo+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ptype+', '+val.beds+' bed, '+val.tenanted+(rent?' at £'+rent+'/month':'')+', condition: '+val.cond+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')+'. Instant valuation: '+vtxt);
     var p=new URLSearchParams();
     p.append('key','lera-7Qm4xV9pT2');p.append('action','enquiry');
     p.append('name',name);p.append('phone',phone);p.append('email',email);p.append('message',msg);
     ['utm_source','utm_campaign','utm_content','fbclid'].forEach(function(k){var x=utmv(k);if(x)p.append(k,x)});
     p.append('page',location.pathname);p.append('url',location.href);
-    p.append('alert','SELLER LEAD: '+name+' - '+houseNo+' '+pc+' ('+val.tenanted+', '+val.when+')');
+    p.append('alert',pf?('SELLER LEAD (PORTFOLIO): '+name+' - '+val.pcount+' properties ('+val.ptn+', '+val.when+')'):('SELLER LEAD: '+name+' - '+houseNo+' '+pc+' ('+val.tenanted+', '+val.when+')'));
     fetch(EXEC,{method:'POST',mode:'no-cors',keepalive:true,body:p}).catch(function(){});
     track('Lead',{content_name:'seller-valuation',content_category:val.ptype});
     render(v);show(LAST);countUp(v);
