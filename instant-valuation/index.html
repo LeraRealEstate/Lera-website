@@ -214,6 +214,33 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 .rbar i{position:absolute;left:20%;right:20%;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#C49A55,#E8CB93);animation:grow 1s ease}
 @keyframes grow{from{left:50%;right:50%}}
 .res .basis{font-size:12.5px;color:var(--mud)}
+.res{position:relative;overflow:hidden;box-shadow:0 24px 50px -24px rgba(15,12,9,.55)}
+.res:before{content:"";position:absolute;inset:-40% -20% auto;height:140%;background:radial-gradient(closest-side,rgba(207,168,100,.22),transparent);pointer-events:none;animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.rtop{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.rtop small{margin:0}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#D9CDB8;background:rgba(255,255,255,.06);border:1px solid rgba(207,168,100,.25);border-radius:99px;padding:4px 10px}
+.live i{width:7px;height:7px;border-radius:50%;background:#2FD27F;box-shadow:0 0 0 0 rgba(47,210,127,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,210,127,0)}100%{box-shadow:0 0 0 0 rgba(47,210,127,0)}}
+.res .range{position:relative;margin-top:14px;font-size:clamp(32px,8.6vw,44px);font-weight:600;letter-spacing:-.01em;background:linear-gradient(180deg,#FFF6E4 10%,#E3C489 95%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.res .mid{position:relative;margin:6px 0 0;font-size:14px;color:#E9DFCF}.res .mid b{color:#fff}
+.vx-dist{position:relative;margin:26px 4px 8px;height:86px}
+.vx-bars{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:flex-end;gap:3px}
+.vx-bars i{flex:1;border-radius:3px 3px 0 0;background:#3A3127;transform-origin:bottom;animation:bar .8s cubic-bezier(.2,.8,.2,1) both}
+.vx-bars i.on{background:linear-gradient(180deg,#F0D49B,#C49A55)}
+@keyframes bar{from{transform:scaleY(0)}}
+.vx-band{position:absolute;top:-6px;height:70px;border:1.5px dashed rgba(232,203,147,.7);border-radius:8px;pointer-events:none}
+.vx-band span{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#1E1912;color:var(--gold);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.vx-axis{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:11.5px;color:#9F927F}
+.vx-why{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;margin-bottom:14px;text-align:left}
+.vx-why h3{margin:0 0 10px;font:600 17px var(--D);color:var(--fg)}
+.vx-why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vx-why li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;opacity:0;animation:rin .5s ease forwards}
+.vx-why li .ic{width:34px;height:34px;border-radius:10px;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:16px}
+.vx-why li b{display:block;font-size:14.5px;color:var(--fg);line-height:1.3}.vx-why li span{display:block;font-size:13px;color:var(--mu);line-height:1.4;margin-top:2px}
+.vx-why li em{font-style:normal;color:#12A05C;font-weight:700}
+@keyframes rin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wnote{font-size:12px;color:var(--mu);margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
 .next2{display:grid;gap:8px;margin-bottom:14px}
 .next2 div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
 .next2 b{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#17110A;display:flex;align-items:center;justify-content:center;font-size:13px}
@@ -486,11 +513,14 @@ select.in.sel{appearance:none;-webkit-appearance:none;background-image:url("data
 
 <div class="st" id="s7" hidden>
 <div class="res">
-<small id="vlabel">Estimated value</small>
+<div class="rtop"><small id="vlabel">Estimated value</small><span class="live"><i></i>Live Land Registry data</span></div>
 <div class="range" id="vrange">£—</div>
-<div class="rbar"><i></i></div>
+<p class="mid" id="vmid"></p>
+<div class="vx-dist" id="vdist" hidden><div class="vx-bars" id="vbars"></div><div class="vx-band" id="vband"><span>Your range</span></div><div class="vx-axis"><span id="vmin"></span><span id="vmax"></span></div></div>
+<div class="rbar" id="vrbar"><i></i></div>
 <p class="basis" id="vbasis"></p>
 </div>
+<div class="vx-why" id="vwhy" hidden><h3>Why this figure</h3><ul id="vreasons"></ul><p class="wnote">An instant guide, not a formal valuation. We confirm the figure on a short call.</p></div>
 <div class="next2">
 <div><b>1</b><span id="vnext">We call to confirm the figure and match your property with investors.</span></div>
 <div><b>2</b><span>You choose the offer. No fee to pay.</span></div>
@@ -794,13 +824,13 @@ function runValuation(){
     return comps(place.latitude,place.longitude,tries[i][0],tries[i][1],LR[t]).then(function(a){
       if(a.length<5)return attempt(i+1);
       a.sort(function(x,y){return x-y});
-      return {lo:q(a,.3),hi:q(a,.7),med:q(a,.5),n:a.length,km:tries[i][0]/1000,yrs:tries[i][1]/12};
+      return {lo:q(a,.3),hi:q(a,.7),med:q(a,.5),n:a.length,km:tries[i][0]/1000,yrs:tries[i][1]/12,arr:a};
     });
   }
   var regions=[slug(place.admin_district),slug(place.region),slug(place.country)];
   var own=lastSale(place.postcode,houseNo).then(function(s){
     if(!s)return null;
-    return hpiRatio(regions,s.date).then(function(h){return h?{price:s.price,date:s.date,now:s.price*h.ratio}:null});
+    return hpiRatio(regions,s.date).then(function(h){return h?{price:s.price,date:s.date,now:s.price*h.ratio,ratio:h.ratio}:null});
   });
   return Promise.all([attempt(0).catch(function(){return null}),own]).then(function(r){
     var c=r[0],o=r[1],k=COND[val.cond]||1,est,lo,hi,basis=[];
@@ -811,24 +841,52 @@ function runValuation(){
     if(est){lo=est*0.95*k;hi=est*1.05*k}else{lo=c.lo*k;hi=c.hi*k;if(hi-lo<10000){lo*=0.97;hi*=1.03}}
     if(o)basis.push('its last sale ('+gbp(o.price)+', '+o.date.slice(0,4)+') adjusted for local price growth');
     if(c)basis.push(c.n+' '+NAME[t]+' sales within '+(c.km<1?'0.8':c.km)+' km in the last '+c.yrs+' years');
-    return {lo:r5(lo),hi:r5(hi),basis:'Based on '+basis.join(' and ')+' (HM Land Registry)'+(k<1?', allowing for the work it needs.':'.'),own:!!o,c:c};
+    return {lo:r5(lo),hi:r5(hi),basis:'Based on '+basis.join(' and ')+' (HM Land Registry)'+(k<1?', allowing for the work it needs.':'.'),own:!!o,o:o,c:c,k:k};
   }).catch(function(){return manual('data')});
 }
 function render(v){
-  var t=val.ptype;
-  $('vrange').classList.remove('sm');
+  var t=val.ptype,R=[],area=place?(place.admin_ward||place.admin_district):'your area';
+  function add(ic,h,d){R.push('<li style="animation-delay:'+(0.15+R.length*0.18)+'s"><div class="ic">'+ic+'</div><div><b>'+h+'</b>'+(d?'<span>'+d+'</span>':'')+'</div></li>')}
+  var mon=function(d){return new Date(d).toLocaleDateString('en-GB',{month:'long',year:'numeric'})};
+  $('vrange').classList.remove('sm');$('vdist').hidden=true;document.querySelector('.res .live').hidden=!!v.manual;$('vrbar').hidden=false;$('vmid').textContent='';
   if(v.manual){
     $('vlabel').textContent='Your valuation';
     $('vrange').textContent='Prepared personally';
     $('vrange').classList.add('sm');
     $('vbasis').textContent=v.why==='portfolio'?'Portfolios are valued property by property, on price and rent.':v.why==='commercial'?'Commercial property is valued on its rent, lease and use, so we do it personally.':v.why==='region'?'Instant valuations cover England and Wales. Our investors still buy here.':'There isn\'t enough recent sales data nearby for an instant figure.';
     $('vnext').textContent='We\'ll call you, usually the same day, with your investor valuation.';
+    if(v.why==='portfolio'){add('🏘️','Valued as a whole and property by property','Some investors pay more for a ready-made portfolio, others for single houses. We check both.');add('💷','Rent and yield count','Investors buy on income, so a well-let portfolio is worth more to them.')}
+    else if(v.why==='commercial'){add('📄','Lease and tenant matter most','Length of lease, rent and the business in it drive the price.');add('🏢','Use and location','Planning use and footfall change the value a lot.')}
+    else{add('📍','Not enough recent sales nearby','So a computer estimate would be a guess. We\'ll check it by hand.')}
+    add('🤝','Matched with our investors','We price it at what our buyers will actually pay, with £0 selling fee to you.');
+    $('vreasons').innerHTML=R.join('');$('vwhy').hidden=false;
     return;
   }
+  var mid=r5((v.lo+v.hi)/2);
   $('vlabel').textContent=t==='HMO'?'Bricks-and-mortar value':'Estimated value';
   $('vrange').textContent=gbp(v.lo)+' – '+gbp(v.hi);
-  $('vbasis').textContent=v.basis;
+  $('vmid').innerHTML='Most likely around <b>'+gbp(mid)+'</b>';
+  $('vbasis').textContent='';
   $('vnext').textContent=t==='HMO'?'HMOs are also valued on their rent. We\'ll call to confirm your full price and match you with investors.':'We\'ll call to confirm the figure and match your property with investors. Your final price depends on its size, condition and rent.';
+  if(v.c&&v.c.arr&&v.c.arr.length>=5){
+    var a=v.c.arr,mn=Math.min(a[0],v.lo),mx=Math.max(a[a.length-1],v.hi),N=14,w=(mx-mn)/N||1,bins=new Array(N).fill(0);
+    a.forEach(function(x){bins[Math.min(N-1,Math.floor((x-mn)/w))]++});var top=Math.max.apply(null,bins);
+    $('vbars').innerHTML=bins.map(function(c,i){var x0=mn+i*w,x1=x0+w,inr=x1>v.lo&&x0<v.hi;return '<i class="'+(inr?'on':'')+'" style="height:'+(c?Math.max(8,c/top*100):3)+'%;animation-delay:'+(i*0.04)+'s"></i>'}).join('');
+    var on=bins.map(function(c,i){var x0=mn+i*w;return x0+w>v.lo&&x0<v.hi?i:-1}).filter(function(i){return i>-1}),i0=on[0],i1=on[on.length-1];
+    $('vband').style.left='calc('+(i0/N*100)+'% - 3px)';$('vband').style.width='calc('+((i1-i0+1)/N*100)+'% + 3px)';
+    $('vmin').textContent=gbp(r5(mn));$('vmax').textContent=gbp(r5(mx));$('vdist').hidden=false;$('vrbar').hidden=true;
+    $('vbasis').textContent='Recent '+NAME[t]+' sales near you, by price';
+  }
+  if(v.o){var g=Math.round((v.o.ratio-1)*100);
+    add('🏷️','Last sold for '+gbp(v.o.price)+' in '+mon(v.o.date),'Local prices have moved '+(g>=0?'<em>+'+g+'%</em>':g+'%')+' since, which puts it at about '+gbp(r5(v.o.now))+' today (UK House Price Index).')}
+  if(v.c)add('📍',v.c.n+' '+NAME[t]+' sales within '+(v.c.km<1?'0.8':v.c.km)+' km','In the last '+v.c.yrs+' years. The middle price was '+gbp(r5(v.c.med))+'.');
+  if(v.k<1)add('🔧',val.cond==='Needs full refurb'?'Allowed for a full renovation':'Allowed for updating work','We\'ve taken about '+Math.round((1-v.k)*100)+'% off for the work. Investors price this in, and you don\'t have to do it.');
+  else if(val.cond==='Good')add('✨','Ready to let','No discount for work. That helps the price.');
+  var rent=+($('rent').value.replace(/[^0-9]/g,''))||0;
+  if(rent&&val.tenanted!=='Empty'){var y=rent*12/mid*100;add('📈','A '+y.toFixed(1)+'% gross yield to an investor','£'+rent.toLocaleString('en-GB')+' a month on '+gbp(mid)+'. '+(y>=7?'<em>That\'s strong</em>, which investors pay for.':'Investors look closely at this, so we\'ll talk through the rent.'))}
+  if(val.tenanted==='Tenanted'||val.tenanted==='Part let')add('🔑','Sold with the tenant in place','No eviction, no empty months. The rent keeps coming until completion.');
+  add('💷','£0 selling fee','An agent would charge about '+gbp(Math.round(mid*0.012*1.2/100)*100)+' (1.2% + VAT). You keep it.');
+  $('vreasons').innerHTML=R.join('');$('vwhy').hidden=false;
 }
 $('hn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('go1').click()}});
 function countUp(v){var el=$('vrange');if(v.manual)return;var t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=gbp(r5(v.lo*e))+' – '+gbp(r5(v.hi*e));if(p<1)requestAnimationFrame(f);else el.textContent=gbp(v.lo)+' – '+gbp(v.hi)}requestAnimationFrame(f)}
