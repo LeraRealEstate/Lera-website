@@ -297,6 +297,13 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 .card .go svg,.go svg{color:#fff;stroke:#fff}
 .ctab .pcbox button{background:#12A05C!important;color:#fff!important}
 .mob a{background:#12A05C!important;color:#fff!important}
+.tiles.cond2{grid-template-columns:1fr 1fr;gap:8px}
+.tiles.cond2 .tile{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;min-height:0;padding:11px 12px;gap:2px}
+.tiles.cond2 .tile b{font-size:15px;font-weight:700}.tiles.cond2 .tile small{font-size:12.5px;font-weight:500;color:var(--mu);line-height:1.3}
+.tiles.t6{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tiles.t6 .tile{min-height:46px;padding:4px 2px;font-size:15px}
+.tiles.txt.sm2 .tile{min-height:50px;font-size:14.5px}
+#s2 .lbl,#s4 .lbl{margin-top:12px}#s2 .tiles,#s4 .tiles{margin-bottom:4px}
+select.in.sel{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23856A3C' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px;font-size:16px;cursor:pointer;text-overflow:ellipsis}
 .tiles.rows{grid-template-columns:1fr;gap:8px}
 .tiles.rows .tile{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;min-height:0;padding:13px 16px;gap:2px}
 .tiles.rows .tile b{font-size:16px;font-weight:700}
@@ -347,7 +354,15 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 
 <div class="st" id="s1" hidden>
 <button type="button" class="back" data-to="0">← Back</button>
-<h2>What kind of property is it?</h2>
+<h2>Which property is it?</h2>
+<div id="addrblock">
+<p class="pcshow">Postcode: <b id="pcv"></b> · <button type="button" id="pcedit">change</button></p>
+<label class="lbl" for="addr">Choose the address</label>
+<select class="in sel" id="addr"><option value="">Finding addresses…</option></select>
+<div id="hnwrap" hidden><label class="lbl" for="hn" style="margin-top:10px">House number or name, and street</label>
+<input class="in" id="hn" name="house" autocomplete="address-line1" placeholder="e.g. 17 Park Road, or Flat 2, 14 Park Road"></div>
+</div>
+<span class="lbl" style="margin-top:16px">What kind of property?</span>
 <div class="tiles t3 t4d" data-name="ptype">
 <button type="button" class="tile" data-v="Flat"><svg viewBox="0 0 40 40"><rect x="10" y="5" width="20" height="31" rx="1.5"/><path d="M15 11h3M22 11h3M15 17h3M22 17h3M15 23h3M22 23h3M18 36v-6h4v6"/></svg>Flat</button>
 <button type="button" class="tile" data-v="Terraced"><svg viewBox="0 0 40 40"><path d="M3 18 9 12l6 6 6-6 6 6 6-6 6 6M5 16v19h30V16M10 35v-7h4v7M24 35v-7h4v7"/></svg>Terraced</button>
@@ -357,33 +372,29 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 <button type="button" class="tile" data-v="Commercial"><svg viewBox="0 0 40 40"><path d="M5 35V13l15-7 15 7v22M5 35h30M10 18h20M10 18v-4M30 18v-4M12 24h6v11h-6zM22 24h6v6h-6z"/></svg>Commercial</button>
 <button type="button" class="tile" data-v="Portfolio"><svg viewBox="0 0 40 40"><path d="M3 22 10 16l7 6M5 20v14h10V20M15 16l8-7 8 7M17 14v20h12V14M29 22l4-3 4 3M30.5 21v13H37V21"/></svg>Portfolio</button>
 </div>
+
+<p class="err" id="e1">Please choose the address and the type of property.</p>
+<button class="go" type="button" id="go1">Next <svg width="20" height="20"><use href="#arr"/></svg></button>
 </div>
 
 <div class="st" id="s2" hidden>
 <button type="button" class="back" data-to="1">← Back</button>
-<h2>Is anyone living there at the moment?</h2>
-<div class="tiles t3 sm" data-name="tenanted">
-<button type="button" class="tile" data-v="Tenanted"><svg viewBox="0 0 40 40"><circle cx="14" cy="20" r="6"/><path d="M20 20h15M30 20v5M34 20v4"/></svg>Tenanted</button>
-<button type="button" class="tile" data-v="Empty"><svg viewBox="0 0 40 40"><path d="M10 35V6h20v29M6 35h28"/><circle cx="25" cy="21" r="1.4"/></svg>Empty</button>
-<button type="button" class="tile" data-v="Part let"><svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="2"/><path d="M20 7v26M7 20h26"/><path d="M8 8h11v11H8z" class="fill"/></svg>Part let</button>
+<h2>About the property</h2>
+<span class="lbl">Is anyone living there?</span>
+<div class="tiles t3 txt" data-name="tenanted">
+<button type="button" class="tile" data-v="Tenanted">Yes, tenanted</button>
+<button type="button" class="tile" data-v="Empty">No, it's empty</button>
+<button type="button" class="tile" data-v="Part let">Partly let</button>
 </div>
+<span class="lbl">What condition is it in?</span>
+<div class="tiles cond2" data-name="cond">
+<button type="button" class="tile" data-v="Good"><b>Ready to let</b><small>Could be let out today, no work needed</small></button>
+<button type="button" class="tile" data-v="Needs some work"><b>Needs updating</b><small>Tired kitchen or bathroom, decorating</small></button>
+<button type="button" class="tile" data-v="Needs full refurb"><b>Full renovation</b><small>Damp, rewiring, heating or structural</small></button>
+<button type="button" class="tile" data-v="Not sure"><b>Not sure</b><small>We'll talk it through with you</small></button>
 </div>
-
-<div class="st" id="sC" hidden>
-<button type="button" class="back" data-to="2">← Back</button>
-<h2>What condition is it in?</h2>
-<div class="tiles rows" data-name="cond">
-<button type="button" class="tile" data-v="Good"><b>Ready to live in or let</b><small>Decent condition. It could be let out today without any work.</small></button>
-<button type="button" class="tile" data-v="Needs some work"><b>Needs updating</b><small>For example a tired kitchen or bathroom, decorating or new carpets.</small></button>
-<button type="button" class="tile" data-v="Needs full refurb"><b>Needs a full renovation</b><small>Major work, such as damp, rewiring, new heating or structural repairs.</small></button>
-<button type="button" class="tile" data-v="Not sure"><b>Not sure</b><small>That's fine, we'll talk it through with you.</small></button>
-</div>
-</div>
-
-<div class="st" id="s3" hidden>
-<button type="button" class="back" data-to="sC">← Back</button>
-<h2 id="h3">How many bedrooms?</h2>
-<div class="tiles t3 txt" data-name="beds">
+<span class="lbl" id="h3">Bedrooms</span>
+<div class="tiles t6 txt" data-name="beds">
 <button type="button" class="tile" data-v="Studio">Studio</button>
 <button type="button" class="tile" data-v="1">1</button>
 <button type="button" class="tile" data-v="2">2</button>
@@ -395,7 +406,7 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 <label class="lbl" for="rent">Rent per month <span class="opt">(total, if you know it)</span></label>
 <div class="rentrow"><input class="in" id="rent" inputmode="numeric" placeholder="e.g. 850"></div>
 </div>
-<p class="err" id="e3">Please choose the number of bedrooms.</p>
+<p class="err" id="e3">Please answer the three questions above.</p>
 <button class="go" type="button" id="go3">Next <svg width="20" height="20"><use href="#arr"/></svg></button>
 </div>
 
@@ -452,50 +463,23 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 </div>
 
 <div class="st" id="s4" hidden>
-<button type="button" class="back" id="back4" data-to="3">← Back</button>
-<h2>When would you like to sell?</h2>
-<div class="tiles t2 txt" data-name="when">
+<button type="button" class="back" id="back4" data-to="2">← Back</button>
+<div class="teaser" aria-hidden="true"><small id="tplace">Your valuation is ready</small><div class="blur">£1••,000 – £1••,000</div></div>
+<h2>Last step: where shall we send it?</h2>
+<span class="lbl">When would you like to sell?</span>
+<div class="tiles t2 txt sm2" data-name="when">
 <button type="button" class="tile" data-v="As soon as possible">As soon as possible</button>
 <button type="button" class="tile" data-v="In 1 to 3 months">In 1–3 months</button>
 <button type="button" class="tile" data-v="In 3 to 6 months">In 3–6 months</button>
 <button type="button" class="tile" data-v="Just seeing what it's worth">Just seeing what it's worth</button>
 </div>
-<span class="lbl">Main reason for selling <span class="opt">(optional)</span></span>
-<div class="chips2" data-name="why">
-<button type="button" data-v="Leaving the rental market">Leaving the rental market</button>
-<button type="button" data-v="New rules and tax">New rules and tax</button>
-<button type="button" data-v="Tenant or repair problems">Tenant or repair problems</button>
-<button type="button" data-v="Need the money">Need the money</button>
-<button type="button" data-v="Inherited it">Inherited it</button>
-<button type="button" data-v="Other">Other</button>
-</div>
-<p class="err" id="e4">Please choose when you'd like to sell.</p>
-<button class="go" type="button" id="go4">Next <svg width="20" height="20"><use href="#arr"/></svg></button>
-</div>
-
-<div class="st" id="s5" hidden>
-<button type="button" class="back" data-to="4">← Back</button>
-<h2>Which property is it?</h2>
-<p class="pcshow">Postcode: <b id="pcv"></b> · <button type="button" id="pcedit">change</button></p>
-<div id="pcwrap" hidden><label class="lbl" for="pc">Postcode</label><input class="in" id="pc" autocomplete="postal-code" style="margin-bottom:12px"></div>
-<label class="lbl" for="hn">House number or name</label>
-<input class="in" id="hn" name="house" autocomplete="address-line1" placeholder="e.g. 17, or Flat 2, 14">
-<p class="err" id="e1">Please add the house number and a full UK postcode.</p>
-<button class="go" type="button" id="next" style="margin-top:14px">Calculate my valuation <svg width="20" height="20"><use href="#arr"/></svg></button>
-<p class="src">Uses HM Land Registry sold prices for your street and area.</p>
-</div>
-
-<div class="st" id="s6" hidden>
-<button type="button" class="back" id="back6" data-to="5">← Back</button>
-<div class="teaser" aria-hidden="true"><small id="tplace">Your valuation is ready</small><div class="blur">£1••,000 – £1••,000</div></div>
-<h2>Where shall we send it?</h2>
 <label class="lbl" for="nm">Full name</label>
 <input class="in" id="nm" name="name" autocomplete="name">
 <div class="row2">
 <div><label class="lbl" for="ph">Mobile</label><input class="in" id="ph" name="phone" type="tel" autocomplete="tel" placeholder="07…"></div>
 <div><label class="lbl" for="em">Email</label><input class="in" id="em" name="email" type="email" autocomplete="email"></div>
 </div>
-<p class="err" id="e2">Please add your name and a UK mobile number.</p>
+<p class="err" id="e2">Please choose when, and add your name and a UK mobile number.</p>
 <button class="go" type="submit" id="send">Reveal my valuation <svg width="20" height="20"><use href="#arr"/></svg></button>
 <p class="src">We'll never contact your tenant unless you ask us to.</p>
 </div>
@@ -683,7 +667,7 @@ footer{background:var(--ink);color:var(--mud);font-size:13px;padding:24px 0 96px
 var EXEC='https://script.google.com/macros/s/AKfycbwf4waOlLXySLCoR7IFVy3cJHCbqOMoZ5qeJWeJf18i86S0RIgxJm7H0Po8dwNDGIAy/exec';
 var $=function(id){return document.getElementById(id)};
 var val={ptype:'',tenanted:'',cond:'',beds:'',when:'',why:'',pcount:'',ptn:'',pvalue:'',ctype:'',clet:''};
-var place=null, valP=null, houseNo='', postcode='';
+var place=null, placeP=null, valP=null, houseNo='', addrText='', exact=null, postcode='', addrs=[];
 var LAST=7;
 function show(n){var id=typeof n==='number'?'s'+n:n;document.querySelectorAll('#f .st').forEach(function(x){x.hidden=x.id!==id});
   $('hdt').textContent=n===LAST?'Your valuation':'Free instant valuation';
@@ -693,8 +677,9 @@ function normPc(s){s=(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return s.len
 function startWith(pc){
   postcode=normPc(pc);
   if(!pcOk(postcode))return false;
-  $('pcv').textContent=postcode;$('pc').value=postcode;
-  getJSON('https://api.postcodes.io/postcodes/'+encodeURIComponent(postcode)).then(function(j){place=j.result}).catch(function(){place=null});
+  $('pcv').textContent=postcode;place=null;
+  placeP=getJSON('https://api.postcodes.io/postcodes/'+encodeURIComponent(postcode)).then(function(j){place=j.result;return place}).catch(function(){place=null;return null});
+  loadAddresses(postcode);
   try{fbq('trackCustom','SellerPostcode')}catch(x){}
   show(1);return true;
 }
@@ -710,22 +695,47 @@ document.querySelectorAll('.tiles').forEach(function(g){
     g.querySelectorAll('.tile').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     var k=g.getAttribute('data-name');val[k]=b.getAttribute('data-v');
     if(k==='ptype'){
-      $('h3').textContent=val.ptype==='HMO'?'How many bedrooms (lettable rooms)?':'How many bedrooms?';
-      var pf=val.ptype==='Portfolio',cm=val.ptype==='Commercial';$('back4').setAttribute('data-to',pf?'sP':cm?'sM':'3');$('back6').setAttribute('data-to',pf?'4':'5');
-      setTimeout(function(){show(pf?'sP':cm?'sM':2)},220)}
-    else if(k==='tenanted'){setTimeout(function(){show('sC')},220)}
-    else if(k==='cond'){$('rentwrap').hidden=val.tenanted==='Empty';setTimeout(function(){show(3)},260)}
+      $('h3').textContent=val.ptype==='HMO'?'Bedrooms (lettable rooms)':'Bedrooms';
+      $('addrblock').hidden=val.ptype==='Portfolio';$('e1').style.display='none'}
+    else if(k==='tenanted'){$('rentwrap').hidden=val.tenanted==='Empty'}
   });
 });
 document.querySelectorAll('.chips2 button').forEach(function(b){b.addEventListener('click',function(){
   var g=b.parentNode;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});val[g.getAttribute('data-name')]=b.getAttribute('data-v')})});
+function addrLabel(x){var t=function(v){return (v||'').toLowerCase().replace(/\b([a-z])/g,function(m){return m.toUpperCase()})};
+  return (x.saon?t(x.saon)+', ':'')+t(x.paon)+(x.street?' '+t(x.street):'')}
+function loadAddresses(pc){
+  var sel=$('addr');sel.innerHTML='<option value="">Finding addresses…</option>';sel.hidden=false;$('hnwrap').hidden=true;addrs=[];
+  sparql('SELECT DISTINCT ?paon ?saon ?street WHERE { ?addr lrcommon:postcode "'+pc+'" ; lrcommon:paon ?paon . OPTIONAL { ?addr lrcommon:saon ?saon } OPTIONAL { ?addr lrcommon:street ?street } }').then(function(b){
+    if(pc!==postcode)return;
+    var seen={};
+    addrs=b.map(function(x){return {paon:x.paon.value,saon:x.saon?x.saon.value:'',street:x.street?x.street.value:''}}).filter(function(x){var k=x.saon+'|'+x.paon;if(seen[k])return false;seen[k]=1;return true});
+    var n=function(v){var m=(v||'').match(/\d+/);return m?+m[0]:1e9};
+    addrs.sort(function(a,b){return a.street.localeCompare(b.street)||n(a.paon)-n(b.paon)||a.paon.localeCompare(b.paon)||n(a.saon)-n(b.saon)||a.saon.localeCompare(b.saon)});
+    if(!addrs.length)throw 0;
+    sel.innerHTML='<option value="">Select your address ('+addrs.length+' found)</option>'+addrs.map(function(x,i){return '<option value="'+i+'">'+addrLabel(x).replace(/</g,'')+'</option>'}).join('')+'<option value="other">My address isn\'t listed</option>';
+  }).catch(function(){if(pc!==postcode)return;sel.hidden=true;$('hnwrap').hidden=false});
+}
+$('addr').addEventListener('change',function(){var o=this.value==='other';$('hnwrap').hidden=!o;if(o)$('hn').focus();$('e1').style.display='none'});
+$('go1').addEventListener('click',function(){
+  var pf=val.ptype==='Portfolio',cm=val.ptype==='Commercial',v=$('addr').value,typed=$('hn').value.trim();
+  exact=null;houseNo='';addrText='';
+  if(!pf){
+    if(!$('addr').hidden&&v!==''&&v!=='other'){exact=addrs[+v];addrText=addrLabel(exact);houseNo=(exact.saon?exact.saon+', ':'')+exact.paon}
+    else if(typed){addrText=typed;houseNo=typed}
+  }
+  if(!val.ptype||(!pf&&!addrText)){$('e1').style.display='block';return}
+  $('e1').style.display='none';
+  $('back4').setAttribute('data-to',pf?'sP':cm?'sM':'2');
+  valP=(placeP||Promise.resolve(null)).then(function(){return runValuation()});
+  (placeP||Promise.resolve(null)).then(function(pl){var inst=pl&&!pf&&!cm&&(pl.country==='England'||pl.country==='Wales');
+    $('tplace').textContent=pf?'Your portfolio valuation':(inst?'Your valuation is ready':'Your valuation')+(pl?' · '+(pl.admin_ward||pl.admin_district||pl.postcode):'')});
+  show(pf?'sP':cm?'sM':2);
+});
 $('goM').addEventListener('click',function(){if(!val.ctype||!val.clet){$('eM').style.display='block';return}$('eM').style.display='none';show(4)});
 $('goP').addEventListener('click',function(){if(!val.pcount||!val.ptn){$('eP').style.display='block';return}$('eP').style.display='none';show(4)});
-$('go3').addEventListener('click',function(){if(!val.beds){$('e3').style.display='block';return}$('e3').style.display='none';show(4)});
-$('go4').addEventListener('click',function(){if(!val.when){$('e4').style.display='block';return}$('e4').style.display='none';
-  if(val.ptype==='Portfolio'){valP=Promise.resolve(manual('portfolio'));$('tplace').textContent='Your portfolio valuation';show(6);$('nm').focus();return}
-  show(5);$('hn').focus()});
-$('pcedit').addEventListener('click',function(){$('pcwrap').hidden=false;$('pc').focus()});
+$('go3').addEventListener('click',function(){if(!val.beds||!val.tenanted||!val.cond){$('e3').style.display='block';return}$('e3').style.display='none';show(4)});
+$('pcedit').addEventListener('click',function(){show(0);$('pc0').focus()});
 document.querySelectorAll('.back').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-to');show(/^\d+$/.test(t)?+t:t)})});
 
 /* ---------- valuation: HM Land Registry sold prices + House Price Index ---------- */
@@ -750,11 +760,12 @@ function comps(lat,lon,radius,months,types){
 }
 function lastSale(pc,no){
   if(!no)return Promise.resolve(null);
+  if(exact)return sparql('SELECT ?amount ?date WHERE { ?addr lrcommon:postcode "'+pc+'" ; lrcommon:paon "'+exact.paon.replace(/"/g,'')+'" . '+(exact.saon?'?addr lrcommon:saon "'+exact.saon.replace(/"/g,'')+'" . ':'FILTER NOT EXISTS { ?addr lrcommon:saon ?s } ')+'?tx lrppi:propertyAddress ?addr ; lrppi:pricePaid ?amount ; lrppi:transactionDate ?date } ORDER BY DESC(?date) LIMIT 1').then(function(b){return b[0]?{price:+b[0].amount.value,date:b[0].date.value}:null}).catch(function(){return null});
   var want=no.toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
   return sparql('SELECT ?paon ?saon ?amount ?date WHERE { ?addr lrcommon:postcode "'+pc+'" ; lrcommon:paon ?paon . OPTIONAL { ?addr lrcommon:saon ?saon } ?tx lrppi:propertyAddress ?addr ; lrppi:pricePaid ?amount ; lrppi:transactionDate ?date } ORDER BY DESC(?date)').then(function(b){
     var clean=function(s){return (s||'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim()};
     var hit=b.filter(function(x){var p=clean(x.paon&&x.paon.value),s=clean(x.saon&&x.saon.value);
-      if(!s)return p===want||want===p.split(' ')[0];
+      if(!s)return p===want||want===p.split(' ')[0]||want.indexOf(p+' ')===0;
       return want.indexOf(p)>-1&&want.indexOf(s.replace(/^FLAT /,''))>-1;})[0];
     return hit?{price:+hit.amount.value,date:hit.date.value}:null;
   }).catch(function(){return null});
@@ -819,38 +830,26 @@ function render(v){
   $('vbasis').textContent=v.basis;
   $('vnext').textContent=t==='HMO'?'HMOs are also valued on their rent. We\'ll call to confirm your full price and match you with investors.':'We\'ll call to confirm the figure and match your property with investors. Your final price depends on its size, condition and rent.';
 }
-$('next').addEventListener('click',function(){
-  if(!$('pcwrap').hidden)postcode=normPc($('pc').value);
-  houseNo=$('hn').value.trim();
-  if(!houseNo||!pcOk(postcode)){$('e1').style.display='block';return}
-  var b=$('next');b.disabled=true;b.firstChild.textContent='Checking sold prices… ';
-  getJSON('https://api.postcodes.io/postcodes/'+encodeURIComponent(postcode)).then(function(j){
-    place=j.result;$('e1').style.display='none';valP=runValuation();
-    var inst=!(val.ptype==='Portfolio'||val.ptype==='Commercial'||(place.country!=='England'&&place.country!=='Wales'));
-    $('tplace').textContent=(inst?'Your valuation is ready':'Your valuation')+' · '+(place.admin_ward||place.admin_district||place.postcode);
-    show(6);$('nm').focus();
-  }).catch(function(){$('e1').style.display='block'}).then(function(){b.disabled=false;b.firstChild.textContent='Calculate my valuation '});
-});
-$('hn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('next').click()}});
+$('hn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('go1').click()}});
 function countUp(v){var el=$('vrange');if(v.manual)return;var t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=gbp(r5(v.lo*e))+' – '+gbp(r5(v.hi*e));if(p<1)requestAnimationFrame(f);else el.textContent=gbp(v.lo)+' – '+gbp(v.hi)}requestAnimationFrame(f)}
 $('f').addEventListener('submit',function(e){
   e.preventDefault();
   if(document.querySelector('[name=_honey]').value)return;
   var name=$('nm').value.trim(),phone=$('ph').value.trim(),email=$('em').value.trim();
-  if(!name||phone.replace(/\D/g,'').length<10){$('e2').style.display='block';return}
+  if(!val.when||!name||phone.replace(/\D/g,'').length<10){$('e2').style.display='block';return}
   $('e2').style.display='none';$('send').disabled=true;$('send').firstChild.textContent='Working it out… ';
   var timeout=new Promise(function(r){setTimeout(function(){r(manual('data'))},9000)});
   Promise.race([valP||Promise.resolve(manual('data')),timeout]).then(function(v){
     var pc=place?place.postcode:postcode;
     var rent=$('rent').value.replace(/[^0-9]/g,'');
     var vtxt=v.manual?'manual valuation needed ('+v.why+')':gbp(v.lo)+'-'+gbp(v.hi)+(v.own?' (incl. own sale history)':'');
-    var pf=val.ptype==='Portfolio',cm=val.ptype==='Commercial';var crent=$('crent').value.replace(/[^0-9]/g,'');var msg=cm?('SELLER LEAD (COMMERCIAL): '+houseNo+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ctype+', '+val.clet+(crent?' at £'+crent+'/year':'')+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')):pf?('SELLER LEAD (PORTFOLIO): '+val.pcount+' properties, '+val.ptn+', areas: '+($('pareas').value.trim()||'not given')+(val.pvalue?', total value '+val.pvalue:'')+'. Postcode given: '+pc+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')):('SELLER LEAD: '+houseNo+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ptype+', '+val.beds+' bed, '+val.tenanted+(rent?' at £'+rent+'/month':'')+', condition: '+val.cond+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')+'. Instant valuation: '+vtxt);
+    var pf=val.ptype==='Portfolio',cm=val.ptype==='Commercial';var crent=$('crent').value.replace(/[^0-9]/g,'');var msg=cm?('SELLER LEAD (COMMERCIAL): '+addrText+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ctype+', '+val.clet+(crent?' at £'+crent+'/year':'')+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')):pf?('SELLER LEAD (PORTFOLIO): '+val.pcount+' properties, '+val.ptn+', areas: '+($('pareas').value.trim()||'not given')+(val.pvalue?', total value '+val.pvalue:'')+'. Postcode given: '+pc+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')):('SELLER LEAD: '+addrText+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ptype+', '+val.beds+' bed, '+val.tenanted+(rent?' at £'+rent+'/month':'')+', condition: '+val.cond+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')+'. Instant valuation: '+vtxt);
     var p=new URLSearchParams();
     p.append('key','lera-7Qm4xV9pT2');p.append('action','enquiry');
     p.append('name',name);p.append('phone',phone);p.append('email',email);p.append('message',msg);
     ['utm_source','utm_campaign','utm_content','fbclid'].forEach(function(k){var x=utmv(k);if(x)p.append(k,x)});
     p.append('page',location.pathname);p.append('url',location.href);
-    p.append('alert',cm?('SELLER LEAD (COMMERCIAL): '+name+' - '+val.ctype+', '+houseNo+' '+pc+' ('+val.clet+', '+val.when+')'):pf?('SELLER LEAD (PORTFOLIO): '+name+' - '+val.pcount+' properties ('+val.ptn+', '+val.when+')'):('SELLER LEAD: '+name+' - '+houseNo+' '+pc+' ('+val.tenanted+', '+val.when+')'));
+    p.append('alert',cm?('SELLER LEAD (COMMERCIAL): '+name+' - '+val.ctype+', '+addrText+' '+pc+' ('+val.clet+', '+val.when+')'):pf?('SELLER LEAD (PORTFOLIO): '+name+' - '+val.pcount+' properties ('+val.ptn+', '+val.when+')'):('SELLER LEAD: '+name+' - '+addrText+' '+pc+' ('+val.tenanted+', '+val.when+')'));
     fetch(EXEC,{method:'POST',mode:'no-cors',keepalive:true,body:p}).catch(function(){});
     track('Lead',{content_name:'seller-valuation',content_category:val.ptype});
     render(v);show(LAST);countUp(v);
