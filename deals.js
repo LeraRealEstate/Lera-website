@@ -48,6 +48,8 @@
   '.ldm-lockmsg{display:none}.ldm-lockw.locked .ldm-lockmsg{display:flex;position:absolute;inset:0;z-index:2;align-items:flex-start;justify-content:center;padding-top:110px;background:linear-gradient(180deg,rgba(245,239,228,.2),rgba(245,239,228,.85) 40%)}'+
   '.ldm-lockmsg div{background:#15120E;color:#F5EFE4;border-radius:18px;padding:20px 22px;max-width:380px;text-align:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}.ldm-lockmsg b{display:block;font:400 22px/1.2 "Jost",sans-serif;margin-bottom:6px}.ldm-lockmsg p{margin:0 0 12px;color:#BDB2A2;font-size:14px}'+
   '.ldm-code{font:600 26px/1 "Figtree",sans-serif!important;letter-spacing:.4em;text-align:center}'+
+  '.ldm-btn2{appearance:none;cursor:pointer;font:600 16px/1.2 "Figtree",system-ui,sans-serif;padding:15px 20px;border-radius:999px;background:transparent;color:#CFA864;border:1.5px solid #CFA864;margin-top:10px;width:100%}.ldm-btn2:hover{background:rgba(207,168,100,.12)}'+
+  '.ldm-res{margin:0 0 4px;padding:14px 16px;border-radius:14px;background:rgba(127,224,162,.1);border:1px solid rgba(127,224,162,.35);color:#E9F7EE;font-size:15px;line-height:1.5}.ldm-res b{color:#7FE0A2}'+
   '.ldm-link{background:none;border:0;color:#CFA864;font:600 13.5px "Figtree",sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline}'+
   '.ldm-ok{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:#7FE0A2;margin:0 0 10px}'+
   '@media (max-width:900px){.ldm-body{grid-template-columns:1fr;padding:24px 18px 28px;gap:24px}.ldm-side{position:static}.ldm-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ldm-tiles div:last-child{grid-column:span 2}'+
@@ -86,7 +88,15 @@
     h+=row('Rental income','','sec');
     h+=d.rent?row('Rent (our estimate)',gbp(d.rent)+' a month'):'<tr><td>Rent estimate</td><td class="wrap">Being confirmed with local letting agents</td></tr>';
     return h}
-  var KEY='lera_inv',SEEN='lera_seen';
+  var KEY='lera_inv',SEEN='lera_seen',RES='lera_reserved';
+  function resDone(first){return '<p class="ldm-res"><b>✓ Reservation request received.</b> Thanks'+(first?' '+first:'')+'. We\'ll call you shortly to get this property reserved for you.</p>'}
+  function reserve(btn,first){var me=inv()||{},d=leadFor(me);btn.disabled=true;btn.textContent='One moment…';
+    var o={action:'enquiry',name:me.name||'',email:me.email||'',phone:me.phoneRaw||me.phone||'',budget:me.budget||'',page:location.pathname,url:location.href,
+      phone_verified:me.verified||'no',interest:'Buy-to-let',timeline:'Wants to RESERVE: '+d.deal,
+      message:'RESERVE REQUEST: wants to reserve '+d.deal+'. Call them to get it reserved.',
+      alert:'RESERVE REQUEST: '+cur.t+', '+cur.c+' (agreed at '+gbp(cur.p)+') – '+(me.name||'')+' – '+(me.budget||'')};
+    var done=function(){var r=load(RES,[]);if(r.indexOf(cur.k)<0){r.push(cur.k);save(RES,r)}var w=ov.querySelector('#ldm-resw');if(w)w.innerHTML=resDone(first);track('Lead',{content_name:'reserve-'+cur.k,value:1,currency:'GBP'})};
+    post(o).then(done).catch(done)}
   function load(k,def){try{return JSON.parse(localStorage.getItem(k))||def}catch(e){return def}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function inv(){return load(KEY,null)}
@@ -149,8 +159,10 @@
     c.querySelector('#ldm-change').onclick=function(){cardForm()}}
   function cardDone(){var me=inv()||{},c=ov.querySelector('#ldm-card'),first=esc(String(me.name||'').split(' ')[0]);
     c.innerHTML='<p class="ldm-ok">✓ Full breakdown unlocked</p><h4>Want this one'+(first?', '+first:'')+'? <em>We\'ll send the rest.</em></h4><p>We\'ll send you the address, the legal pack and every photo for the '+esc(cur.t)+' house by WhatsApp or email, usually the same working day.</p>'+
-    '<p>Want to go through the numbers together, and hear about the other houses we\'re agreeing? Book a free 15-minute call.</p><button type="button" class="ldm-btn" id="ldm-book">Book a free call →</button>'+
+    '<div id="ldm-resw">'+(load(RES,[]).indexOf(cur.k)>-1?resDone(first):'<button type="button" class="ldm-btn" id="ldm-reserve">Reserve this property →</button>')+'</div>'+
+    '<button type="button" class="ldm-btn2" id="ldm-book">Book a call about this property →</button>'+
     '<p style="margin:10px 0 0"><button type="button" class="ldm-link" id="ldm-notme">Not '+(first||'you')+'? Change details</button></p>';
+    var rb=c.querySelector('#ldm-reserve');if(rb)rb.onclick=function(){reserve(rb,first)};
     c.querySelector('#ldm-book').onclick=function(){var d=leadFor(inv());close();window.leraBookPrefill&&window.leraBookPrefill(d,true)};
     c.querySelector('#ldm-notme').onclick=function(){try{localStorage.removeItem(KEY);localStorage.removeItem(SEEN)}catch(e){}render()}}
   function leadFor(me){return {deal:cur.t+', '+cur.c+' ('+cur.ty+', agreed at '+gbp(cur.p)+')',interest:'btl',budget:me.budget,name:me.name,email:me.email,phone:me.phoneRaw,verified:me.verified||'no'}}
