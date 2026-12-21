@@ -708,17 +708,22 @@ function startWith(pc){
   postcode=normPc(pc);
   if(!pcOk(postcode))return false;
   $('pcv').textContent=postcode;place=null;
-  placeP=getJSON('https://api.postcodes.io/postcodes/'+encodeURIComponent(postcode)).then(function(j){place=j.result;return place}).catch(function(){place=null;return null});
-  loadAddresses(postcode);
-  try{fbq('trackCustom','SellerPostcode')}catch(x){}
-  show(1);return true;
+  var btn=$('go0'),lbl=btn.innerHTML;btn.disabled=true;btn.textContent='Checking…';
+  return fetch('https://api.postcodes.io/postcodes/'+encodeURIComponent(postcode)).then(function(r){
+    if(r.status===404){var e=new Error('nf');e.nf=1;throw e}return r.json();
+  }).then(function(j){place=j.result;return place},function(err){place=null;if(err&&err.nf)throw err;return null}).then(function(){
+    placeP=Promise.resolve(place);
+    loadAddresses(postcode);
+    try{fbq('trackCustom','SellerPostcode')}catch(x){}
+    btn.disabled=false;btn.innerHTML=lbl;$('e0').style.display='none';show(1);return true;
+  },function(){btn.disabled=false;btn.innerHTML=lbl;$('e0').textContent='We couldn\'t find '+postcode+'. Please check the postcode and try again.';$('e0').style.display='block';show(0);return false});
 }
-$('go0').addEventListener('click',function(){if(!startWith($('pc0').value)){$('e0').style.display='block'}else{$('e0').style.display='none'}});
+$('go0').addEventListener('click',function(){$('e0').textContent='Please enter a full UK postcode.';var r=startWith($('pc0').value);if(r===false){$('e0').style.display='block'}});
 $('pc0').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('go0').click()}});
 document.querySelectorAll('form.mini').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
   var v=f.querySelector('input').value;$('pc0').value=v;
   $('valuation').scrollIntoView({behavior:'smooth',block:'start'});
-  if(!startWith(v)){show(0);$('e0').style.display='block'}
+  $('e0').textContent='Please enter a full UK postcode.';if(startWith(v)===false){show(0);$('e0').style.display='block'}
 })});
 document.querySelectorAll('.tiles').forEach(function(g){
   g.addEventListener('click',function(e){var b=e.target.closest('.tile');if(!b)return;
@@ -771,7 +776,7 @@ document.querySelectorAll('.back').forEach(function(b){b.addEventListener('click
 /* ---------- valuation: HM Land Registry sold prices + House Price Index ---------- */
 var LR={Flat:['flat-maisonette'],Terraced:['terraced'],Semi:['semi-detached'],Detached:['detached'],HMO:['terraced','semi-detached']};
 var NAME={Flat:'flat',Terraced:'terraced house',Semi:'semi-detached house',Detached:'detached house',HMO:'house'};
-var COND={'Good':1,'Needs some work':0.93,'Needs full refurb':0.82,'Not sure':0.93};
+var COND={'Good':1,'Needs some work':0.9,'Needs full refurb':0.75,'Not sure':0.92};
 var SPQ='https://landregistry.data.gov.uk/landregistry/query?output=json&query=';
 var PFX='PREFIX lrppi: <http://landregistry.data.gov.uk/def/ppi/> PREFIX lrcommon: <http://landregistry.data.gov.uk/def/common/> PREFIX ukhpi: <http://landregistry.data.gov.uk/def/ukhpi/> ';
 function q(a,p){var i=(a.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo)}
@@ -885,7 +890,7 @@ function render(v){
     $('vlabel').textContent='Your valuation';
     $('vrange').textContent='Prepared personally';
     $('vrange').classList.add('sm');
-    $('vbasis').textContent=v.why==='portfolio'?'Portfolios are valued property by property, on price and rent.':v.why==='commercial'?'Commercial property is valued on its rent, lease and use, so we do it personally.':v.why==='region'?'Instant valuations cover England and Wales. Our investors still buy here.':'There isn\'t enough recent sales data nearby for an instant figure.';
+    $('vbasis').textContent=v.why==='portfolio'?'Portfolios are valued property by property, on price and rent.':v.why==='commercial'?'Commercial property is valued on its rent, lease and use, so we do it personally.':v.why==='region'?(place&&place.country==='Northern Ireland'?'Northern Ireland sales aren\'t in the Land Registry data, so we value it by hand from recent local sales. Our investors buy here too.':'Instant valuations cover England and Wales. Our investors still buy here.'):'There isn\'t enough recent sales data nearby for an instant figure.';
     $('vnext').textContent='We\'ll call you, usually the same day, with your investor valuation.';
     if(v.why==='portfolio'){add('🏘️','Valued as a whole and property by property','Some investors pay more for a ready-made portfolio, others for single houses. We check both.');add('💷','Rent and yield count','Investors buy on income, so a well-let portfolio is worth more to them.')}
     else if(v.why==='commercial'){add('📄','Lease and tenant matter most','Length of lease, rent and the business in it drive the price.');add('🏢','Use and location','Planning use and footfall change the value a lot.')}
