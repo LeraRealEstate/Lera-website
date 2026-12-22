@@ -907,6 +907,9 @@ function runValuation(){
       // Shown to Lera only (lead email/sheet), not to the seller: the seller sees the market figure above.
       var ihi=Math.floor(top/5000)*5000,ilo=Math.max(5000,r5(top*0.93));if(ilo>=ihi)ilo=ihi-5000;
       out.inv={V:r5(V),W:W,costs:Math.round(ip.costs/500)*500,P:top,lo:ilo,hi:ihi};
+      // Middle ground shown to the seller: halfway between the market figure (with its condition allowance) and the investor price.
+      var mkt=(out.lo+out.hi)/2,mid=(mkt+top)/2;
+      out.lo=r5(mid*0.95);out.hi=r5(mid*1.03);if(out.lo>=out.hi)out.hi=out.lo+5000;out.mkt={lo:out.lo,hi:out.hi};
     }
     return out;
   }).catch(function(){return manual('data')});
@@ -949,10 +952,9 @@ function render(v){
   else if(v.o)add('🏷️','Last sold in '+v.o.date.slice(0,4)+' for '+gbp(v.o.price),'That\'s too long ago'+(v.o.nb?' (and it was bought new)':'')+' to rely on, so we\'ve gone on recent sales nearby instead.');
   if(v.p)add('🏘️',v.p.n+' sales in the same postcode','Similar property in your postcode, brought up to today\'s prices, puts it at about '+gbp(r5(v.p.med))+'.');
   if(v.c)add('📍',v.c.n+' '+NAME[t]+' sales within '+(v.c.km<1?'0.8':v.c.km)+' km','In the last '+v.c.yrs+' years. For this size of property they point to about '+gbp(r5(v.c.med))+'.');
-  if(false){ // investor breakdown kept for later (seller page shows market value for now)
+  if(v.inv){
     add('🏡','Worth about '+gbp(v.inv.V)+' once done up','That\'s what similar homes nearby sell for in good condition.');
-    add('🔧',(val.cond==='Needs full refurb'?'A full renovation':'Updating work')+' of about '+gbp(v.inv.W),'Our investors pay for the works, so you don\'t have to do them before selling.');
-    add('🧾','About '+gbp(v.inv.costs)+' of buying costs','Stamp duty, legals and survey, and short-term finance while the works are done.');
+    add('🔧','Allowed for '+(val.cond==='Needs full refurb'?'a full renovation':'updating work')+' (about '+gbp(v.inv.W)+')','Our investors pay for the works and the buying costs, so you sell as it is and don\'t have to do anything first.');
   }
   else if(v.k<1)add('🔧',val.cond==='Needs full refurb'?'Allowed for a full renovation':'Allowed for updating work','We\'ve taken about '+Math.round((1-v.k)*100)+'% off for the work. Investors price this in, and you don\'t have to do it.');
   else if(val.cond==='Good')add('✨','Ready to let','No discount for work. That helps the price.');
@@ -974,7 +976,7 @@ $('f').addEventListener('submit',function(e){
   Promise.race([valP||Promise.resolve(manual('data')),timeout]).then(function(v){
     var pc=place?place.postcode:postcode;
     var rent=$('rent').value.replace(/[^0-9]/g,'');
-    var vtxt=v.manual?'manual valuation needed ('+v.why+')':gbp(v.lo)+'-'+gbp(v.hi)+' shown to seller'+(v.inv?'. INVESTOR PRICE (not shown to seller): '+gbp(v.inv.lo)+'-'+gbp(v.inv.hi)+' (done-up value ~'+gbp(v.inv.V)+', works ~'+gbp(v.inv.W)+', buying costs ~'+gbp(v.inv.costs)+', max £5k left in after refinance)':'')+(v.own?' (incl. own sale history)':'');
+    var vtxt=v.manual?'manual valuation needed ('+v.why+')':gbp(v.lo)+'-'+gbp(v.hi)+' shown to seller'+(v.inv?' (halfway between market and investor price). INVESTOR PRICE (not shown to seller): '+gbp(v.inv.lo)+'-'+gbp(v.inv.hi)+' (done-up value ~'+gbp(v.inv.V)+', works ~'+gbp(v.inv.W)+', buying costs ~'+gbp(v.inv.costs)+', max £5k left in after refinance)':'')+(v.own?' (incl. own sale history)':'');
     var pf=val.ptype==='Portfolio',cm=val.ptype==='Commercial';var crent=$('crent').value.replace(/[^0-9]/g,'');var msg=cm?('SELLER LEAD (COMMERCIAL): '+addrText+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ctype+', '+val.clet+(crent?' at £'+crent+'/year':'')+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')):pf?('SELLER LEAD (PORTFOLIO): '+val.pcount+' properties, '+val.ptn+', areas: '+($('pareas').value.trim()||'not given')+(val.pvalue?', total value '+val.pvalue:'')+'. Postcode given: '+pc+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')):('SELLER LEAD: '+addrText+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ptype+', '+val.beds+' bed, '+val.tenanted+(rent?' at £'+rent+'/month':'')+', condition: '+val.cond+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')+'. Instant valuation: '+vtxt);
     var p=new URLSearchParams();
     p.append('key','lera-7Qm4xV9pT2');p.append('action','enquiry');
