@@ -904,9 +904,9 @@ function runValuation(){
     if(W>0){ // needs work: price it as an investor would, so the numbers still stack after the works and costs
       var V=est||((lo/k+hi/k)/2), ip=investorPrice(V,W,place.country);
       var top=Math.min(ip.P,(est||V)*k*1.03);
-      out.inv={V:r5(V),W:W,costs:Math.round(ip.costs/500)*500,P:top};
-      out.hi=Math.floor(top/5000)*5000;out.lo=Math.max(5000,r5(top*0.93));if(out.lo>=out.hi)out.lo=out.hi-5000;
-      out.basis='What an investor can pay after allowing for the works, buying costs and finance, based on '+basis.join(', ')+' (HM Land Registry).';
+      // Shown to Lera only (lead email/sheet), not to the seller: the seller sees the market figure above.
+      var ihi=Math.floor(top/5000)*5000,ilo=Math.max(5000,r5(top*0.93));if(ilo>=ihi)ilo=ihi-5000;
+      out.inv={V:r5(V),W:W,costs:Math.round(ip.costs/500)*500,P:top,lo:ilo,hi:ihi};
     }
     return out;
   }).catch(function(){return manual('data')});
@@ -929,10 +929,10 @@ function render(v){
     $('vreasons').innerHTML=R.join('');$('vwhy').hidden=false;
     return;
   }
-  var mid=v.inv?v.hi:r5((v.lo+v.hi)/2);
-  $('vlabel').textContent=v.inv?'What an investor can pay':t==='HMO'?'Bricks-and-mortar value':'Estimated value';
+  var mid=r5((v.lo+v.hi)/2);
+  $('vlabel').textContent=t==='HMO'?'Bricks-and-mortar value':'Estimated value';
   $('vrange').textContent=gbp(v.lo)+' – '+gbp(v.hi);
-  $('vmid').innerHTML=v.inv?'Sold as it is, with no fees for you to pay':'Most likely around <b>'+gbp(mid)+'</b>';
+  $('vmid').innerHTML='Most likely around <b>'+gbp(mid)+'</b>';
   $('vbasis').textContent='';
   $('vnext').textContent=t==='HMO'?'HMOs are also valued on their rent. We\'ll call to confirm your full price and match you with investors.':'We\'ll call to confirm the figure and match your property with investors. Your final price depends on its size, condition and rent.';
   if(v.c&&v.c.arr&&v.c.arr.length>=5){
@@ -949,7 +949,7 @@ function render(v){
   else if(v.o)add('🏷️','Last sold in '+v.o.date.slice(0,4)+' for '+gbp(v.o.price),'That\'s too long ago'+(v.o.nb?' (and it was bought new)':'')+' to rely on, so we\'ve gone on recent sales nearby instead.');
   if(v.p)add('🏘️',v.p.n+' sales in the same postcode','Similar property in your postcode, brought up to today\'s prices, puts it at about '+gbp(r5(v.p.med))+'.');
   if(v.c)add('📍',v.c.n+' '+NAME[t]+' sales within '+(v.c.km<1?'0.8':v.c.km)+' km','In the last '+v.c.yrs+' years. For this size of property they point to about '+gbp(r5(v.c.med))+'.');
-  if(v.inv){
+  if(false){ // investor breakdown kept for later (seller page shows market value for now)
     add('🏡','Worth about '+gbp(v.inv.V)+' once done up','That\'s what similar homes nearby sell for in good condition.');
     add('🔧',(val.cond==='Needs full refurb'?'A full renovation':'Updating work')+' of about '+gbp(v.inv.W),'Our investors pay for the works, so you don\'t have to do them before selling.');
     add('🧾','About '+gbp(v.inv.costs)+' of buying costs','Stamp duty, legals and survey, and short-term finance while the works are done.');
@@ -974,7 +974,7 @@ $('f').addEventListener('submit',function(e){
   Promise.race([valP||Promise.resolve(manual('data')),timeout]).then(function(v){
     var pc=place?place.postcode:postcode;
     var rent=$('rent').value.replace(/[^0-9]/g,'');
-    var vtxt=v.manual?'manual valuation needed ('+v.why+')':gbp(v.lo)+'-'+gbp(v.hi)+(v.inv?' investor price (done-up value ~'+gbp(v.inv.V)+', works ~'+gbp(v.inv.W)+', buying costs ~'+gbp(v.inv.costs)+', max £5k left in after refinance)':'')+(v.own?' (incl. own sale history)':'');
+    var vtxt=v.manual?'manual valuation needed ('+v.why+')':gbp(v.lo)+'-'+gbp(v.hi)+' shown to seller'+(v.inv?'. INVESTOR PRICE (not shown to seller): '+gbp(v.inv.lo)+'-'+gbp(v.inv.hi)+' (done-up value ~'+gbp(v.inv.V)+', works ~'+gbp(v.inv.W)+', buying costs ~'+gbp(v.inv.costs)+', max £5k left in after refinance)':'')+(v.own?' (incl. own sale history)':'');
     var pf=val.ptype==='Portfolio',cm=val.ptype==='Commercial';var crent=$('crent').value.replace(/[^0-9]/g,'');var msg=cm?('SELLER LEAD (COMMERCIAL): '+addrText+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ctype+', '+val.clet+(crent?' at £'+crent+'/year':'')+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')):pf?('SELLER LEAD (PORTFOLIO): '+val.pcount+' properties, '+val.ptn+', areas: '+($('pareas').value.trim()||'not given')+(val.pvalue?', total value '+val.pvalue:'')+'. Postcode given: '+pc+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')):('SELLER LEAD: '+addrText+', '+pc+(place&&place.admin_district?' ('+place.admin_district+')':'')+'. '+val.ptype+', '+val.beds+' bed, '+val.tenanted+(rent?' at £'+rent+'/month':'')+', condition: '+val.cond+'. Wants to sell: '+val.when+(val.why?'. Reason: '+val.why:'')+'. Instant valuation: '+vtxt);
     var p=new URLSearchParams();
     p.append('key','lera-7Qm4xV9pT2');p.append('action','enquiry');
