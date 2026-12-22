@@ -938,7 +938,7 @@ function render(v){
   $('vmid').innerHTML='Most likely around <b>'+gbp(mid)+'</b>';
   $('vbasis').textContent='';
   $('vnext').textContent=t==='HMO'?'HMOs are also valued on their rent. We\'ll call to confirm your full price and match you with investors.':'We\'ll call to confirm the figure and match your property with investors. Your final price depends on its size, condition and rent.';
-  if(v.c&&v.c.arr&&v.c.arr.length>=5){
+  if(!v.inv&&v.c&&v.c.arr&&v.c.arr.length>=5){ // no sales chart when we show the midway figure
     var a=v.c.arr,mn=Math.min(a[0],v.lo),mx=Math.max(a[a.length-1],v.hi),N=14,w=(mx-mn)/N||1,bins=new Array(N).fill(0);
     a.forEach(function(x){bins[Math.min(N-1,Math.floor((x-mn)/w))]++});var top=Math.max.apply(null,bins);
     $('vbars').innerHTML=bins.map(function(c,i){var x0=mn+i*w,x1=x0+w,inr=x1>v.lo&&x0<v.hi;return '<i class="'+(inr?'on':'')+'" style="height:'+(c?Math.max(8,c/top*100):3)+'%;animation-delay:'+(i*0.04)+'s"></i>'}).join('');
@@ -948,13 +948,12 @@ function render(v){
     $('vbasis').textContent='Recent '+NAME[t]+' sales near you, by price';
   }
   if(v.o&&v.o.used){var g=Math.round((v.o.ratio-1)*100);
-    add('🏷️','Last sold for '+gbp(v.o.price)+' in '+mon(v.o.date),'Local prices have moved '+(g>=0?'<em>+'+g+'%</em>':g+'%')+' since'+(v.o.nb?', and we\'ve allowed for the new-build premium it was bought with':'')+'.')}
+    add('🏷️','Last sold for '+gbp(v.o.price)+' in '+mon(v.o.date),v.inv?'We\'ve used it alongside recent sales nearby.':'Local prices have moved '+(g>=0?'<em>+'+g+'%</em>':g+'%')+' since'+(v.o.nb?', and we\'ve allowed for the new-build premium it was bought with':'')+'.')}
   else if(v.o)add('🏷️','Last sold in '+v.o.date.slice(0,4)+' for '+gbp(v.o.price),'That\'s too long ago'+(v.o.nb?' (and it was bought new)':'')+' to rely on, so we\'ve gone on recent sales nearby instead.');
   if(v.p)add('🏘️',v.p.n+' sales in the same postcode','Similar property in your postcode, brought up to today\'s prices, puts it at about '+gbp(r5(v.p.med))+'.');
-  if(v.c)add('📍',v.c.n+' '+NAME[t]+' sales within '+(v.c.km<1?'0.8':v.c.km)+' km','In the last '+v.c.yrs+' years. For this size of property they point to about '+gbp(r5(v.c.med))+'.');
+  if(v.c)add('📍',v.c.n+' '+NAME[t]+' sales within '+(v.c.km<1?'0.8':v.c.km)+' km','In the last '+v.c.yrs+' years.'+(v.inv?'':' For this size of property they point to about '+gbp(r5(v.c.med))+'.'));
   if(v.inv){
-    add('🏡','Worth about '+gbp(v.inv.V)+' once done up','That\'s what similar homes nearby sell for in good condition.');
-    add('🔧','Allowed for '+(val.cond==='Needs full refurb'?'a full renovation':'updating work')+' (about '+gbp(v.inv.W)+')','Our investors pay for the works and the buying costs, so you sell as it is and don\'t have to do anything first.');
+    add('🔧','Allowed for '+(val.cond==='Needs full refurb'?'a full renovation':'the updating work'),'Our investors pay for the works and the buying costs, so you sell as it is and don\'t have to do anything first.');
   }
   else if(v.k<1)add('🔧',val.cond==='Needs full refurb'?'Allowed for a full renovation':'Allowed for updating work','We\'ve taken about '+Math.round((1-v.k)*100)+'% off for the work. Investors price this in, and you don\'t have to do it.');
   else if(val.cond==='Good')add('✨','Ready to let','No discount for work. That helps the price.');
