@@ -183,62 +183,119 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 </head>
 <style>
-.bq-hero{background:var(--ink);color:var(--paper);padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px)}
-.bq-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:start}
-.bq-hero .kick{margin-top:8px}
-.bq-hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02}
-.bq-hero h1 em{font-style:normal;color:var(--gold)}
-.bq-lead{margin:18px 0 0;font-size:19px;color:rgba(245,239,228,.78);max-width:34ch}
-.bq-ticks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;color:rgba(245,239,228,.85)}
-.bq-ticks li{position:relative;padding-left:30px}
-.bq-ticks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:rgba(207,168,100,.18);color:var(--gold);font:700 12px/20px var(--body);text-align:center}
-.bq-card{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 70px -30px rgba(0,0,0,.7);display:grid;gap:20px}
-.bq-card fieldset{border:0;margin:0;padding:0;min-width:0}
-.bq-card legend{font:500 19px/1.3 var(--display);margin:0 0 12px;display:flex;gap:10px;align-items:center;padding:0}
-.bq-card legend span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--gold);font:600 13px/26px var(--body);text-align:center}
-.bq-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.bq-opts.c3{grid-template-columns:repeat(3,1fr)}
-.bq-opts label.w{grid-column:1/-1}
-.bq-opts input{position:absolute;opacity:0;pointer-events:none}
-.bq-opts span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:10px 12px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font:600 15px/1.25 var(--body);cursor:pointer;transition:border-color .15s,background .15s}
-.bq-opts label:hover span{border-color:var(--gold)}
-.bq-opts input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
-.bq-opts input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.bq-err{color:#B4432F;font-size:14px;margin:-6px 0 0;min-height:0}
-.bq-err:empty{display:none}
-.bq-go{width:100%;padding:19px 24px;font-size:17px}
-.bq-micro{font-size:13px;color:var(--stone);text-align:center;margin-top:-8px}
-.bq-res{padding:clamp(48px,7vw,88px) 0 0;scroll-margin-top:80px}
-.bq-res h2{font-size:clamp(32px,4.4vw,52px)}
-.bq-res h2 em{font-style:normal;color:var(--gold-deep)}
-.bq-sum{margin:14px 0 0;font-size:18px;color:#4a4238;max-width:62ch}
-.bq-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;margin:28px 0 0}
-.bq-tiles div{background:#fff;padding:18px}
-.bq-tiles dt{font-size:13px;color:var(--stone)}
-.bq-tiles dd{margin:4px 0 0;font:500 24px/1.15 var(--display);font-variant-numeric:tabular-nums}
-.bq-tiles dd small{display:block;font:400 13px/1.4 var(--body);color:var(--stone);margin-top:4px}
-.bq-tiles dd.g{color:#8A6A2E}
-.bq-fine{font-size:13px;color:var(--stone);margin-top:12px}
-#agreed{padding-top:clamp(40px,5vw,64px)}
-.agd-c .bq-tag{position:absolute;right:12px;top:12px;font:700 11px "Jost",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#CFA864;color:#15120E;border-radius:999px;padding:7px 11px}
+.bq-eye{font:500 15px/1.3 var(--body);color:var(--gold);margin:0 0 18px}
+.bq-eye.dk{color:var(--gold-deep)}
+.bq-hero{background:var(--ink);color:var(--paper);padding:clamp(36px,5vw,72px) 0 clamp(44px,6vw,84px);overflow:hidden}
+.bq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(28px,5vw,72px);align-items:center}
+.bq-hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.03;letter-spacing:-.025em;max-width:14ch}
+.bq-lead{margin:20px 0 0;font-size:19px;line-height:1.55;color:rgba(245,239,228,.76);max-width:44ch}
+.bq-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:34px;max-width:560px}
+.bq-strip figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--ink-2)}
+.bq-strip figure:nth-child(2){transform:translateY(18px)}
+.bq-strip img{width:100%;height:100%;object-fit:cover}
+.bq-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(180deg,transparent,rgba(21,18,14,.88));font-size:12.5px;color:rgba(245,239,228,.8);display:grid}
+.bq-strip figcaption b{font:500 18px/1.2 var(--display);color:var(--paper)}
+.bq-strip-note{margin-top:30px;font-size:13px;color:rgba(245,239,228,.5)}
+.bq-card{background:var(--paper);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,34px);box-shadow:0 40px 90px -40px rgba(0,0,0,.8),0 0 0 1px rgba(207,168,100,.25);scroll-margin-top:90px}
+.bq-prog{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--stone);min-height:24px}
+.bq-back{appearance:none;border:0;background:none;font:600 14px var(--body);color:var(--ink);cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.bq-bar{height:4px;border-radius:4px;background:var(--paper-2);margin:10px 0 24px;overflow:hidden}
+.bq-bar i{display:block;height:100%;width:25%;background:var(--gold-deep);border-radius:4px;transition:width .35s ease}
+.bq-q{border:0;margin:0;padding:0;min-width:0}
+.bq-q legend{font:400 clamp(25px,2.6vw,30px)/1.15 var(--display);letter-spacing:-.015em;padding:0;margin:0 0 8px}
+.bq-help{font-size:15px;color:#5a5046;margin:0 0 18px}
+.bq-q legend+.bq-opts{margin-top:18px}
+.bq-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bq-opts .w{grid-column:1/-1}
+.bq-opts.col{grid-template-columns:1fr}
+.bq-opts button{appearance:none;cursor:pointer;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font:600 17px/1.3 var(--body);color:var(--ink);display:grid;gap:3px;transition:border-color .15s,background .15s,transform .1s}
+.bq-opts:not(.col) button{text-align:center;padding:18px 12px;font-size:18px}
+.bq-opts button small{font:400 14px/1.4 var(--body);color:#6b6157}
+.bq-opts button:hover{border-color:var(--gold-deep)}
+.bq-opts button:active{transform:scale(.985)}
+.bq-opts button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bq-opts button[aria-pressed=true] small{color:rgba(245,239,228,.7)}
+.bq-micro{font-size:13px;color:var(--stone);margin-top:20px;text-align:center}
+.bq-trust{background:var(--ink-2);color:rgba(245,239,228,.72);border-top:1px solid var(--line-d);font-size:14.5px}
+.bq-trust .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-top:18px;padding-bottom:18px}
+.bq-trust b{color:var(--paper);font-weight:600}
+.bq-res{padding:clamp(52px,7vw,92px) 0 0;scroll-margin-top:70px}
+.bq-res h2{font-size:clamp(32px,4.4vw,52px);max-width:20ch}
+.bq-top{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(21,18,14,.55);border:1px solid var(--line)}
+.bq-top-ph{position:relative;min-height:340px;background:var(--paper-2)}
+.bq-top-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bq-top-ph span{position:absolute;left:16px;top:16px;background:var(--gold);color:var(--ink);font:600 13px var(--body);border-radius:999px;padding:8px 14px}
+.bq-top-b{padding:clamp(22px,3vw,36px);display:grid;gap:0;align-content:start}
+.bq-top-b h3{font-size:clamp(28px,3vw,36px)}
+.bq-top-ty{color:#5a5046;margin:4px 0 0}
+.bq-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:24px 0 0}
+.bq-nums dt{font-size:13px;color:var(--stone)}
+.bq-nums dd{margin:2px 0 0;font:500 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.bq-nums dd.g{color:#8A6A2E}
+.bq-stretch{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.bq-st-h{font:500 17px var(--display);margin:0 0 12px}
+.bq-st-bar{display:flex;height:46px;border-radius:12px;overflow:hidden;font:600 13.5px/1.2 var(--body)}
+.bq-st-bar span{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;min-width:0;transform-origin:left;animation:bqgrow .7s ease both}
+.bq-st-bar .you{background:var(--gold);color:var(--ink)}
+.bq-st-bar .loan{background:var(--ink);color:var(--paper);animation-delay:.15s}
+@keyframes bqgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bq-st-key{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:#5a5046}
+.bq-st-key b{color:var(--ink)}
+.bq-top-act{margin-top:26px;display:grid;gap:10px}
+.bq-top-act .btn{width:100%}
+.bq-top-act p{font-size:14px;color:var(--stone);text-align:center}
+.bq-fine{font-size:13px;color:var(--stone);margin-top:14px;max-width:80ch}
+#agreed{padding-top:clamp(44px,5vw,64px)}
+#agreed h2{font-size:clamp(28px,3.4vw,40px)}
+.agd-c .bq-tag{position:absolute;right:12px;top:12px;font:600 12px var(--body);background:#CFA864;color:#15120E;border-radius:999px;padding:6px 11px}
 .agd-c .bq-tag.s{background:#F5EFE4}
 .agd-c .bq-cash{margin:10px 0 0;font-size:14px;color:#4a4238}.agd-c .bq-cash b{color:#15120E}
-.bq-run{background:var(--ink);color:var(--paper);padding:clamp(64px,8vw,104px) 0}
-.bq-run h2{font-size:clamp(32px,4.4vw,54px)}
-.bq-run h2 em{font-style:normal;color:var(--gold)}
-.bq-intro{margin:14px 0 0;font-size:18px;color:rgba(245,239,228,.75);max-width:56ch}
-.bq-steps{list-style:none;counter-reset:s;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.bq-steps li{counter-increment:s;background:var(--ink-2);border:1px solid var(--line-d);border-radius:20px;padding:22px;display:grid;gap:8px;align-content:start}
-.bq-steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);font:600 15px/34px var(--body);text-align:center}
-.bq-steps b{font:500 20px/1.25 var(--display)}
-.bq-steps span{color:rgba(245,239,228,.7);font-size:15.5px}
-.bq-fee{margin-top:28px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:rgba(207,168,100,.1);border:1px solid rgba(207,168,100,.35);border-radius:20px;padding:22px 26px}
-.bq-fee b{display:block;font:400 40px/1 var(--display);color:var(--gold)}
-.bq-fee div span{font-size:13px;color:rgba(245,239,228,.7)}
-.bq-fee p{color:rgba(245,239,228,.82)}
-@media (max-width:980px){.bq-grid{grid-template-columns:1fr}.bq-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.bq-tiles div:first-child{grid-column:1/-1}.bq-steps{grid-template-columns:1fr 1fr}.bq-fee{grid-template-columns:1fr}}
-@media (max-width:600px){.bq-opts.c3{grid-template-columns:1fr}.bq-steps{grid-template-columns:1fr}.bq-hero h1{font-size:40px}}
 .agd-c[hidden]{display:none!important}
+.bq-send{padding:0 0 clamp(56px,7vw,96px)}
+.bq-send-in{display:grid;grid-template-columns:1fr minmax(0,440px);gap:clamp(24px,5vw,64px);align-items:center;background:var(--paper-2);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.bq-send h2{font-size:clamp(28px,3.4vw,42px)}
+.bq-send-in>div p{margin-top:14px;color:#4a4238;font-size:17px;max-width:46ch}
+.bq-form{display:grid;gap:10px}
+.bq-form label{display:grid;gap:5px;font-size:13.5px;font-weight:600}
+.bq-form input{font:16px var(--body);padding:14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;width:100%}
+.bq-form input:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 3px rgba(207,168,100,.3)}
+.bq-form [aria-invalid=true]{border-color:#B4432F}
+.bq-form .btn{width:100%;margin-top:4px}
+.bq-hp{position:absolute;left:-9999px}
+.bq-err{color:#B4432F;font-size:14px;margin:0}.bq-err:empty{display:none}
+.bq-small{font-size:12.5px;color:var(--stone);text-align:center}
+.bq-done{background:#fff;border-radius:18px;padding:22px;font-size:16px}.bq-done b{display:block;font:500 22px var(--display);margin-bottom:6px}
+.bq-run{background:var(--ink);color:var(--paper);padding:clamp(64px,8vw,104px) 0}
+.bq-run h2{font-size:clamp(32px,4.4vw,54px);max-width:18ch}
+.bq-intro{margin:16px 0 0;font-size:18px;color:rgba(245,239,228,.75);max-width:56ch}
+.bq-steps{list-style:none;counter-reset:s;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px}
+.bq-steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:4px 16px;align-content:start}
+.bq-steps li::before{content:counter(s);grid-row:span 2;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font:500 17px/37px var(--display);text-align:center}
+.bq-steps b{font:500 20px/1.3 var(--display);padding-top:6px}
+.bq-steps span{color:rgba(245,239,228,.66);font-size:15.5px;line-height:1.55}
+.bq-case{margin-top:52px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-top:1px solid var(--line-d);padding-top:32px}
+.bq-case-h{font:500 19px var(--display);margin-bottom:14px}
+.bq-case dl{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0}
+.bq-case dt{font-size:13px;color:rgba(245,239,228,.55)}
+.bq-case dd{margin:2px 0 0;font:500 24px var(--display);color:var(--paper)}
+.bq-faq{padding:clamp(60px,7vw,96px) 0}
+.bq-faq-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.bq-faq h2{font-size:clamp(30px,3.6vw,44px)}
+.bq-faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.bq-faq summary{cursor:pointer;list-style:none;font:500 19px/1.35 var(--display);padding:18px 36px 18px 0;position:relative}
+.bq-faq summary::-webkit-details-marker{display:none}
+.bq-faq summary::after{content:"+";position:absolute;right:4px;top:14px;font:300 28px/1 var(--body);color:var(--gold-deep);transition:transform .2s}
+.bq-faq details[open] summary::after{transform:rotate(45deg)}
+.bq-faq details p{margin:0 0 20px;color:#4a4238;max-width:62ch}
+@media (max-width:980px){.bq-grid{grid-template-columns:1fr}.bq-card{order:-1}.bq-copy{order:0}.bq-hero h1{max-width:none}.bq-top{grid-template-columns:1fr}.bq-top-ph{min-height:0;aspect-ratio:4/3}.bq-steps{grid-template-columns:1fr 1fr}.bq-send-in,.bq-faq-in{grid-template-columns:1fr}.bq-case{grid-template-columns:1fr}}
+@media (max-width:600px){.bq-hero{padding-top:20px}.bq-strip{gap:8px}.bq-strip figure:nth-child(2){transform:none}.bq-steps{grid-template-columns:1fr}.bq-trust .wrap{display:grid;grid-template-columns:1fr 1fr;font-size:13.5px}.bq-opts:not(.col) button{font-size:16px;padding:16px 8px}.bq-st-bar{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.bq-st-bar span,.bq-bar i{animation:none;transition:none}}
+@media (max-width:980px){.bq-copy{display:contents}.bq-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.bq-eye{order:1}.bq-hero h1{order:2}.bq-lead{order:3;margin-bottom:26px}.bq-card{order:4}.bq-strip{order:5}.bq-strip-note{order:6}.bq-strip{max-width:none}}
+@media (max-width:600px){.bq-lead{font-size:17px}.bq-hero h1{font-size:36px}}
+.bq-faq details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0}
+.bq-faq details[open] summary::after{content:"+"}
+.bq-faq summary{display:block}
+@media (max-width:600px){.bq-nums dd{font-size:21px}.bq-nums{gap:12px 14px}}
 
 </style>
 </head>
@@ -258,56 +315,95 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="bq-hero">
   <div class="wrap bq-grid">
     <div class="bq-copy">
-      <p class="kick">Buy-to-let, fully managed</p>
-      <h1>What could <em>your money</em> buy?</h1>
-      <p class="bq-lead">Answer three quick questions. We'll show you the kind of house your budget could buy, the rent it could bring in, and live deals we've agreed that fit.</p>
-      <ul class="bq-ticks">
-        <li>Real houses we've agreed this month, not made-up examples</li>
-        <li>We run everything for you, including the bridging loan</li>
-        <li>You own 100% of the house</li>
-      </ul>
+      <p class="bq-eye">Buy-to-let investing, done for you</p>
+      <h1>Find out what your savings could buy in&nbsp;property.</h1>
+      <p class="bq-lead">Four quick questions. Then we'll show you real houses we've agreed this month that fit your budget, with the price, the rent and what they could be worth once they're done up.</p>
+      <div class="bq-strip" aria-hidden="true">
+        <figure><img src="/img/deals/skelmersdale.jpg" alt="" width="727" height="545"><figcaption><b>£63,000</b>Skelmersdale</figcaption></figure>
+        <figure><img src="/img/deals/st-austell.jpg" alt="" width="727" height="545"><figcaption><b>£105,000</b>St Austell</figcaption></figure>
+        <figure><img src="/img/deals/bungay.jpg" alt="" width="727" height="545"><figcaption><b>£140,000</b>Bungay</figcaption></figure>
+      </div>
+      <p class="bq-strip-note">Three of the 11 houses we agreed for clients this month</p>
     </div>
-    <form class="bq-card" id="bq-form" novalidate>
-      <fieldset>
-        <legend><span>1</span>How much cash could you invest?</legend>
-        <div class="bq-opts" role="radiogroup">
-          <label><input type="radio" name="budget" value="50000" data-l="£30k–£50k"><span>£30k–£50k</span></label>
-          <label><input type="radio" name="budget" value="75000" data-l="£50k–£75k"><span>£50k–£75k</span></label>
-          <label><input type="radio" name="budget" value="100000" data-l="£75k–£100k"><span>£75k–£100k</span></label>
-          <label><input type="radio" name="budget" value="150000" data-l="£100k–£150k"><span>£100k–£150k</span></label>
-          <label class="w"><input type="radio" name="budget" value="400000" data-l="£150k+"><span>£150k+</span></label>
+
+    <div class="bq-card" id="bq-card" aria-live="polite">
+      <div class="bq-prog"><span id="bq-step">Question 1 of 4</span><button type="button" class="bq-back" id="bq-back" hidden>Back</button></div>
+      <div class="bq-bar"><i id="bq-fill"></i></div>
+
+      <fieldset class="bq-q" data-q="budget">
+        <legend>How much cash could you put in?</legend>
+        <p class="bq-help">Savings, equity or a mix. We'll arrange a bridging loan for most of the price.</p>
+        <div class="bq-opts">
+          <button type="button" data-v="50000" data-l="£30k–£50k">£30k–£50k</button>
+          <button type="button" data-v="75000" data-l="£50k–£75k">£50k–£75k</button>
+          <button type="button" data-v="100000" data-l="£75k–£100k">£75k–£100k</button>
+          <button type="button" data-v="150000" data-l="£100k–£150k">£100k–£150k</button>
+          <button type="button" class="w" data-v="400000" data-l="£150k+">More than £150k</button>
         </div>
       </fieldset>
-      <fieldset>
-        <legend><span>2</span>What matters most to you?</legend>
-        <div class="bq-opts c3" role="radiogroup">
-          <label><input type="radio" name="goal" value="income"><span>Monthly income</span></label>
-          <label><input type="radio" name="goal" value="growth"><span>Growing my money</span></label>
-          <label><input type="radio" name="goal" value="both"><span>Both</span></label>
+
+      <fieldset class="bq-q" data-q="goal" hidden>
+        <legend>What do you want the property to do for you?</legend>
+        <div class="bq-opts col">
+          <button type="button" data-v="income" data-l="monthly income"><b>Pay me a monthly income</b><small>Steady rent coming in</small></button>
+          <button type="button" data-v="growth" data-l="growth"><b>Grow my money</b><small>Buy below value and add value with works</small></button>
+          <button type="button" data-v="both" data-l="income and growth"><b>Both</b><small>A balance of rent and growth</small></button>
         </div>
       </fieldset>
-      <fieldset>
-        <legend><span>3</span>Have you invested in property before?</legend>
-        <div class="bq-opts c3" role="radiogroup">
-          <label><input type="radio" name="exp" value="First property"><span>This would be my first</span></label>
-          <label><input type="radio" name="exp" value="Owns 1-3 properties"><span>I own 1–3</span></label>
-          <label><input type="radio" name="exp" value="Has a portfolio"><span>I have a portfolio</span></label>
+
+      <fieldset class="bq-q" data-q="manage" hidden>
+        <legend>How involved do you want to be?</legend>
+        <div class="bq-opts col">
+          <button type="button" data-v="full" data-l="wants Lera to manage everything"><b>Manage it all for me</b><small>You run the purchase, bridging loan, works, tenant and refinance</small></button>
+          <button type="button" data-v="self" data-l="wants to manage the deal themselves"><b>I'll manage it myself</b><small>Find me the deal and I'll take it from there</small></button>
+          <button type="button" data-v="unsure" data-l="not sure how involved to be"><b>Not sure yet</b><small>I'd like to talk it through</small></button>
         </div>
       </fieldset>
-      <p class="bq-err" id="bq-err" role="alert"></p>
-      <button type="submit" class="btn btn-gold bq-go">Show me what I could buy <span aria-hidden="true">→</span></button>
-      <p class="bq-micro">Takes 30 seconds · No sign-up to see results</p>
-    </form>
+
+      <fieldset class="bq-q" data-q="exp" hidden>
+        <legend>Have you bought an investment property before?</legend>
+        <div class="bq-opts col">
+          <button type="button" data-v="First property" data-l="first investment property"><b>No, this would be my first</b></button>
+          <button type="button" data-v="Owns 1-3 properties" data-l="owns 1–3 properties"><b>Yes, I own one to three</b></button>
+          <button type="button" data-v="Has a portfolio" data-l="has a portfolio"><b>Yes, I have a portfolio</b></button>
+        </div>
+      </fieldset>
+
+      <p class="bq-micro">No sign-up needed to see your results</p>
+    </div>
   </div>
 </section>
 
+<div class="bq-trust"><div class="wrap">
+  <span><b>11</b> offers accepted this month</span>
+  <span><b>About 300</b> offers made a week</span>
+  <span><b>£5,995</b> fixed fee, full service</span>
+  <span><b>Member</b> of The Property Redress Scheme</span>
+</div></div>
+
 <section class="bq-res" id="results" hidden>
   <div class="wrap">
-    <p class="kick dk">Your results</p>
-    <h2 id="bq-h">Here's what your budget could buy</h2>
-    <p class="bq-sum" id="bq-sum"></p>
-    <dl class="bq-tiles" id="bq-tiles"></dl>
-    <p class="bq-fine">Ranges come from the live deals below. Gross yield is a year's rent divided by the price plus works. Illustrative only, not a forecast.</p>
+    <p class="bq-eye dk" id="bq-for">Your results</p>
+    <h2 id="bq-h">Here's a house your budget could buy</h2>
+
+    <article class="bq-top" id="bq-top">
+      <div class="bq-top-ph"><img id="bq-top-img" src="" alt=""><span id="bq-top-tag">Best match</span></div>
+      <div class="bq-top-b">
+        <h3 id="bq-top-t"></h3>
+        <p class="bq-top-ty" id="bq-top-ty"></p>
+        <dl class="bq-nums" id="bq-nums"></dl>
+        <div class="bq-stretch">
+          <p class="bq-st-h">How your money stretches</p>
+          <div class="bq-st-bar" id="bq-st-bar"></div>
+          <div class="bq-st-key" id="bq-st-key"></div>
+        </div>
+        <div class="bq-top-act">
+          <button type="button" class="btn btn-gold" id="bq-open">See every number for this house</button>
+          <p>Photos, works, costs, the bridging loan and the refinance, step by step.</p>
+        </div>
+      </div>
+    </article>
+    <p class="bq-fine">Figures are illustrative, based on our offer and our estimates. Gross yield is a year's rent divided by the price plus works. Not a forecast or a guarantee.</p>
   </div>
 </section>
 
@@ -354,9 +450,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
   <div class="agd-wrap">
     <div class="agd-head">
-      <div><span class="agd-k"><i aria-hidden="true"></i>Live deals that fit</span>
-      <h2 id="bq-dh">Houses we've agreed <em>that fit your budget.</em></h2></div>
-      <div><p>Tap a house to see the photos, the works and every number, step by step: what you'd put in, the bridging loan, the refinance and the rent. Like one? We'll send you the address and legal pack.</p></div>
+      <div><h2 id="bq-dh">More houses that fit your budget</h2></div>
+      <div><p>All agreed by our team in the last few weeks. Tap any house for the photos and every number.</p></div>
     </div>
     <ul class="agd-grid" id="bq-cards">
 <li class="agd-c" hidden tabindex="0" role="button" aria-label="See the full deal for the 3-bed detached period house in North Walsham" data-k="north-walsham" data-t="North Walsham" data-c="Norfolk" data-ty="3-bed detached period house" data-p="£180,000" data-w="£18,000" data-v="£265,000" data-how="Bought after auction"><div class="agd-ph"><img src="/img/deals/north-walsham.jpg" alt="3-bed detached period house in North Walsham, Norfolk, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>North Walsham<small>Norfolk</small></h3><p class="agd-t">3-bed detached period house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£180,000</dd></div><div><dt>Works</dt><dd>£18,000</dd></div><div><dt>Est. value after</dt><dd class="g">£265,000</dd></div></dl><div class="agd-lock"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Full costs, works, refinance and rent inside</span></div><span class="agd-more">See the full deal <span aria-hidden="true">→</span></span></div></li>
@@ -371,30 +466,62 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <li class="agd-c" hidden tabindex="0" role="button" aria-label="See the full deal for the terraced house in Skelmersdale" data-k="skelmersdale" data-t="Skelmersdale" data-c="Lancashire" data-ty="Terraced house" data-p="£63,000" data-w="£25,000" data-v="£115,000" data-how="Bought after auction"><div class="agd-ph"><img src="/img/deals/skelmersdale.jpg" alt="Terraced house in Skelmersdale, Lancashire, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Bought after auction</span></div><div class="agd-b"><h3>Skelmersdale<small>Lancashire</small></h3><p class="agd-t">Terraced house</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£63,000</dd></div><div><dt>Works</dt><dd>£25,000</dd></div><div><dt>Est. value after</dt><dd class="g">£115,000</dd></div></dl><div class="agd-lock"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Full costs, works, refinance and rent inside</span></div><span class="agd-more">See the full deal <span aria-hidden="true">→</span></span></div></li>
 <li class="agd-c" hidden tabindex="0" role="button" aria-label="See the full deal for the 2-bed terraced house, tenanted in Hartlepool" data-k="hartlepool" data-t="Hartlepool" data-c="County Durham" data-ty="2-bed terraced house, tenanted" data-p="£46,000" data-w="£1,500" data-v="£65,000" data-how="Agreed with the agent"><div class="agd-ph"><img src="/img/deals/hartlepool.jpg" alt="2-bed terraced house, tenanted in Hartlepool, County Durham, agreed by Lera" loading="lazy" width="727" height="545"><span class="agd-st">Offer accepted</span><span class="agd-src">Agreed with the agent</span></div><div class="agd-b"><h3>Hartlepool<small>County Durham</small></h3><p class="agd-t">2-bed terraced house, tenanted</p><dl class="agd-n"><div><dt>Agreed at</dt><dd>£46,000</dd></div><div><dt>Works</dt><dd>£1,500</dd></div><div><dt>Est. value after</dt><dd class="g">£65,000</dd></div></dl><div class="agd-lock"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Full costs, works, refinance and rent inside</span></div><span class="agd-more">See the full deal <span aria-hidden="true">→</span></span></div></li>
     </ul>
-    <div class="agd-foot">
-      <p class="agd-note">All figures are illustrative only and must not be relied on; investors should do their own due diligence and take independent advice. Prices are the offers the seller or auctioneer has accepted; a deal can still fall through until contracts exchange.</p>
-      <button type="button" class="agd-cta" data-book="btl">None quite right? Get matched <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+
+<section class="bq-send" id="bq-send" hidden>
+  <div class="wrap bq-send-in">
+    <div>
+      <h2>Want the next one before it goes?</h2>
+      <p>We agree new houses every week. Leave your details and we'll WhatsApp you the ones that fit your budget, one at a time. No mailing lists.</p>
+    </div>
+    <form class="bq-form" id="bq-lead" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Mobile<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <input class="bq-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="bq-err" role="alert"></p>
+      <button type="submit" class="btn btn-gold">Send me houses that fit</button>
+      <p class="bq-small">Free, no obligation. <a href="/privacy/">Privacy notice</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="bq-run" id="bq-run">
+  <div class="wrap">
+    <h2 id="bq-run-h">We manage the entire process for you</h2>
+    <p class="bq-intro" id="bq-run-p">You choose the house. We do everything else, start to finish, and keep you updated at every step.</p>
+    <ol class="bq-steps">
+      <li><b>Find and negotiate the house</b><span>We make about 300 offers a week for clients, so you only see houses that work on the numbers.</span></li>
+      <li><b>Organise the bridging loan</b><span>We introduce the lender and handle the paperwork. The loan usually covers about 75% of the price and the works.</span></li>
+      <li><b>Run the purchase</b><span>We line up the solicitor, check the legal pack and chase every step to completion.</span></li>
+      <li><b>Manage the works</b><span>Our builders refurbish it to an agreed budget and send photo updates as they go.</span></li>
+      <li><b>Find a tenant</b><span>We let it to a good tenant with the safety certificates in place.</span></li>
+      <li><b>Arrange the refinance</b><span>Once it's done up, we move it onto a buy-to-let mortgage to pay off the bridge and release your money.</span></li>
+    </ol>
+    <div class="bq-case">
+      
+      <div><p class="bq-case-h">A finished one: our terraced house in Chorley</p>
+      <dl><div><dt>Bought for</dt><dd>£90,000</dd></div><div><dt>Works</dt><dd>About £9,000</dd></div><div><dt>Valued after</dt><dd>£125,000</dd></div><div><dt>Rent</dt><dd>£850 a month</dd></div></dl></div>
+      <button type="button" class="btn btn-gold" data-book="btl">Book a free 15-minute call</button>
     </div>
   </div>
 </section>
 
-<section class="bq-run">
-  <div class="wrap">
-    <p class="kick">Done for you</p>
-    <h2>We manage <em>the entire process</em> for you.</h2>
-    <p class="bq-intro">You choose the house. We do everything else, start to finish, and keep you updated at every step.</p>
-    <ol class="bq-steps">
-      <li><b>We find and negotiate the house</b><span>Our team makes about 300 offers a week on clients' behalf, so you only see the ones that work on the numbers.</span></li>
-      <li><b>We organise the bridging loan</b><span>We introduce the lender and handle the paperwork. The loan usually covers about 75% of the price, so your cash goes further.</span></li>
-      <li><b>We run the legal side</b><span>We line up the solicitor, go through the legal pack and chase every step to completion.</span></li>
-      <li><b>We manage the works</b><span>Our builders do the refurb to a fixed budget, with photo updates as it goes.</span></li>
-      <li><b>We find the tenant</b><span>We get it let to a good tenant, with all the safety certificates in place.</span></li>
-      <li><b>We arrange the refinance</b><span>Once it's done up, we move it onto a buy-to-let mortgage to pay off the bridge and release your money.</span></li>
-    </ol>
-    <div class="bq-fee"><div><b>£5,995</b><span>one fixed fee, full service</span></div><p>£5,000 when you reserve a house, the balance on purchase. No percentage of the price, and you own 100% of the house.</p><button type="button" class="btn btn-gold" data-book="btl">Book a free 15-minute call <span aria-hidden="true">→</span></button></div>
+<section class="bq-faq">
+  <div class="wrap bq-faq-in">
+    <h2>Questions people ask first</h2>
+    <div>
+      <details><summary>Do I need a mortgage to start?</summary><p>No. We buy with a short-term bridging loan, which covers most of the purchase and the works. Once the house is done up and let, it moves onto a normal buy-to-let mortgage.</p></details>
+      <details><summary>What does my cash actually pay for?</summary><p>Your share of the price, stamp duty, legal and lender costs, the works and our fee. Each deal page lists every one of these, so you see exactly where your money goes.</p></details>
+      <details><summary>Can I buy through a limited company?</summary><p>Yes. Many of our clients buy through their own company. We'll point you to the right solicitor and lender either way.</p></details>
+      <details><summary>What do you charge?</summary><p>One fixed fee of £5,995 for buy-to-lets, covering the whole service. £5,000 when you reserve a house and the balance on purchase. You own 100% of the house.</p></details>
+      <details><summary>What are the risks?</summary><p>Values, rents and interest rates can move against you, works can overrun and refinancing depends on the lender's valuation. We build in contingency and only bring you houses that work on cautious numbers, but returns aren't guaranteed.</p></details>
+    </div>
   </div>
 </section>
 </main>
+<div class="sticky" id="sticky" hidden><span><b>See what your budget buys</b><small>Four quick questions</small></span><a class="btn btn-gold" href="#bq-card">Start</a></div>
 
 <footer class="legal">
   <div class="wrap">
@@ -414,49 +541,72 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script src="/book.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-  var D=window.LERA_DEALS||{},f=document.getElementById('bq-form'),Q=null;
+  var D=window.LERA_DEALS||{},Q=null,A={},ORDER=['budget','goal','manage','exp'],step=0;
+  var card=document.getElementById('bq-card'),qs=card.querySelectorAll('.bq-q');
+  function $(id){return document.getElementById(id)}
   function gbp(n){return '£'+Math.round(n).toLocaleString('en-GB')}
-  function k(n){return n>=1000?'£'+(Math.round(n/1000))+'k':gbp(n)}
-  function rng(a,fn){var v=a.map(fn),lo=Math.min.apply(0,v),hi=Math.max.apply(0,v);return lo===hi?fn===null?'':[lo]:[lo,hi]}
+  function k(n){return '£'+Math.round(n/1000)+'k'}
   function yld(d){return d.rent*12/(d.p+d.w)*100}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function track(ev,p){try{window.fbq&&fbq('trackCustom',ev,p||{})}catch(e){}try{window.gtag&&gtag('event',ev,p||{})}catch(e){}}
-  // pass the quiz answers through with any lead from a deal or the call form
-  var orig=window.leraSendLead;if(orig)window.leraSendLead=function(d){if(Q){d=Object.assign({},d);d.deal=(d.deal||'')+' | Budget quiz: '+Q.label+' cash, goal '+Q.goal+', '+Q.exp;if(!d.budget)d.budget=Q.label}return orig(d)};
-  var ob=window.leraBookPrefill;if(ob)window.leraBookPrefill=function(d,a){if(Q){d=Object.assign({},d);d.deal=(d.deal||'')+' | Budget quiz: '+Q.label+' cash, goal '+Q.goal+', '+Q.exp}return ob(d,a)};
-  f.addEventListener('submit',function(e){e.preventDefault();
-    var b=f.querySelector('[name=budget]:checked'),g=f.querySelector('[name=goal]:checked'),x=f.querySelector('[name=exp]:checked'),err=document.getElementById('bq-err');
-    if(!b||!g||!x){err.textContent='Pick an answer for each question to see your results.';return}err.textContent='';
-    var max=+b.value,goal=g.value,label=b.dataset.l;
-    Q={label:label,goal:{income:'monthly income',growth:'growing their money',both:'income and growth'}[goal],exp:x.value};
-    var all=Object.keys(D).map(function(key){return D[key]}).filter(function(d){return d.rent});
-    var fit=all.filter(function(d){return d.cash<=max});
-    var score=goal==='income'?yld:goal==='growth'?function(d){return d.v-d.total}:function(d){return yld(d)*2000+(d.v-d.total)};
-    fit.sort(function(a,b){return score(b)-score(a)});
-    var stretch=all.filter(function(d){return d.cash>max}).sort(function(a,b){return a.cash-b.cash}).slice(0,fit.length>=3?0:Math.max(1,3-fit.length));
-    var show=fit.concat(stretch),basis=fit.length>=2?fit:show;
-    // tiles
-    function span(fn,fmt){var v=basis.map(fn),lo=Math.min.apply(0,v),hi=Math.max.apply(0,v);return lo===hi?fmt(lo):fmt(lo)+'–'+fmt(hi)}
-    var towns=basis.slice(0,3).map(function(d){return d.t}).join(', ');
-    var tiles=[
-      ['Typical house',(basis.length===1?basis[0].ty:'2–3 bed houses')+'<small>in towns like '+towns+'</small>'],
-      ['Purchase price',span(function(d){return d.p},k)],
-      ['Rent a month',span(function(d){return d.rent},gbp)],
-      ['Gross yield',span(yld,function(n){return n.toFixed(1)+'%'}),'g'],
-      ['Value after works',span(function(d){return d.v},k),'g']];
-    document.getElementById('bq-tiles').innerHTML=tiles.map(function(t){return '<div><dt>'+t[0]+'</dt><dd'+(t[2]?' class="g"':'')+'>'+t[1]+'</dd></div>'}).join('');
-    document.getElementById('bq-h').innerHTML='With '+label+', <em>here\'s what you could buy</em>';
-    var n=fit.length;
-    document.getElementById('bq-sum').textContent=(n?('We have '+n+' live deal'+(n>1?'s':'')+' that fit'+(n>1?'':'s')+' your budget right now'+(stretch.length?', plus '+(stretch.length>1?'a couple':'one')+' just over it.':'.')):'Nothing live fits that budget exactly right now, but here are the closest. We agree new houses every week.')+' We organise the bridging loan, so your cash covers the deposit, costs, works and our fee, not the whole price.';
-    // cards
-    var ul=document.getElementById('bq-cards'),cards=ul.querySelectorAll('.agd-c[data-k]');
-    cards.forEach(function(c){c.hidden=true;var t=c.querySelector('.bq-tag');if(t)t.remove();var q=c.querySelector('.bq-cash');if(q)q.remove()});
-    show.forEach(function(d,i){var c=ul.querySelector('.agd-c[data-k="'+d.k+'"]');if(!c)return;c.hidden=false;ul.appendChild(c);
-      var ph=c.querySelector('.agd-ph'),tag=document.createElement('span');var over=d.cash>max;tag.className='bq-tag'+(over?' s':'');tag.textContent=over?'Just over budget':(i===0?(goal==='growth'?'Best growth':goal==='income'?'Best income':'Top pick'):'Fits your budget');ph.appendChild(tag);
-      var p=document.createElement('p');p.className='bq-cash';p.innerHTML='Your cash in: <b>about '+k(d.cash)+'</b> · Rent '+gbp(d.rent)+'/mo';c.querySelector('.agd-n').after(p)});
-    var r=document.getElementById('results'),a=document.getElementById('agreed');r.hidden=false;a.hidden=false;
-    r.scrollIntoView({behavior:'smooth',block:'start'});
-    track('BudgetQuiz',{budget:label,goal:goal,experience:x.value,matches:n});
-  });
+  function quizNote(){return Q?' | Budget quiz: '+Q.budget+' cash; wants '+Q.goal+'; '+Q.manage+'; '+Q.exp:''}
+  var orig=window.leraSendLead;if(orig)window.leraSendLead=function(d){d=Object.assign({},d);if(Q){d.deal=(d.deal||'')+quizNote();if(!d.budget)d.budget=Q.budget}return orig(d)};
+  var ob=window.leraBookPrefill;if(ob)window.leraBookPrefill=function(d,a){d=Object.assign({},d);if(Q)d.deal=(d.deal||'')+quizNote();return ob(d,a)};
+  function show(i){step=i;qs.forEach(function(q,j){q.hidden=j!==i});$('bq-step').textContent='Question '+(i+1)+' of 4';$('bq-fill').style.width=((i+1)*25)+'%';$('bq-back').hidden=i===0;
+    try{var b=qs[i].querySelector('button[aria-pressed=true]')||qs[i].querySelector('button');if(i>0)b.focus({preventScroll:true})}catch(e){}}
+  qs.forEach(function(q,i){q.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    q.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    A[q.dataset.q]={v:b.dataset.v,l:b.dataset.l};
+    if(i===0)track('BudgetQuizStart',{budget:b.dataset.l});
+    setTimeout(function(){if(i<qs.length-1)show(i+1);else results()},180)})})});
+  $('bq-back').onclick=function(){if(step>0)show(step-1)};
+  function results(){
+    var max=+A.budget.v,goal=A.goal.v,manage=A.manage.v;
+    Q={budget:A.budget.l,goal:A.goal.l,manage:A.manage.l,exp:A.exp.l};
+    var all=Object.keys(D).map(function(x){return D[x]}).filter(function(d){return d.rent});
+    var score=goal==='income'?yld:goal==='growth'?function(d){return (d.v-d.total)/d.cash}:function(d){return yld(d)/10+(d.v-d.total)/d.cash};
+    var fit=all.filter(function(d){return d.cash<=max}).sort(function(a,b){return score(b)-score(a)});
+    var near=all.filter(function(d){return d.cash>max}).sort(function(a,b){return a.cash-b.cash});
+    var top=fit[0]||near[0],rest=fit.slice(1),extra=rest.length<2?near.filter(function(d){return d!==top}).slice(0,2-rest.length):[];
+    // headline
+    $('bq-for').textContent='Your results for '+A.budget.l;
+    $('bq-h').textContent=fit.length?(A.budget.l+' could buy you a house like this'):('The closest house to '+A.budget.l+' right now');
+    $('bq-top-img').src='/img/deals/'+top.photos[0]+'.jpg';$('bq-top-img').alt=top.ty+' in '+top.t;
+    $('bq-top-tag').textContent=fit.length?(goal==='income'?'Best for income':goal==='growth'?'Best for growth':'Best match'):'Just over your budget';
+    $('bq-top-t').textContent=top.t+', '+top.c;$('bq-top-ty').textContent=top.ty+'. '+top.how+'.';
+    var nums=[['Agreed at',gbp(top.p)],['Works',gbp(top.w)],['Rent',gbp(top.rent)+'/mo'],['Gross yield',yld(top).toFixed(1)+'%','g'],['Value after works',gbp(top.v),'g'],['Your cash in, roughly',k(top.cash)]];
+    $('bq-nums').innerHTML=nums.map(function(n){return '<div><dt>'+n[0]+'</dt><dd'+(n[2]?' class="g"':'')+'>'+n[1]+'</dd></div>'}).join('');
+    var you=top.cash,loan=top.bridge,tot=you+loan,yp=Math.max(28,Math.round(you/tot*100));
+    $('bq-st-bar').innerHTML='<span class="you" style="width:'+yp+'%">You '+k(you)+'</span><span class="loan" style="width:'+(100-yp)+'%">Bridging loan '+k(loan)+'</span>';
+    $('bq-st-key').innerHTML='<span>Buys a <b>'+k(top.p)+'</b> house and pays for the works, costs and our fee</span><span>Worth about <b>'+k(top.v)+'</b> after</span>';
+    $('bq-open').onclick=function(){var c=document.querySelector('.agd-c[data-k="'+top.k+'"]');if(c)c.click()};
+    // more cards
+    var ul=$('bq-cards'),others=rest.concat(extra);
+    ul.querySelectorAll('.agd-c[data-k]').forEach(function(c){c.hidden=true;['.bq-tag','.bq-cash'].forEach(function(s){var e=c.querySelector(s);if(e)e.remove()})});
+    others.forEach(function(d){var c=ul.querySelector('.agd-c[data-k="'+d.k+'"]');if(!c)return;c.hidden=false;ul.appendChild(c);
+      var over=d.cash>max,t=document.createElement('span');t.className='bq-tag'+(over?' s':'');t.textContent=over?'Just over budget':'Fits your budget';c.querySelector('.agd-ph').appendChild(t);
+      var p=document.createElement('p');p.className='bq-cash';p.innerHTML='Your cash in: <b>about '+k(d.cash)+'</b>, rent '+gbp(d.rent)+' a month';c.querySelector('.agd-n').after(p)});
+    $('agreed').hidden=!others.length;$('bq-dh').textContent=rest.length?('More houses that fit '+A.budget.l):'Other houses close to your budget';
+    // management copy
+    if(manage==='self'){$('bq-run-h').textContent='Prefer to run it yourself? That works too';$('bq-run-p').textContent='We find and negotiate the house, then hand it over to you. Lean on us for any of these steps as much or as little as you like.'}
+    else if(manage==='unsure'){$('bq-run-h').textContent='Run it yourself, or let us run it all';$('bq-run-p').textContent='Most clients have us manage everything. Here\'s what that covers, so you can decide how involved you want to be.'}
+    else{$('bq-run-h').textContent='We manage the entire process for you';$('bq-run-p').textContent='You choose the house. We do everything else, start to finish, and keep you updated at every step.'}
+    $('results').hidden=false;$('bq-send').hidden=false;
+    var st=$('sticky');if(st){st.querySelector('b').textContent='Like what you see?';st.querySelector('small').textContent='Free 15-minute call';var a=st.querySelector('a');a.textContent='Book a call';a.setAttribute('data-book','btl');a.setAttribute('href','/?book=1')}
+    $('results').scrollIntoView({behavior:'smooth',block:'start'});
+    track('BudgetQuiz',{budget:A.budget.l,goal:goal,manage:manage,experience:A.exp.v,matches:fit.length});
+  }
+  // inline "send me houses" form
+  var lf=$('bq-lead');
+  lf.addEventListener('submit',function(e){e.preventDefault();var err=lf.querySelector('.bq-err');err.textContent='';
+    var n=lf.name.value.trim(),ph=lf.phone.value.trim().replace(/[\s().-]/g,''),em=lf.email.value.trim();[lf.name,lf.phone,lf.email].forEach(function(i){i.removeAttribute('aria-invalid')});
+    if(n.length<2){lf.name.setAttribute('aria-invalid','true');err.textContent='Enter your name.';lf.name.focus();return}
+    if(!/^(07\d{9}|\+447\d{9}|\+[1-9]\d{7,14}|00[1-9]\d{7,14})$/.test(ph)){lf.phone.setAttribute('aria-invalid','true');err.textContent='Enter a mobile number starting 07, or your country code if you\'re outside the UK.';lf.phone.focus();return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){lf.email.setAttribute('aria-invalid','true');err.textContent='Enter a valid email address.';lf.email.focus();return}
+    if(lf._honey.value)return;
+    if(window.leraSendLead)window.leraSendLead({name:n,phone:ph,email:em,budget:Q?Q.budget:'',interest:'btl',verified:'no',deal:'Wants matching deals sent on WhatsApp (budget page)'});
+    track('Lead',{content_name:'budget-page-deals'});
+    lf.innerHTML='<div class="bq-done"><b>Thanks, '+esc(n.split(' ')[0])+'.</b>We\'ll WhatsApp you the houses that fit your budget as we agree them.</div>'});
 });
 
 </script>
