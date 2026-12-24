@@ -99,6 +99,11 @@ h2{font-size:clamp(30px,5vw,54px);line-height:1.06;max-width:20ch}
 .opts.compact .opt{min-height:74px;padding-left:20px}
 .opts.compact .opt .ic{display:none}
 
+.multi{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:8px 14px 8px 10px;border-radius:99px;background:rgba(207,168,100,.12);border:1px solid rgba(232,203,147,.35);color:var(--gold-hi);font:600 13px var(--body);letter-spacing:.02em}
+.multi i{width:18px;height:18px;border-radius:5px;background:var(--grad);position:relative;flex:none}
+.multi i::after{content:"";position:absolute;left:5px;top:3px;width:5px;height:9px;border:solid var(--ink);border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
+.opts[role=group] .opt::before{content:"";position:absolute;right:16px;bottom:16px;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(251,246,238,.25)}
+.opts[role=group] .opt.sel::after{border-radius:6px}
 /* ===== UK region map (tile cartogram) ===== */
 .mapwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:30px;align-items:start}
 @media(min-width:860px){.mapwrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
@@ -323,8 +328,9 @@ var regCount={};DEALS.forEach(function(d){if(d.r)regCount[d.r]=(regCount[d.r]||0
 
 /* ---------- answers + prefill ---------- */
 var qs=new URLSearchParams(location.search);
-var A={type:'',goal:'',areas:[],anywhere:false,ptype:[],beds:[],cond:'',cash:50000,maxp:150000,fund:[],when:'',as:'',hands:'',count:'',notes:'',name:qs.get('n')||qs.get('name')||'',phone:qs.get('p')||qs.get('phone')||'',email:qs.get('e')||qs.get('email')||''};
+var A={type:'',goal:[],areas:[],anywhere:false,ptype:[],beds:[],cond:[],cash:50000,maxp:150000,fund:[],when:'',as:'',hands:'',count:'',notes:'',name:qs.get('n')||qs.get('name')||'',phone:qs.get('p')||qs.get('phone')||'',email:qs.get('e')||qs.get('email')||''};
 try{var saved=JSON.parse(localStorage.getItem('lera-brief')||'null');if(saved&&!saved.done){for(var k in saved)if(k in A&&!(qs.get('n')&&/name|phone|email/.test(k)))A[k]=saved[k]}}catch(e){}
+['goal','cond'].forEach(function(k){if(!Array.isArray(A[k]))A[k]=A[k]?[A[k]]:[]});
 var save=function(){try{localStorage.setItem('lera-brief',JSON.stringify(A))}catch(e){}};
 var first=(A.name||'').trim().split(/\s+/)[0];
 
@@ -336,19 +342,19 @@ var S=[
    ['few','I have 1 to 3 properties','Growing a small portfolio','homes'],
    ['port','Portfolio landlord','4 or more properties already','build'],
    ['co','Company or fund','Buying for a business or investors','case']]},
- {id:'goal',kick:'Your goal',h:'What do you want this property to <span class="gold">do for you</span>?',opts:[
+ {id:'goal',kick:'Your goal',h:'What do you want your property to <span class="gold">do for you</span>?',multi:true,opts:[
    ['income','Monthly rental income','Ready-to-rent, money coming in from month one','pound'],
    ['brr','Buy, refurbish, refinance','Add value, then pull most of your money back out','loop'],
    ['flip','Buy, refurbish, sell','A profit you can bank in months, not years','up'],
    ['hmo','HMO income','Room-by-room lets for the highest yields','bed']]},
- {id:'areas',kick:'Where',h:'Where in the UK would you <span class="gold">buy</span>?',sub:'Tap as many regions as you like. Gold numbers show live deals there right now.'},
- {id:'ptype',kick:'The property',h:'What kind of property, and <span class="gold">how big</span>?',sub:'Pick any that work for you.'},
- {id:'cond',kick:'Condition',h:'How much <span class="gold">work</span> are you happy to take on?',sub:'We run the builders for you either way.',opts:[
+ {id:'areas',kick:'Where',h:'Where in the UK would you <span class="gold">buy</span>?',sub:'Gold badges show how many live deals we have there right now.'},
+ {id:'ptype',kick:'The property',h:'What kind of property, and <span class="gold">how big</span>?'},
+ {id:'cond',kick:'Condition',h:'How much <span class="gold">work</span> are you happy to take on?',multi:true,opts:[
    ['ready','Ready to rent','No works, tenant in or ready to move in','key'],
    ['light','A light refresh','Paint, carpets, a few weeks of works','brush'],
    ['full','A full refurb','Kitchen, bathroom, the lot, for the biggest uplift','hammer'],
    ['any','Whatever makes the numbers work','Show me everything that stacks up','spark']]},
- {id:'fund',kick:'Funding',h:'How would you <span class="gold">pay</span> for it?',sub:'Pick all that apply.',multi:true,opts:[
+ {id:'fund',kick:'Funding',h:'How would you <span class="gold">pay</span> for it?',multi:true,opts:[
    ['cash','Cash','Fastest, and wins the best deals','cash'],
    ['mortgage','Buy-to-let mortgage','Usually a 25% deposit','bank'],
    ['bridge','Bridging, then refinance','For auction and refurb deals','bolt'],
@@ -363,10 +369,10 @@ var S=[
    ['own','My own name','On my own or with a partner','user'],
    ['ltd','A limited company','A new or existing company','office'],
    ['unsure','Not sure yet','Happy to talk it through','q']]},
- {id:'hands',kick:'Involvement',h:'How <span class="gold">hands-on</span> do you want to be?',opts:[
-   ['off','Completely hands-off','You find it, buy it, refurb it and let it for me','sofa'],
-   ['some','A bit involved','Keep me in the loop on the big decisions','wheel'],
-   ['on','Very hands-on','I like to manage things myself','hammer']]},
+ {id:'hands',kick:'Running the project',h:'Who would you like to <span class="gold">run the project</span>?',sub:'The purchase, the works, finding a tenant and managing it.',opts:[
+   ['lera','Lera runs it for me','We handle everything from offer to tenant, fully hands-off for you','sofa'],
+   ['self','I\'ll run it myself','We find and secure the deal, you take it from there','hammer'],
+   ['mix','A mix of the two','You run some parts, we run the rest. We\'ll agree the split together','wheel']]},
  {id:'count',kick:'Scale',h:'How many properties would you like to buy in the <span class="gold">next 12 months</span>?',opts:[
    ['1','Just one','Getting started','one'],
    ['2-3','2 or 3','Building steadily','homes'],
@@ -384,7 +390,8 @@ function optsHTML(s,val,multi,compact){
     var on=multi?(val||[]).indexOf(o[0])>-1:val===o[0];
     return '<button type="button" class="opt'+(on?' sel':'')+'" data-v="'+o[0]+'" role="'+(multi?'checkbox':'radio')+'" aria-checked="'+on+'" style="--d:'+(.18+i*.06)+'s">'+(compact?'':ic(o[3]))+'<b>'+o[1]+'</b>'+(o[2]?'<small>'+o[2]+'</small>':'')+'<span class="key">'+(i+1)+'</span><i class="shine"></i></button>'}).join('')+'</div>';
 }
-function head(s,n){return '<div class="kick rv">'+s.kick+'</div><h2 class="rv">'+s.h+'</h2>'+(s.sub?'<p class="sub rv">'+s.sub+'</p>':'')}
+var MULTI='<div class="multi rv"><i></i>You can choose more than one</div>';
+function head(s,n){var m=s.multi||s.id==='areas'||s.id==='ptype';return '<div class="kick rv">'+s.kick+'</div><h2 class="rv">'+s.h+'</h2>'+(s.sub?'<p class="sub rv">'+s.sub+'</p>':'')+(m?MULTI:'')}
 function render(){
   stage.innerHTML=S.map(function(s,i){
     var h='',qi=S.slice(0,i+1).filter(function(x){return x.opts||/areas|ptype|money|notes|contact/.test(x.id)}).length;
@@ -396,7 +403,7 @@ function render(){
       '<button class="go start rv" type="button" data-start><span>Build my brief</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'+
       '<div class="trust rv"><i></i>No spam, no mailing lists. Just deals that fit.</div></div>';
     } else if(s.opts){
-      h='<div class="in">'+head(s)+optsHTML(s,A[s.id],s.multi)+(s.multi?'<p class="hint rv">Pick all that apply, then continue.</p>':'')+'</div>';
+      h='<div class="in">'+head(s)+optsHTML(s,A[s.id],s.multi)+(s.multi?'<p class="hint rv">Tap everything that applies, then press Continue.</p>':'')+'</div>';
     } else if(s.id==='areas'){
       h='<div class="in">'+head(s)+'<div class="mapwrap"><div class="ukmap rv" role="group" aria-label="UK regions">'+REG.map(function(r){
         var on=A.areas.indexOf(r.k)>-1,n=regCount[r.k]||0;
@@ -456,7 +463,7 @@ function valid(i){var s=S[i];if(!s)return true;
     case 'money':return true;
     case 'fund':return A.fund.length>0;
     case 'contact':return true;
-    default:return !!A[s.id];
+    default:return s.multi?(A[s.id]||[]).length>0:!!A[s.id];
   }}
 function updateNav(){
   var s=S[cur],nav=$('#nav'),hideNav=(s.id==='intro'||s.id==='build'||s.id==='result');
@@ -559,6 +566,13 @@ function submit(){
   try{fetch(EXEC,{method:'POST',mode:'no-cors',keepalive:true,body:p}).catch(function(){})}catch(e){}
   try{fbq('track','CompleteRegistration',{content_name:'investor-brief'})}catch(e){}
   A.done=true;save();
+  // Unlock every deal pop-up on the site for this person, so they never have to fill in their details again
+  try{var ph=phone.replace(/[\s().-]/g,'');if(/^00/.test(ph))ph='+'+ph.slice(2);if(/^\+44/.test(ph))ph='0'+ph.slice(3).replace(/^0/,'');if(/^0/.test(ph))ph='+44'+ph.slice(1);
+    var c=A.cash,bud=c<50000?'Under £50k':c<100000?'£50k–£100k':c<200000?'£100k–£200k':c<400000?'£200k–£400k':'£400k+';
+    var prev={};try{prev=JSON.parse(localStorage.getItem('lera_inv')||'{}')||{}}catch(e){}
+    localStorage.setItem('lera_inv',JSON.stringify({name:name,email:email,phone:ph,phoneRaw:phone,budget:bud,verified:(prev.phone===ph&&prev.verified==='yes')?'yes':'no',brief:REF}));
+    var seen=[];try{seen=JSON.parse(localStorage.getItem('lera_seen')||'[]')||[]}catch(e){}
+    DEALS.forEach(function(d){if(seen.indexOf(d.k)<0)seen.push(d.k)});localStorage.setItem('lera_seen',JSON.stringify(seen))}catch(e){}
   show(cur+1,1);runBuild();
 }
 function runBuild(){
@@ -571,7 +585,7 @@ function score(d){var s=0;
   if(A.anywhere||A.areas.indexOf(d.r)>-1)s+=40;
   if(d.p<=A.maxp)s+=25;
   if((d.cash||0)<=A.cash*1.05)s+=25;
-  if(A.goal==='income'&&/tenanted/i.test(d.ty))s+=10;else if(A.goal!=='income')s+=5;
+  if(A.goal.indexOf('income')>-1&&/tenanted/i.test(d.ty))s+=10;else s+=5;
   return s}
 function result(){
   var fn=(A.name||'').trim().split(/\s+/)[0]||'there';
@@ -580,7 +594,7 @@ function result(){
     ['Investor',lab('type',A.type)],['Goal',lab('goal',A.goal)],['Regions',areaTxt()],
     ['Property',A.ptype.map(function(x){return PT[x]}).join(', ')+(A.beds.length?' · '+A.beds.join(', ')+' bed':'')],
     ['Condition',lab('cond',A.cond)],['Cash to invest',moneyTxt(A.cash,M.cash[1])],['Max price',moneyTxt(A.maxp,M.maxp[1])],
-    ['Funding',lab('fund',A.fund)],['Money ready',lab('when',A.when)],['Buying as',lab('as',A.as)],['Involvement',lab('hands',A.hands)],['Next 12 months',lab('count',A.count)]
+    ['Funding',lab('fund',A.fund)],['Money ready',lab('when',A.when)],['Buying as',lab('as',A.as)],['Project run by',lab('hands',A.hands)],['Next 12 months',lab('count',A.count)]
   ];
   var dealHTML=matches.length?'<div class="deals">'+matches.map(function(x){var d=x.d,ph=(d.photos&&d.photos[0])||d.k;
     return '<a class="dc" href="/?deal='+d.k+'" target="_blank" rel="noopener"><div class="ph" style="background-image:url(/img/deals/'+ph+'.jpg)"><span class="fit">'+x.s+'% match</span><div class="loc">'+esc(d.t)+'<small>'+esc(d.ty)+'</small></div></div>'+
@@ -592,7 +606,7 @@ function result(){
   '<div class="bgrid">'+rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+esc(r[1]||'Not given')+'</b></div>'}).join('')+'</div>'+
   '<div class="bfoot"><span class="seal"><i></i>Active, matching deals now</span><span>'+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</span></div></div>'+
   '<div class="next rv"><div class="nx"><b><em>1</em>We match</b><p>Every deal we agree at auction or with agents is checked against your brief.</p></div><div class="nx"><b><em>2</em>You get first look</b><p>A short WhatsApp with the headline numbers. Only if it fits.</p></div><div class="nx"><b><em>3</em>We run it for you</b><p>Purchase, works, tenant and management, handled end to end.</p></div></div>'+
-  '<div class="mh"><h4>'+(matches.length?'Live deals that fit you now':'Live deals')+'</h4><span>'+(matches.length?matches.length+' of '+DEALS.length+' live deals':'')+'</span></div>'+dealHTML+
+  '<div class="mh"><h4>'+(matches.length?'Live deals that fit you now':'Live deals')+'</h4><span>'+(matches.length?'Tap any deal for the full breakdown, already unlocked for you':'')+'</span></div>'+dealHTML+
   '<div class="cta-row"><a class="go" href="https://wa.me/442038647021?text='+encodeURIComponent('Hi, I\'ve just sent my investor brief ('+REF+'). ')+'" target="_blank" rel="noopener"><span>Message us on WhatsApp</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ghost" href="/">Explore Lera</a></div>'+
   '<div class="foot"><span>Lera Real Estate Ltd · 137-139 Brent Street, London NW4 4DJ</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>';
   // subtle tilt
