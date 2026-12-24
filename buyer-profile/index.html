@@ -351,6 +351,24 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .dc{cursor:pointer}
 .dc .open{display:flex;align-items:center;justify-content:space-between;padding:0 16px 16px;color:var(--gold-hi);font:600 13px var(--body);letter-spacing:.02em}
 
+.afford{position:relative;margin-top:54px;border-radius:28px;padding:clamp(24px,4vw,38px);background:radial-gradient(120% 120% at 0% 0%,rgba(232,203,147,.16),transparent 55%),#15110D;border:1px solid rgba(232,203,147,.25);overflow:hidden}
+.afford .lbl{font:600 11px var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.afford h4{font:400 clamp(26px,3.6vw,38px)/1.1 var(--display);margin:10px 0 0;letter-spacing:-.02em;max-width:24ch}
+.afgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:24px}
+.afgrid div{border-radius:18px;padding:18px;background:rgba(251,246,238,.04);border:1px solid var(--line)}
+.afgrid div.big{background:linear-gradient(120deg,rgba(207,168,100,.2),rgba(155,115,48,.06));border-color:rgba(232,203,147,.35)}
+.afgrid span{display:block;font:600 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.afgrid b{display:block;font:300 clamp(30px,4vw,42px)/1.05 var(--display);margin-top:8px;font-variant-numeric:tabular-nums}
+.afgrid small{display:block;color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4}
+.afbar{margin-top:22px}
+.afbar .tr{position:relative;height:12px;border-radius:99px;background:rgba(251,246,238,.08);overflow:hidden}
+.afbar .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--grad);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.afbar .lg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)}
+.afbar .lg b{color:var(--fg);font-weight:500}
+.afex{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.afex a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-size:13.5px;color:var(--fg);text-decoration:none;background:rgba(251,246,238,.03);transition:border-color .2s}
+.afex a:hover{border-color:rgba(232,203,147,.5)}
+.afex a em{font-style:normal;color:var(--gold-hi)}
 .newdeals{display:flex;gap:18px;align-items:flex-start;margin-top:28px;padding:22px 24px;border-radius:22px;background:linear-gradient(120deg,rgba(207,168,100,.14),rgba(155,115,48,.04));border:1px solid rgba(232,203,147,.3)}
 .newdeals b{font:500 19px var(--display);display:block}
 .newdeals p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:62ch}
@@ -691,6 +709,30 @@ function runBuild(){
   (function f(t){var k=Math.min(1,(t-t0)/dur);pct.textContent=Math.round(100*k)+'%';lis.forEach(function(li,i){if(k>(i+1)/(lis.length+.4))li.classList.add('done')});if(k<1)requestAnimationFrame(f);else setTimeout(function(){result();show(cur+1,1);confetti()},450)})(t0);
 }
 
+
+/* ---------- what we think you can afford ---------- */
+function affordHTML(){
+  var c=A.cash,fee=5995,mort=A.fund.some(function(f){return f!=='cash'});
+  var perCash=function(P){return (mort?0.25:1)*P+0.08*P+fee};
+  var power=Math.max(0,(c-fee)/((mort?0.25:1)+0.08));
+  var P=Math.min(power,A.maxp);P=Math.floor(P/5000)*5000;
+  if(P<40000)return '<div class="afford rv"><div class="lbl">What we think you can afford</div><h4>Let\'s talk it through together.</h4><p class="sub" style="margin-top:12px">With the numbers you\'ve given, the best route depends on a few details. The team will show you options that work, including joint ventures and lower-cost areas.</p></div>';
+  var n=Math.max(1,Math.floor(c/perCash(P)));
+  var left=Math.max(0,c-n*perCash(P));
+  var ys=DEALS.filter(function(d){return d.rent&&d.p>=P*0.6&&d.p<=P*1.5}).map(function(d){return d.rent*12/d.p}).sort(function(a,b){return a-b});
+  var yld=ys.length>=2?Math.min(0.10,ys[Math.floor((ys.length-1)/2)]):0.07;
+  var rent=Math.round(P*yld/12/25)*25;
+  var ex=DEALS.filter(function(d){return d.p<=P*1.03}).sort(function(a,b){return b.p-a.p}).slice(0,4);
+  var pct=Math.min(100,Math.round(n*perCash(P)/c*100));
+  return '<div class="afford rv" id="afford"><div class="lbl">What we think you can afford</div><h4>'+(n>1?'You could buy <span class="gold">'+n+' properties</span> now, at up to '+gbp(P)+' each.':'You could buy a property worth up to <span class="gold">'+gbp(P)+'</span>.')+'</h4>'+
+  '<div class="afgrid"><div class="big"><span>Purchase price, each</span><b>'+gbp(P)+'</b><small>'+(mort?'With a 25% deposit and a buy-to-let mortgage':'Buying outright in cash')+(P<power-1000?', capped at the maximum you told us':'')+'</small></div>'+
+  '<div><span>Cash per property</span><b>'+gbp(Math.round(perCash(P)/1000)*1000)+'</b><small>'+(mort?'Deposit, ':'Purchase, ')+'stamp duty, legals and our fee</small></div>'+
+  '<div><span>Rent you could expect</span><b>'+gbp(rent*n)+'<i style="font:400 .38em var(--body);font-style:normal;color:var(--muted)"> a month</i></b><small>About '+gbp(rent)+' a month per property, at the '+(yld*100).toFixed(1)+'% yield '+(ys.length>=2?'our similar-priced deals are getting':'we\'d typically expect')+'</small></div></div>'+
+  '<div class="afbar"><div class="tr"><i data-w="'+pct+'%"></i></div><div class="lg"><span>Your '+gbp(c)+': <b>'+gbp(n*Math.round(perCash(P)))+'</b> into '+n+' propert'+(n>1?'ies':'y')+'</span><span>'+(left>2000?gbp(Math.round(left/100)*100)+' left as a buffer':'Fully put to work')+'</span></div></div>'+
+  (ex.length?'<div class="afex">'+ex.map(function(d){return '<a href="/?deal='+d.k+'" data-k="'+d.k+'" class="afk"><em>'+gbp(d.p)+'</em> '+esc(d.t)+'</a>'}).join('')+'</div>':'')+
+  '<p class="disc">Our rough view from your answers, not a mortgage offer or financial advice. Buying costs are estimated at about 8% of the price plus our £5,995 fee; lenders, stamp duty and your circumstances will change the final figures.'+(A.fund.indexOf('equity')>-1?' Money from a second charge or equity release would add to this.':'')+'</p></div>';
+}
+
 /* ---------- result ---------- */
 function score(d){var s=0;
   if(A.anywhere||A.areas.indexOf(d.r)>-1)s+=40;
@@ -717,9 +759,11 @@ function result(){
   '<div class="bgrid">'+rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+esc(r[1]||'Not given')+'</b></div>'}).join('')+'</div>'+
   '<div class="bfoot"><span class="seal"><i></i>Active, matching deals now</span><span>'+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</span></div></div>'+
   '<div class="next rv"><div class="nx"><b><em>1</em>We match</b><p>Every deal we agree at auction or with agents is checked against your brief.</p></div><div class="nx"><b><em>2</em>You get first look</b><p>A short WhatsApp with the headline numbers. Only if it fits.</p></div><div class="nx"><b><em>3</em>We run it for you</b><p>Purchase, works, tenant and management, handled end to end.</p></div></div>'+
-  '<div class="mh"><h4>'+(matches.length?'Live deals that fit you now':'Live deals')+'</h4><span>'+(matches.length?'Tap any deal to open its deal room':'')+'</span></div>'+dealHTML+
+  affordHTML()+'<div class="mh"><h4>'+(matches.length?'Live deals that fit you now':'Live deals')+'</h4><span>'+(matches.length?'Tap any deal to open its deal room':'')+'</span></div>'+dealHTML+
   '<div class="newdeals"><div class="nd-ic"><i></i></div><div><b>These are the deals we have live today.</b><p>We agree new deals every week. Each one is checked against your brief, and when one fits we\'ll send it to you first, before anyone else sees it.</p></div></div>'+'<div class="cta-row"><a class="go" href="https://wa.me/442038647021?text='+encodeURIComponent('Hi, I\'ve just sent my investor brief ('+REF+'). ')+'" target="_blank" rel="noopener"><span>Message us on WhatsApp</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ghost" href="/">Explore Lera</a></div>'+
   '<div class="foot"><span>Lera Real Estate Ltd · 137-139 Brent Street, London NW4 4DJ</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>';
+  setTimeout(function(){$$('.afbar i').forEach(function(i){i.style.width=i.dataset.w})},400);
+  $$('.afk').forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();var d=DEALS.filter(function(x){return x.k===c.dataset.k})[0];if(d)openRoom(d)})});
   $$('.dc').forEach(function(c){c.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();var d=DEALS.filter(function(x){return x.k===c.dataset.k})[0];if(d)openRoom(d,+c.dataset.s)})});
   // subtle tilt
   var card=$('#card');if(card&&matchMedia('(hover:hover)').matches){card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(1200px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg)'});card.addEventListener('mouseleave',function(){card.style.transform=''})}
