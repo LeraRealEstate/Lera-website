@@ -1,0 +1,69 @@
+
+// ===================== INSTANT WELCOME EMAILS (added 23 Dec 2026) =====================
+// Every seller lead and buyer lead gets an email the moment they submit a form: thanks, someone will be
+// in touch shortly, and the questions we need answered. Replies come back to info@.
+function welcomeOnce_(key, hours) {
+  var c = CacheService.getScriptCache(), k = 'welc_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, key)).slice(0, 20);
+  if (c.get(k)) return false;
+  c.put(k, '1', Math.min(21600, hours * 3600));
+  return true;
+}
+
+function qList_(qs) {
+  return {
+    text: qs.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n'),
+    html: '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 0;background:#F6F1E9;border-radius:16px"><tr><td style="padding:18px 22px;font:15px/1.6 Helvetica,Arial,sans-serif;color:#2A241D">' +
+      qs.map(function (q, i) { return '<div style="margin:0 0 8px"><b style="color:#9B7330">' + (i + 1) + '.</b> ' + esc_(q) + '</div>'; }).join('') + '</td></tr></table>'
+  };
+}
+
+function sellerWelcome_(p, first, email) {
+  if (!email) return;
+  var msg = String(p.message || '').replace(/^SELLER LEAD:\s*/i, '');
+  var addr = msg.split(/\s\(|\.\s/)[0].replace(/,?\s*[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\s*$/i, '').replace(/,\s*$/, '').trim();
+  if (!addr || addr.length < 4 || !/[a-z]{3}/i.test(addr)) addr = 'your property';
+  if (!welcomeOnce_('s|' + email.toLowerCase() + '|' + addr.toLowerCase(), 6)) return;
+  var tenanted = /tenanted/i.test(msg), flat = /\bflat\b|apartment|maisonette/i.test(msg);
+  var qs = [
+    flat ? 'How many years are left on the lease, and what are the ground rent and service charge?' : 'Is it freehold or leasehold? If leasehold, roughly how many years are left?',
+    'Is the property in your name, and is there a mortgage or anything else secured on it?'
+  ];
+  if (tenanted) qs.push('How long has the tenant been there, what rent do they pay, and do they pay on time? Would they be happy to stay on with a new owner?');
+  qs.push(tenanted ? 'Do you have a current EPC, gas safety certificate and electrical certificate (EICR)?' : 'Does it have a current EPC, and does it need any work?');
+  qs.push('What\'s the reason for selling, and when would you ideally like to complete?');
+  qs.push('What\'s the lowest price you\'d be happy to accept?');
+  var q = qList_(qs), place = addr === 'your property' ? 'your property' : esc_(addr);
+  var subject = 'Your valuation for ' + (addr === 'your property' ? 'your property' : addr);
+  var text = 'Hi ' + first + ',\n\nThanks for registering the details of ' + (addr === 'your property' ? 'your property' : addr) + ' with Lera Real Estate. Someone from our team will message you on WhatsApp shortly.\n\n' +
+    'If you\'re not on WhatsApp, just reply to this email with a few quick answers so we can firm up your valuation:\n\n' + q.text +
+    '\n\nThere\'s no selling fee for you: our fee is paid by the buyer.\n\nThe team at Lera Real Estate\n' + REPLY_TO + ' · 020 3864 7021';
+  var inner = kick_('Your valuation') + h1_('Thanks, ' + esc_(first) + '.') +
+    '<p style="margin:0">Thanks for registering the details of <b>' + place + '</b> with Lera Real Estate. Someone from our team will message you on WhatsApp shortly.</p>' +
+    '<p style="margin:16px 0 0">If you\'re not on WhatsApp, just reply to this email with a few quick answers so we can firm up your valuation:</p>' + q.html +
+    '<p style="margin:20px 0 0">There\'s no selling fee for you: our fee is paid by the buyer.</p>' +
+    '<p style="margin:20px 0 0">The team at Lera Real Estate<br><span style="color:#7A6F62">020 3864 7021</span></p>';
+  sendMail_(email, subject, text, shell_('Thanks for registering ' + (addr === 'your property' ? 'your property' : addr) + '. A few quick questions to firm up your valuation.', inner));
+}
+
+function buyerWelcome_(p, first, email) {
+  if (!email) return;
+  if (!welcomeOnce_('b|' + email.toLowerCase(), 6)) return;
+  var qs = [
+    'Are you looking for an HMO, a buy-to-let, or a property to refurbish and sell?',
+    'Which areas are you interested in, or are you open to wherever the numbers work best?',
+    'Roughly how much do you have to put in?',
+    'Will you be buying with cash, a mortgage or bridging finance?',
+    'When are you hoping to buy?',
+    'Is this your first investment property, or are you adding to a portfolio?'
+  ];
+  var q = qList_(qs);
+  var subject = 'Thanks for getting in touch, ' + first;
+  var text = 'Hi ' + first + ',\n\nThanks for getting in touch with Lera Real Estate. Someone from our team will message you on WhatsApp shortly.\n\n' +
+    'If you\'re not on WhatsApp, just reply to this email with a few quick answers so we can line up the right deals for you:\n\n' + q.text +
+    '\n\nThe team at Lera Real Estate\n' + REPLY_TO + ' · 020 3864 7021';
+  var inner = kick_('Thanks for getting in touch') + h1_('Hi ' + esc_(first) + '.') +
+    '<p style="margin:0">Thanks for getting in touch with Lera Real Estate. Someone from our team will message you on WhatsApp shortly.</p>' +
+    '<p style="margin:16px 0 0">If you\'re not on WhatsApp, just reply to this email with a few quick answers so we can line up the right deals for you:</p>' + q.html +
+    '<p style="margin:20px 0 0">The team at Lera Real Estate<br><span style="color:#7A6F62">020 3864 7021</span></p>';
+  sendMail_(email, subject, text, shell_('Thanks for getting in touch. A few quick questions so we can find the right deal for you.', inner));
+}

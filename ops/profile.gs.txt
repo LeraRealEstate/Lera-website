@@ -1,0 +1,69 @@
+// ===== Investor brief (lera-realestate.com/buyer-profile/) =====
+// Writes the investor's answers into their row on the Investors tab (matched by email or phone),
+// or adds a new row, and emails info@ a summary.
+function profile_(p) {
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); } catch (e) {}
+  try {
+    var sh = leadsSheet_(), now = new Date();
+    var when = Utilities.formatDate(now, 'Europe/London', 'dd/MM/yyyy HH:mm'), day = Utilities.formatDate(now, 'Europe/London', 'dd/MM/yyyy');
+    var hdr = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+    var col = function (name) {
+      var i = hdr.indexOf(name);
+      if (i < 0) { sh.getRange(1, hdr.length + 1).setValue(name).setFontWeight('bold'); hdr.push(name); i = hdr.length - 1; }
+      return i + 1;
+    };
+    ['Investor type', 'Strategy', 'Funding', 'Buying as', 'Max purchase price', 'Money ready', 'Investor brief'].forEach(col);
+    var em = String(p.email || '').trim().toLowerCase(), ph = String(p.phone || '').replace(/\D/g, '').slice(-10);
+    var data = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, hdr.length).getValues() : [];
+    var cE = hdr.indexOf('Email'), cP = hdr.indexOf('Phone'), row = 0;
+    for (var r = 0; r < data.length; r++) {
+      var e2 = String(data[r][cE] || '').trim().toLowerCase(), p2 = String(data[r][cP] || '').replace(/\D/g, '').slice(-10);
+      if ((em && e2 === em) || (ph.length === 10 && p2 === ph)) { row = r + 2; break; }
+    }
+    var isNew = !row;
+    if (isNew) {
+      row = sh.getLastRow() + 1;
+      sh.getRange(row, col('Added')).setValue(day);
+      sh.getRange(row, col('Name')).setValue(p.name || '');
+      sh.getRange(row, col('Phone')).setNumberFormat('@').setValue(p.phone || '');
+      sh.getRange(row, col('Email')).setValue(p.email || '');
+      sh.getRange(row, col('Source')).setValue(p.utm_source ? 'Facebook ad' : 'Investor brief');
+      sh.getRange(row, col('Status')).setValue('New');
+      sh.getRange(row, col('Owner')).setValue('Akiva');
+    }
+    var area = String(p.areas || ''), look = [p.property_type, p.beds ? p.beds + ' bed' : '', p.condition].filter(String).join(' · ');
+    var set = function (name, v) { if (v !== undefined && v !== null && String(v) !== '') sh.getRange(row, col(name)).setValue(String(v)); };
+    set('Budget', p.cash ? p.cash + ' cash' : '');
+    set('Looking for', look);
+    set('Area', area);
+    set('Investor type', p.investor_type);
+    set('Strategy', p.strategy);
+    set('Funding', p.funding);
+    set('Buying as', p.buying_as);
+    set('Max purchase price', p.max_price);
+    set('Money ready', p.timing);
+    set('Last contacted', day);
+    var brief = 'BRIEF ' + (p.ref || '') + ' (' + when + '): ' + [
+      'Investor: ' + (p.investor_type || '-'), 'Goal: ' + (p.strategy || '-'), 'Areas: ' + (area || '-'),
+      'Property: ' + (look || '-'), 'Cash: ' + (p.cash || '-'), 'Max price: ' + (p.max_price || '-'),
+      'Funding: ' + (p.funding || '-'), 'Money ready: ' + (p.timing || '-'), 'Buying as: ' + (p.buying_as || '-'),
+      'Involvement: ' + (p.involvement || '-'), 'Next 12 months: ' + (p.count || '-')
+    ].join(' | ') + (p.notes ? ' | Notes: ' + p.notes : '');
+    set('Investor brief', brief);
+    var add = function (name, txt) { var c = sh.getRange(row, col(name)), v = String(c.getValue() || ''); c.setValue(v ? v + ' | ' + txt : txt); };
+    add('Notes', day + ': completed investor brief ' + (p.ref || '') + (p.notes ? ' - notes: ' + p.notes : ''));
+    add('Communication log', when + ' Investor brief completed (/buyer-profile/) ' + (p.ref || ''));
+    var ns = sh.getRange(row, col('Next step'));
+    if (!String(ns.getValue() || '').trim() || isNew) ns.setValue('Match deals to brief ' + (p.ref || '') + ' (' + (area || 'any area') + ', max ' + (p.max_price || '?') + ', ' + (p.funding || '') + ')');
+    try {
+      var rows = [['Name', p.name], ['Phone', p.phone], ['Email', p.email], ['Investor', p.investor_type], ['Goal', p.strategy], ['Areas', area],
+        ['Property', look], ['Cash to invest', p.cash], ['Max price', p.max_price], ['Funding', p.funding], ['Money ready', p.timing],
+        ['Buying as', p.buying_as], ['Involvement', p.involvement], ['Next 12 months', p.count], ['Notes', p.notes], ['Sheet row', (isNew ? 'NEW row ' : 'Row ') + row + ' on Investors']];
+      var html = '<div style="font:14px/1.5 Arial,sans-serif;color:#1A140D"><h2 style="font:500 20px Arial;margin:0 0 12px">Investor brief ' + esc_(p.ref || '') + ' – ' + esc_(p.name || '') + '</h2><table style="border-collapse:collapse">' +
+        rows.map(function (r) { return '<tr><td style="padding:6px 14px 6px 0;color:#857B6D;vertical-align:top">' + r[0] + '</td><td style="padding:6px 0"><b>' + esc_(String(r[1] || '-')) + '</b></td></tr>'; }).join('') + '</table></div>';
+      GmailApp.sendEmail('info@lera-realestate.com', '📋 Investor brief – ' + (p.name || '') + ' – ' + (area || 'any area') + ' – max ' + (p.max_price || ''), brief, { htmlBody: html, name: 'Lera website' });
+    } catch (e) {}
+    return { ok: true, row: row, isNew: isNew };
+  } finally { try { lock.releaseLock(); } catch (e) {} }
+}
