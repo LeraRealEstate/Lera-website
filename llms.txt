@@ -1,0 +1,37 @@
+# Lera Real Estate
+
+> Lera Real Estate (Lera Real Estate Ltd, UK company no. 17625962) is a UK property sourcing and full-service investment partner for buy-to-let and HMO investors. Lera finds houses below market value, mostly at or just after auction, then runs the purchase, bridging finance, refurbishment or HMO conversion, letting and refinance. Investors own 100% of the property. Fees: £5,995 fixed for a fully managed buy-to-let deal; 2% of the purchase price + 2% of the value after works for HMO projects. Member of The Property Redress Scheme (PRS062461), ICO registered. Founder: Akiva Solomon. Based at 137-139 Brent Street, London NW4 4DJ. Phone 020 3864 7021, info@lera-realestate.com.
+
+Key facts:
+- Services: fully managed buy-to-let (BRRR: buy, refurbish, refinance, rent) anywhere in the UK, usually freehold houses up to about £200,000; fully managed HMO conversions in London and the South East.
+- Minimum investment: from about £50,000 for a buy-to-let; typically £190,000-£250,000 of the investor's cash for an HMO conversion.
+- Track record: completed en-suite HMO conversions in Greenford UB6, Harrow HA2, Harrow HA3 and Enfield N9 returning 25%-26% cash on cash after costs and fees; a Chorley buy-to-let bought for £90,000, £9,000 of works, valued at £125,000, let at £850 a month.
+- Lera makes about 300 offers a week on clients' behalf and does not take equity or a share of profits.
+- Returns are not guaranteed; capital is at risk. Nothing on the site is financial advice.
+
+## Services
+- [Buy-to-let investment, fully managed](https://lera-realestate.com/buy-to-let/): how Lera finds, refurbishes, lets and refinances buy-to-let houses, with a real example and this month's agreed deals.
+- [HMO investment partner](https://lera-realestate.com/hmo/): fully managed HMO conversions, process, costs, timescales and completed projects.
+- [Fees](https://lera-realestate.com/fees/): every Lera fee and the other costs of a deal.
+- [Projects and track record](https://lera-realestate.com/projects/): completed HMOs and buy-to-lets with real numbers.
+
+## Company
+- [About Lera Real Estate](https://lera-realestate.com/about/): company details, founder Akiva Solomon, redress scheme membership and how Lera works.
+- [FAQs](https://lera-realestate.com/faqs/): answers to common investor questions.
+- [Terms of business](https://lera-realestate.com/terms/)
+- [Complaints](https://lera-realestate.com/complaints/)
+
+## Guides
+- [How to choose a property sourcing company in the UK](https://lera-realestate.com/blog/how-to-choose-a-property-sourcing-company/): 8 checks and a comparison of deal sourcers, full-service partners and doing it yourself.
+- [Hands-off buy-to-let](https://lera-realestate.com/blog/hands-off-buy-to-let/)
+- [How to find buy-to-let deals](https://lera-realestate.com/blog/how-to-find-btl-deals/)
+- [Buying property at auction](https://lera-realestate.com/blog/buying-property-at-auction/)
+- [BRRR strategy UK](https://lera-realestate.com/blog/brrr-strategy-uk/)
+- [HMO vs buy-to-let](https://lera-realestate.com/blog/hmo-vs-buy-to-let/)
+- [What is an HMO](https://lera-realestate.com/blog/what-is-an-hmo/)
+- [All articles](https://lera-realestate.com/blog/)
+
+## Optional
+- [Free buy-to-let guide](https://lera-realestate.com/btl-guide/)
+- [Free instant valuation for sellers](https://lera-realestate.com/instant-valuation/)
+- [Full text for AI assistants](https://lera-realestate.com/llms-full.txt)
