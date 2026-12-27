@@ -360,8 +360,8 @@ header.sn{position:sticky;top:0;z-index:60;background:rgba(15,12,9,.94);backdrop
   <div class="wrap bq-grid">
     <div class="bq-copy">
       <p class="bq-eye">Buy-to-let investing, done for you</p>
-      <h1>Tell us your budget. We&rsquo;ll send you three real houses that&nbsp;fit.</h1>
-      <p class="bq-lead">Answer four quick questions and see houses we&rsquo;ve agreed this month straight away. Leave your WhatsApp and we&rsquo;ll send you the three that fit best, personally.</p>
+      <h1>Tell us your budget. We&rsquo;ll go out and find the right&nbsp;house.</h1>
+      <p class="bq-lead">Answer four quick questions to see the kind of houses we&rsquo;ve agreed for clients this month. Then leave your WhatsApp and we&rsquo;ll go and find yours.</p>
       <div class="bq-strip" aria-hidden="true">
         <figure><img src="/img/deals/skelmersdale.jpg" alt="" width="727" height="545"><figcaption><b>£63,000</b>Skelmersdale</figcaption></figure>
         <figure><img src="/img/deals/st-austell.jpg" alt="" width="727" height="545"><figcaption><b>£105,000</b>St Austell</figcaption></figure>
@@ -519,8 +519,8 @@ header.sn{position:sticky;top:0;z-index:60;background:rgba(15,12,9,.94);backdrop
 <section class="bq-send" id="bq-send" hidden>
   <div class="wrap bq-send-in">
     <div>
-      <h2>Get three houses that fit, on WhatsApp</h2>
-      <p>We agree new houses every week. Leave your details and the team will WhatsApp you the three that best fit your budget, this week. No mailing lists.</p>
+      <h2>Tell us your budget. We&rsquo;ll find yours.</h2>
+      <p>Leave your details and the team will WhatsApp you to talk through what you&rsquo;re after. Then we go and find it, buy it for you, do it up and let it. No mailing lists.</p>
     </div>
     <form class="bq-form" id="bq-lead" novalidate>
       <label>Your name<input name="name" autocomplete="name" required></label>
@@ -528,7 +528,7 @@ header.sn{position:sticky;top:0;z-index:60;background:rgba(15,12,9,.94);backdrop
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <input class="bq-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="bq-err" role="alert"></p>
-      <button type="submit" class="btn btn-gold">Send me three houses</button>
+      <button type="submit" class="btn btn-gold">Find me a house</button>
       <p class="bq-small">Free, no obligation. <a href="/privacy/">Privacy notice</a></p>
     </form>
   </div>
@@ -653,7 +653,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(lf._honey.value)return;
     if(window.leraSendLead)window.leraSendLead({name:n,phone:ph,email:em,budget:Q?Q.budget:'',interest:'btl',verified:'no',deal:'Wants matching deals sent on WhatsApp (budget page)'});
     track('Lead',{content_name:'budget-page-deals'});
-    lf.innerHTML='<div class="bq-done"><b>Thanks, '+esc(n.split(' ')[0])+'.</b>The team will WhatsApp you three houses that fit your budget this week.</div>'});
+    lf.innerHTML='<div class="bq-done"><b>Thanks, '+esc(n.split(' ')[0])+'.</b>The team will WhatsApp you shortly to talk through what you want, then we go and find it.</div>'});
 });
 
 </script>
