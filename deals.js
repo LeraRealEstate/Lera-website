@@ -77,7 +77,7 @@
     h+=row('Works',gbp(d.w));
     h+=row('Lera fee, full service',gbp(d.fee));
     h+=row('Total cost',gbp(d.total),'tot');
-    h+=row('Less the bridging loan (75% of the price)','−'+gbp(d.bridge));
+    h+=row('Less the bridging loan ('+(d.bl||'75% of the price')+')','−'+gbp(d.bridge));
     h+=row('Your cash in',gbp(d.total-d.bridge),'hl');
     h+=row('Refinancing it','','sec');
     h+=row('Estimated value after works',gbp(d.v));
