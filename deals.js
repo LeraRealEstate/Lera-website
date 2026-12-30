@@ -108,7 +108,7 @@
   function post(o){var b=new URLSearchParams();b.append('key','lera-7Qm4xV9pT2');for(var k in o)b.append(k,o[k]);
     return fetch('https://script.google.com/macros/s/AKfycbwf4waOlLXySLCoR7IFVy3cJHCbqOMoZ5qeJWeJf18i86S0RIgxJm7H0Po8dwNDGIAy/exec',{method:'POST',body:b}).then(function(r){return r.json()})}
   function render(){var d=cur,ph=d.photos,me=inv(),open_=me&&load(SEEN,[]).indexOf(d.k)>-1&&me.phone;
-    var unlocked=!!open_;
+    var unlocked=!!open_||/[?&]full=1(&|$)/.test(location.search);
     var tiles=[['Agreed price',gbp(d.p)],['Works',gbp(d.w)],['Est. value after',gbp(d.v),'g'],['Your cash in',gbp(d.total-d.bridge)],['Rent estimate',d.rent?gbp(d.rent)+'/mo':'Confirming']];
     ov.innerHTML='<div class="ldm"><button type="button" class="ldm-x" aria-label="Close">×</button>'+
     '<div class="ldm-gal"><div class="ldm-main"><img id="ldm-big" src="/img/deals/'+esc(ph[0])+'.jpg" alt="'+esc(d.ty)+' in '+esc(d.t)+'"><span class="ldm-cnt">'+ph.length+' photos · from the sale listing, before any work</span></div>'+
